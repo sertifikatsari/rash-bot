@@ -110,7 +110,12 @@
   if (tg){ try{ tg.ready(); tg.expand(); tg.setHeaderColor("#0E1B3D"); tg.setBackgroundColor("#EDF4FC"); tg.disableVerticalSwipes && tg.disableVerticalSwipes(); }catch(e){} }
   var P = new URLSearchParams(location.search);
   var CODE = P.get("c") || "", N = parseInt(P.get("nc") || "50", 10), QID = P.get("q") || "";
-  var END = parseInt(P.get("e") || "0", 10) * 1000, NAME = P.get("n") || "", FAN = P.get("f") || "Attestatsiya";
+  var NAME = P.get("n") || "", FAN = P.get("f") || "Attestatsiya";
+  /* shaxsiy vaqt: test ochilgan paytdan LIM daqiqa (testning umumiy tugashidan oshmaydi) */
+  var TE = parseInt(P.get("te") || "0", 10), LIM = parseInt(P.get("lim") || "0", 10), START = 0;
+  try { START = parseInt(localStorage.getItem("stt:" + CODE) || "0", 10); } catch(e){}
+  if (!START){ START = Math.floor(Date.now() / 1000); try { localStorage.setItem("stt:" + CODE, String(START)); } catch(e){} }
+  var END = (LIM ? Math.min(START + LIM * 60, TE || 1e12) : (TE || parseInt(P.get("e") || "0", 10))) * 1000;
   var KEY = "sv:" + CODE + ":" + (P.get("s") || "");
   var ans = [], vis = [], cur = 0, sent = false;
   for (var i = 0; i < N; i++){ ans.push(""); vis.push(0); }
@@ -202,8 +207,8 @@
   function finish(auto){
     if (sent) return; sent = true;
     $("ovf").classList.remove("show"); $("ovm").classList.remove("show");
-    var obj = {t: "ans", c: CODE, cl: ans, op: []};
-    try { localStorage.removeItem("sv:" + CODE); } catch(e){}
+    var obj = {t: "ans", c: CODE, cl: ans, op: [], st: START};
+    try { localStorage.removeItem("sv:" + CODE); localStorage.removeItem("stt:" + CODE); } catch(e){}
     $("main").style.display = "none"; $("nav").style.display = "none"; $("end").style.display = "block";
     if (auto) $("end").querySelector("b").textContent = "Vaqt tugadi — javoblar yuborilmoqda ⏰";
     if (tg && tg.sendData){ tg.sendData(JSON.stringify(obj)); }

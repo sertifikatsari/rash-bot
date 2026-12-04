@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Test javoblari</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script defer src="mathlive/mathlive.min.js"
+  onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/mathlive@0.111.1/mathlive.min.js';document.head.appendChild(s);"></script>
+<style>
+  :root{
+    --bg: var(--tg-theme-bg-color, #ffffff);
+    --bg2: var(--tg-theme-secondary-bg-color, #f3f4f7);
+    --text: var(--tg-theme-text-color, #1b1f2a);
+    --hint: var(--tg-theme-hint-color, #8a8f9c);
+    --accent: #1F7FD0;            /* asosiy rang */
+    --accent-2: #8FDAF7;          /* oltin */
+    --ok: #1E9E5A;
+    --warn: #E0692B;
+    --card: var(--tg-theme-bg-color, #ffffff);
+    --line: rgba(127,127,127,.18);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg2);color:var(--text);
+    font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .top{position:sticky;top:0;z-index:5;background:var(--accent);color:#fff;padding:12px 16px 10px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .title{font-weight:700;font-size:16px}
+  .sub{opacity:.8;font-size:13px}
+  .timer{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:999px;
+    padding:4px 10px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .timer.low{background:var(--warn);border-color:var(--warn)}
+  .bar{height:6px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--accent-2);transition:width .25s}
+  main{padding:12px 12px 120px}
+  h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--hint);margin:18px 6px 8px}
+  .card{background:var(--card);border-radius:14px;padding:4px 0;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+  .q{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line)}
+  .q:last-child{border-bottom:0}
+  .num{width:34px;flex:none;font-weight:700;font-variant-numeric:tabular-nums;color:var(--hint);text-align:right}
+  .q.done .num{color:var(--accent)}
+  .opts{display:flex;gap:8px;flex:1;justify-content:space-between;max-width:320px}
+  .opt{flex:1;height:42px;min-width:38px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg2);
+    color:var(--text);font-weight:700;font-size:16px;cursor:pointer;transition:transform .08s}
+  .opt:active{transform:scale(.94)}
+  .q.wide .opts{max-width:none;gap:5px}
+  .q.wide .opt{min-width:0;font-size:15px}
+  .opt.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .oq{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .oq:last-child{border-bottom:0}
+  .oq .lab{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:6px}
+  .oq .lab span{color:var(--hint);font-weight:500;font-size:13px}
+  .oq.done .lab b{color:var(--accent)}
+  math-field,.plain{display:block;width:100%;min-height:48px;font-size:22px;border-radius:12px;
+    border:1.5px solid var(--line);background:var(--bg2);color:var(--text);padding:6px 10px}
+  math-field:focus-within,.plain:focus{outline:none;border-color:var(--accent)}
+  .clr{border:0;background:none;color:var(--hint);font-size:13px;padding:4px 6px;cursor:pointer}
+  .help{font-size:13px;color:var(--hint);margin:6px 8px 0}
+  .fallback{position:fixed;left:12px;right:12px;bottom:12px;height:52px;border:0;border-radius:14px;
+    background:var(--accent);color:#fff;font-weight:700;font-size:16px;display:none}
+  .guide{background:var(--card);border-radius:14px;margin:0 0 10px;box-shadow:0 1px 2px rgba(0,0,0,.05);font-size:14px}
+  .guide summary{cursor:pointer;padding:12px 14px;font-weight:700;color:var(--accent);list-style:none}
+  .guide summary::-webkit-details-marker{display:none}
+  .guide div{padding:0 14px 12px}
+  .guide p{margin:6px 0}
+  .guide code{background:var(--bg2);border-radius:6px;padding:1px 6px;font-size:13px}
+  .closed{padding:40px 20px;text-align:center;color:var(--hint)}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="row">
+    <div>
+      <div class="title" id="title">Test</div>
+      <div class="sub" id="who"></div>
+    </div>
+    <div class="timer" id="timer" hidden>--:--</div>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+</div>
+<main id="main"></main>
+<button class="fallback" id="fallbackBtn">Yuborish</button>
+
+<script>
+(function(){
+  const tg = window.Telegram && window.Telegram.WebApp;
+  const P = new URLSearchParams(location.search);
+  const MODE = P.get("m") === "k" ? "key" : "student";       // k — o'qituvchi kaliti
+  const CODE = P.get("c") || "new";
+  const NC = Math.max(0, parseInt(P.get("nc") || "0", 10));
+  const VAR = Math.min(6, Math.max(2, parseInt(P.get("v") || "4", 10)));
+  const OL = (P.get("ol") || "").split(",").filter(Boolean);
+  const END = parseInt(P.get("e") || "0", 10);
+  const FAN = P.get("f") || "";
+  const NAME = P.get("n") || "";
+  const TEXT_MODE = P.get("it") === "t";                         // t — oddiy matn klaviaturasi (ona tili, tarix...)
+  // Har bir savol uchun variantlar soni: vv=32x4,3x6  (bo'lmasa — hammasi v ta)
+  const VARS = [];
+  (P.get("vv") || "").split(",").filter(Boolean).forEach(part => {
+    const m = part.match(/^(\d+)x(\d)$/); if (!m) return;
+    for (let k = 0; k < +m[1]; k++) VARS.push(Math.min(6, Math.max(2, +m[2])));
+  });
+  while (VARS.length < NC) VARS.push(VAR);
+  const lettersFor = i => "ABCDEF".slice(0, VARS[i]).split("");
+  const STORE = "rash_" + MODE + "_" + CODE;
+
+  if (tg){ tg.ready(); tg.expand(); try{ tg.enableClosingConfirmation(); }catch(e){} }
+
+  let st = { closed: Array(NC).fill(""), open: Array(OL.length).fill(""), lx: {} };
+  try { const s = JSON.parse(localStorage.getItem(STORE) || "null");
+        if (s && s.closed && s.closed.length === NC && s.open && s.open.length === OL.length) st = s; } catch(e){}
+  const save = () => { try{ localStorage.setItem(STORE, JSON.stringify(st)); }catch(e){} };
+
+  document.getElementById("title").textContent =
+    MODE === "key" ? "Kalit (to‘g‘ri javoblar)" : ("Test " + CODE + (FAN ? " · " + FAN : ""));
+  document.getElementById("who").textContent = MODE === "key" ? "Har bir savolning to‘g‘ri javobini belgilang" : NAME;
+
+  const main = document.getElementById("main");
+  const total = NC + OL.length;
+
+  // ---- yo'riqnoma ----
+  if (MODE !== "key" && total){
+    const g = document.createElement("details"); g.className = "guide";
+    g.innerHTML = '<summary>📖 Javoblarni qanday kiritiladi? (bosing)</summary><div>' +
+      '<p><b>Yopiq savollar:</b> har bir savol uchun A, B, C... tugmalaridan bittasini bosing. Tanlovni bekor qilish uchun shu tugmani qayta bosing.</p>' +
+      (OL.length ? (TEXT_MODE ?
+        '<p><b>Yozma savollar:</b> katakni bosib javobni yozing, katta-kichik harf farq qilmaydi.</p>' :
+        '<p><b>Yozma savollar:</b> katakni bosing, pastda klaviatura chiqadi. Faqat <b>yakuniy javobni</b> yozing, yechim kerak emas.</p>' +
+        '<p>• Kasr: <code>a/b</code> tugmasi yoki <code>3/4</code><br>' +
+        '• Ildiz: <code>√</code> tugmasi (<code>ⁿ√</code> — n-darajali)<br>' +
+        '• Daraja: <code>xⁿ</code> tugmasi yoki <code>^</code><br>' +
+        '• Logarifm: <code>f(x)</code> bo‘limidagi <code>logₐb</code> — avval asosni, keyin sonni yozing. Masalan log₂8 uchun: asos 2, son 8. <code>ln</code> va <code>lg</code> (10 asosli) ham shu yerda<br>' +
+        '• Gradus: <code>°</code> tugmasi (masalan sin 30°)<br>' +
+        '• π, e, yunon harflari (α, β, γ, θ): <code>f(x)</code> bo‘limida; harflar uchun «ABC» bo‘limi ham bor<br>' +
+        '• O‘nli kasr: <code>5,5</code> yoki <code>5.5</code> — ikkalasi ham bo‘ladi<br>' +
+        '• Natija teng bo‘lsa yetarli: <code>2ln2</code> va <code>ln4</code> ikkalasi ham to‘g‘ri</p>') : '') +
+      '<p><b>Yuborish:</b> pastdagi yashil tugma. Javoblar faqat <b>bir marta</b> yuboriladi, yuborishdan oldin tekshirib oling.</p></div>';
+    main.appendChild(g);
+  }
+
+  // ---- yopiq savollar ----
+  if (NC){
+    let card = null;
+    for (let i = 0; i < NC; i++){
+      if (i === 0 || VARS[i] !== VARS[i - 1]){
+        let j = i; while (j + 1 < NC && VARS[j + 1] === VARS[i]) j++;
+        const h = document.createElement("h2");
+        h.textContent = "Yopiq savollar " + (i + 1) + (j > i ? "–" + (j + 1) : "") + " · A–" + "ABCDEF"[VARS[i] - 1];
+        main.appendChild(h);
+        card = document.createElement("div"); card.className = "card"; main.appendChild(card);
+      }
+      const row = document.createElement("div"); row.className = "q"; row.dataset.i = i;
+      row.innerHTML = '<div class="num">' + (i + 1) + '</div><div class="opts"></div>';
+      const opts = row.querySelector(".opts");
+      if (VARS[i] > 4) row.classList.add("wide");
+      lettersFor(i).forEach(L => {
+        const b = document.createElement("button"); b.className = "opt"; b.textContent = L;
+        b.onclick = () => {
+          st.closed[i] = st.closed[i] === L ? "" : L;
+          paintRow(row, i); save(); update();
+          if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+        };
+        opts.appendChild(b);
+      });
+      card.appendChild(row); paintRow(row, i);
+    }
+  }
+  function paintRow(row, i){
+    row.classList.toggle("done", !!st.closed[i]);
+    row.querySelectorAll(".opt").forEach(b => b.classList.toggle("on", b.textContent === st.closed[i]));
+  }
+
+  // ---- yozma savollar ----
+  const fields = [];
+  if (OL.length){
+    const h = document.createElement("h2"); h.textContent = "Yozma savollar"; main.appendChild(h);
+    const card = document.createElement("div"); card.className = "card"; main.appendChild(card);
+    OL.forEach((lab, j) => {
+      const box = document.createElement("div"); box.className = "oq";
+      box.innerHTML = '<div class="lab"><b>' + lab.replace(/^(\d+)([a-z])$/, "$1 $2)") + '</b>' +
+                      '<button class="clr">Tozalash</button></div>';
+      const slot = document.createElement("div"); box.appendChild(slot); card.appendChild(box);
+      fields.push({ box, slot, j });
+      box.querySelector(".clr").onclick = () => { st.open[j] = ""; setField(j, ""); save(); update(); };
+    });
+    const help = document.createElement("div"); help.className = "help";
+    help.textContent = TEXT_MODE ? "Javob katagini bosing va javobingizni yozing (katta-kichik harf farq qilmaydi)."
+                                 : "Javob katagini bosing — pastda matematik klaviatura chiqadi: kasr, ildiz, daraja, π.";
+    main.appendChild(help);
+  }
+
+  function makeFields(useMath){
+    fields.forEach(F => {
+      F.slot.innerHTML = "";
+      let el;
+      if (useMath){
+        el = document.createElement("math-field");
+        el.setAttribute("math-virtual-keyboard-policy", "auto");
+        el.smartFence = true;
+        if (st.lx[F.j]) el.value = st.lx[F.j];
+        else if (st.open[F.j]) el.value = st.open[F.j];
+        el.addEventListener("input", () => {
+          st.open[F.j] = el.getValue("ascii-math").trim();
+          st.lx[F.j] = el.value;
+          save(); update();
+        });
+      } else {
+        el = document.createElement("input"); el.className = "plain"; el.inputMode = "text";
+        el.placeholder = TEXT_MODE ? "Javobingizni yozing" : "Javob (masalan 3/4)"; el.value = st.open[F.j] || "";
+        el.autocomplete = "off"; el.spellcheck = false;
+        el.addEventListener("input", () => { st.open[F.j] = el.value.trim(); save(); update(); });
+      }
+      F.el = el; F.slot.appendChild(el);
+    });
+  }
+  function setField(j, v){
+    const F = fields[j]; if (!F || !F.el) return;
+    if (F.el.tagName === "MATH-FIELD"){ F.el.value = v; delete st.lx[j]; } else F.el.value = v;
+  }
+
+  function startFields(){
+    if (TEXT_MODE){ makeFields(false); update(); return; }
+    if (window.customElements && customElements.get("math-field")){
+      try {
+        if (window.mathVirtualKeyboard){
+          const K = (latex, label, extra) => Object.assign({ latex: latex, label: label, class: "small" }, extra || {});
+          const maxsus = {
+            label: "f(x)", tooltip: "Logarifm, gradus, yunon harflari",
+            rows: [
+              [ K("\\log_{#?}\\left(#?\\right)", "log<sub>a</sub>b", { class: "small" }),
+                K("\\ln\\left(#?\\right)", "ln"),
+                K("\\lg\\left(#?\\right)", "lg"),
+                K("e", "e"), K("\\pi", "π"), K("^{\\circ}", "°"), K("\\infty", "∞") ],
+              [ K("\\sin\\left(#?\\right)", "sin"), K("\\cos\\left(#?\\right)", "cos"),
+                K("\\tan\\left(#?\\right)", "tg"), K("\\cot\\left(#?\\right)", "ctg"),
+                K("\\arcsin\\left(#?\\right)", "arcsin"), K("\\arctan\\left(#?\\right)", "arctg") ],
+              [ K("\\alpha", "α"), K("\\beta", "β"), K("\\gamma", "γ"), K("\\delta", "δ"),
+                K("\\theta", "θ"), K("\\varphi", "φ"), K("\\omega", "ω") ],
+              [ K("\\frac{#?}{#?}", "a/b"), K("\\sqrt{#?}", "√"), K("\\sqrt[#?]{#?}", "ⁿ√"),
+                K("#@^{#?}", "xⁿ"), K("\\left|#?\\right|", "|x|"), K("\\pm", "±"), "[backspace]" ]
+            ]
+          };
+          window.mathVirtualKeyboard.layouts = ["numeric", maxsus, "symbols", "alphabetic"];
+        }
+      } catch(e){ try { window.mathVirtualKeyboard.layouts = ["numeric", "symbols", "alphabetic"]; } catch(e2){} }
+      makeFields(true);
+    } else makeFields(false);
+    update();
+  }
+  if (OL.length && TEXT_MODE) startFields();
+  else if (OL.length){
+    let tries = 0;
+    const wait = setInterval(() => {
+      tries++;
+      if ((window.customElements && customElements.get("math-field")) || tries > 120){ clearInterval(wait); startFields(); }
+    }, 100);
+  }
+
+  // ---- holat va yuborish ----
+  function answeredCount(){
+    let n = st.closed.filter(Boolean).length;
+    for (let j = 0; j < OL.length; j++) if (st.open[j]) n++;
+    return n;
+  }
+  function update(){
+    const n = answeredCount();
+    document.getElementById("bar").style.width = (total ? 100 * n / total : 0) + "%";
+    fields.forEach(F => F.box.classList.toggle("done", !!st.open[F.j]));
+    const label = (MODE === "key" ? "Kalitni saqlash" : "Yuborish") + " (" + n + "/" + total + ")";
+    if (tg && tg.MainButton){
+      tg.MainButton.setParams({ text: label, color: "#1F7FD0", text_color: "#ffffff", is_visible: true });
+    } else {
+      const b = document.getElementById("fallbackBtn"); b.style.display = "block"; b.textContent = label;
+    }
+  }
+
+  function payload(){
+    return JSON.stringify({ t: MODE === "key" ? "key" : "ans", c: CODE,
+      cl: st.closed, op: OL.map((_, j) => st.open[j] || "") });
+  }
+  function send(){
+    const data = payload();
+    try { localStorage.removeItem(STORE); } catch(e){}
+    if (tg && tg.sendData) tg.sendData(data); else alert(data);
+  }
+  function submit(){
+    if (END && Date.now() / 1000 > END){ say("Test vaqti tugagan."); return; }
+    const missing = total - answeredCount();
+    if (MODE === "key"){
+      if (missing){ say("Kalitda " + missing + " ta savol to‘ldirilmagan. Hammasini belgilang."); return; }
+      confirmThen("Kalit saqlansinmi? Keyin o‘zgartirib bo‘lmaydi.", send);
+      return;
+    }
+    const msg = missing ? (missing + " ta savolga javob berilmagan. Baribir yuborasizmi? Javoblarni faqat bir marta yuborish mumkin.")
+                        : "Javoblaringiz yuborilsinmi? Faqat bir marta yuborish mumkin.";
+    confirmThen(msg, send);
+  }
+  function say(t){ if (tg && tg.showAlert) tg.showAlert(t); else alert(t); }
+  function confirmThen(t, fn){ if (tg && tg.showConfirm) tg.showConfirm(t, ok => ok && fn()); else if (confirm(t)) fn(); }
+
+  if (tg && tg.MainButton) tg.MainButton.onClick(submit);
+  document.getElementById("fallbackBtn").onclick = submit;
+
+  // ---- taymer ----
+  if (END && MODE !== "key"){
+    const el = document.getElementById("timer"); el.hidden = false;
+    const tick = () => {
+      let s = Math.max(0, Math.floor(END - Date.now() / 1000));
+      const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+      el.textContent = (h ? h + ":" : "") + String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
+      el.classList.toggle("low", s < 300);
+      if (s === 0){ clearInterval(iv); say("Vaqt tugadi."); if (tg && tg.MainButton) tg.MainButton.hide(); }
+    };
+    const iv = setInterval(tick, 1000); tick();
+  }
+
+  if (!total){ main.innerHTML = '<div class="closed">Savollar topilmadi. Botga qayting.</div>'; }
+  update();
+})();
+</script>
+</body>
+</html>

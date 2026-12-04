@@ -371,12 +371,19 @@
            (+t[6] ? '<div class="m">⏱ Test uchun <b>' + (+t[6] >= 60 ? Math.round(+t[6] / 60 * 10) / 10 + " soat" : t[6] + " daqiqa") + '</b> vaqt beriladi</div>' : "") + '</div>' +
            '<span class="chip ' + (paid ? "paid" : "") + '">' + (paid ? "💳 Pullik" : "🆓 Bepul") + '</span></div>' +
            (t[5] === "1" ? '<span class="done">✅ Javobingiz qabul qilingan</span>' :
-            '<button class="btn ' + (paid ? "gold" : "") + '" data-i="' + i + '">' + (paid ? "To‘lov va topshirish" : "Topshirish") + '</button>') + '</div>';
+            (t[7] ? '<button class="btn" data-q="' + i + '">▶️ Testni ishlash</button>' :
+            '<button class="btn ' + (paid ? "gold" : "") + '" data-i="' + i + '">' + (paid ? "To‘lov va topshirish" : "Topshirish") + '</button>')) + '</div>';
     });
     h += '<button class="lnk" id="rf">🔄 Ro‘yxatni yangilash</button>';
     render(h);
     Array.prototype.forEach.call(app.querySelectorAll("button[data-i]"), function(b){
       b.onclick = function(){ send({ a: "take", c: TESTS[+b.dataset.i][0] }); };
+    });
+    Array.prototype.forEach.call(app.querySelectorAll("button[data-q]"), function(b){
+      b.onclick = function(){                               // savollar ilovaning o'zida, bitta-bitta chiqadi
+        var t = TESTS[+b.dataset.q];
+        location.href = "savol.html?" + new URLSearchParams({ c: t[0], nc: "50", q: t[7], te: t[4], lim: t[6] || "0", f: "Attestatsiya", n: NAME }).toString();
+      };
     });
     var rf = document.getElementById("rf"); if (rf) rf.onclick = function(){ send({ a: "refresh" }); };
     tickAll();
