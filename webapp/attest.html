@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Attestatsiya Pro | Matematika</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root{
+    --g0:#073A2F; --g1:#0A4F40; --g2:#048C64; --g3:#24A670;
+    --bg:#EEF6F2; --card:#FFFFFF; --line:#D5E8DF; --soft:#E6F4EC;
+    --gold:#F2B632; --gold2:#FFF3D1; --ink:#14302A; --mut:#667A73; --red:#B42318;
+    --sh:0 1px 2px rgba(10,60,48,.06), 0 6px 18px rgba(10,60,48,.07);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit}
+
+  /* ---- sarlavha ---- */
+  header{position:sticky;top:0;z-index:6;color:#fff;padding:12px 14px 12px;
+    background:linear-gradient(135deg,var(--g0) 0%,var(--g1) 55%,#0B6A52 100%);
+    box-shadow:0 4px 18px rgba(7,58,47,.28)}
+  header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+    background:linear-gradient(90deg,var(--gold),#FFD76A 50%,var(--gold))}
+  .hrow{display:flex;align-items:center;gap:11px}
+  .logo{flex:none;width:40px;height:40px;border-radius:13px;background:#fff;color:var(--g1);
+    display:grid;place-items:center;font-weight:900;font-size:15px;letter-spacing:-.5px;
+    box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .logo i{font-style:normal;color:var(--gold);text-shadow:0 0 0 #000}
+  .ttl{flex:1;min-width:0}
+  .ttl b{display:block;font-size:16.5px;font-weight:800;letter-spacing:.2px;line-height:1.15}
+  .ttl span{display:block;font-size:11.5px;opacity:.82;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #burger{flex:none;width:42px;height:42px;border-radius:13px;border:0;background:rgba(255,255,255,.14);
+    cursor:pointer;display:grid;place-items:center;transition:.15s}
+  #burger:active{background:rgba(255,255,255,.26)}
+  #burger i{display:block;width:20px;height:2.4px;background:#fff;border-radius:2px;margin:2.5px 0;transition:.2s}
+  #burger.on i:nth-child(1){transform:translateY(4.9px) rotate(45deg)}
+  #burger.on i:nth-child(2){opacity:0}
+  #burger.on i:nth-child(3){transform:translateY(-4.9px) rotate(-45deg)}
+
+  main{padding:16px 14px 44px;max-width:580px;margin:0 auto;animation:in .25s ease}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h2{font-size:19px;font-weight:800;margin:4px 2px 4px;letter-spacing:-.2px}
+  .sub{color:var(--mut);font-size:13px;margin:0 2px 14px}
+
+  /* ---- bosh karta ---- */
+  .hero{border-radius:20px;padding:18px 16px;color:#fff;margin-bottom:16px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:var(--sh)}
+  .hero:before{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;
+    background:rgba(255,255,255,.09)}
+  .hero:after{content:"";position:absolute;right:30px;bottom:-60px;width:110px;height:110px;border-radius:50%;
+    background:rgba(242,182,50,.22)}
+  .hero small{opacity:.85;font-size:12.5px}
+  .hero h3{margin:4px 0 12px;font-size:20px;font-weight:800;position:relative;z-index:1}
+  .stats{display:flex;gap:9px;position:relative;z-index:1}
+  .st{background:rgba(255,255,255,.15);border-radius:13px;padding:8px 12px;font-size:12px;backdrop-filter:blur(2px)}
+  .st b{display:block;font-size:18px;font-weight:800}
+
+  /* ---- kartalar ---- */
+  .card{background:var(--card);border-radius:18px;padding:15px;margin-bottom:12px;box-shadow:var(--sh);
+    border:1px solid var(--line);position:relative}
+  .card.acc{border-left:5px solid var(--g2)}
+  .card.acc.paid{border-left-color:var(--gold)}
+  .row{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+  .t{font-weight:800;font-size:15.5px;line-height:1.25}
+  .m{color:var(--mut);font-size:12.8px;margin-top:5px;line-height:1.4}
+  .chip{flex:none;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--g2)}
+  .chip.paid{background:var(--gold2);color:#8A6100}
+  .btn{display:block;width:100%;margin-top:13px;border:0;border-radius:13px;padding:13px 16px;font-size:14.5px;
+    font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--g2),var(--g3));
+    box-shadow:0 4px 12px rgba(4,140,100,.28);transition:.12s}
+  .btn:active{transform:scale(.98);box-shadow:none}
+  .btn.ghost{background:#fff;color:var(--g1);box-shadow:none;border:1.6px solid var(--g2)}
+  .btn.gold{background:linear-gradient(135deg,#F2B632,#FFCF5C);color:#4A3500;box-shadow:0 4px 12px rgba(242,182,50,.35)}
+  .empty{text-align:center;color:var(--mut);padding:34px 14px;font-size:14px;line-height:1.5}
+  .empty div{font-size:38px;margin-bottom:6px}
+
+  /* ---- profil ---- */
+  .ava{width:74px;height:74px;border-radius:50%;margin:2px auto 10px;display:grid;place-items:center;color:#fff;
+    font-weight:800;font-size:27px;background:linear-gradient(135deg,var(--g1),var(--g3));box-shadow:0 6px 16px rgba(4,140,100,.3)}
+  .pname{text-align:center;font-size:18px;font-weight:800}
+  .pph{text-align:center;color:var(--mut);font-size:13.5px;margin:3px 0 4px}
+  .kv{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #EAF3EE;font-size:14px}
+  .kv:last-child{border:0}.kv span{color:var(--mut)}.kv b{text-align:right}
+  input{width:100%;font-size:16px;padding:13px 14px;border:1.6px solid var(--line);border-radius:13px;outline:none;
+    margin-top:10px;background:#FAFDFB;color:var(--ink);transition:.15s}
+  input:focus{border-color:var(--g2);background:#fff;box-shadow:0 0 0 4px rgba(4,140,100,.12)}
+  .err{color:var(--red);font-size:13px;margin-top:7px;min-height:17px}
+
+  /* ---- yon menyu ---- */
+  #ov{position:fixed;inset:0;background:rgba(5,32,26,.5);opacity:0;pointer-events:none;transition:.22s;z-index:8;backdrop-filter:blur(2px)}
+  #ov.on{opacity:1;pointer-events:auto}
+  #dr{position:fixed;top:0;right:0;bottom:0;width:82%;max-width:310px;background:#fff;z-index:9;display:flex;flex-direction:column;
+    transform:translateX(104%);transition:transform .27s cubic-bezier(.2,.8,.2,1)}
+  #dr.on{transform:none;box-shadow:-10px 0 34px rgba(0,0,0,.18)}
+  .dh{padding:22px 18px 18px;color:#fff;background:linear-gradient(135deg,var(--g0),var(--g1) 60%,#0B6A52);position:relative}
+  .dh:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--gold)}
+  .dh .ava{margin:0 0 10px;width:54px;height:54px;font-size:20px;background:#fff;color:var(--g1);box-shadow:0 3px 10px rgba(0,0,0,.25)}
+  .dh b{display:block;font-size:16px;font-weight:800}
+  .dh span{font-size:12.5px;opacity:.85}
+  .dm{padding:10px 10px;flex:1;overflow:auto}
+  .mi{display:flex;gap:13px;align-items:center;width:100%;border:0;background:transparent;border-radius:14px;
+    padding:14px 12px;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;margin-bottom:3px;text-align:left;transition:.12s}
+  .mi svg{width:22px;height:22px;flex:none;stroke:var(--mut);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .mi.on{background:var(--soft);color:var(--g1)}
+  .mi.on svg{stroke:var(--g2)}
+  .mi:active{background:var(--soft)}
+  .df{padding:12px 14px 18px;border-top:1px solid var(--line)}
+  .ch{display:flex;gap:11px;align-items:center;width:100%;border:0;border-radius:14px;padding:12px;background:var(--soft);cursor:pointer;text-align:left}
+  .ch .lg{flex:none;width:38px;height:38px;border-radius:12px;background:var(--g1);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px}
+  .ch b{display:block;font-size:13.5px;color:var(--g1);line-height:1.2}
+  .ch span{font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="logo"><span>A<i>+</i></span></div>
+    <div class="ttl"><b>Attestatsiya Pro</b><span id="hsub">Matematika · ustozlar uchun</span></div>
+    <button id="burger" aria-label="Menyu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<div id="ov"></div>
+<nav id="dr">
+  <div class="dh"><div class="ava" id="dAva">A</div><b id="dName">—</b><span id="dPhone"></span></div>
+  <div class="dm">
+    <button class="mi" data-v="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg>Profilim</button>
+    <button class="mi" data-v="mock"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg>Mock testlar</button>
+    <button class="mi" data-v="kurs"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg>Kurslar</button>
+  </div>
+  <div class="df"><button class="ch" id="chBtn"><div class="lg">A+</div><div><b id="chName">Attestatsiya Pro | Matematika</b><span id="chLink">@Attestatsiyakanali</span></div></button></div>
+</nav>
+<main id="app"></main>
+
+<script>
+(function(){
+  var tg = window.Telegram && Telegram.WebApp;
+  if (tg){ try{ tg.ready(); tg.expand(); tg.setHeaderColor("#073A2F"); tg.setBackgroundColor("#EEF6F2"); }catch(e){} }
+  var P = new URLSearchParams(location.search);
+  var NAME = P.get("n") || "", PHONE = P.get("p") || "";
+  var KN = P.get("kn") || "Attestatsiya Pro | Matematika", KL = P.get("kl") || "@Attestatsiyakanali";
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function list(key){ var v = P.get(key) || ""; return v ? v.split("|").map(function(x){ return x.split("~"); }) : []; }
+  var TESTS = list("t"), KURS = list("k");
+  var app = document.getElementById("app"), dr = document.getElementById("dr"), ov = document.getElementById("ov"), bg = document.getElementById("burger");
+  function ini(n){ var w = (n || "").trim().split(/\s+/); return ((w[0] || "?")[0] + (w[1] ? w[1][0] : "")).toUpperCase(); }
+  function first(n){ var w = (n || "").trim().split(/\s+/); return w[1] || w[0] || "ustoz"; }
+  document.getElementById("dName").textContent = NAME || "Ustoz";
+  document.getElementById("dPhone").textContent = PHONE;
+  document.getElementById("dAva").textContent = ini(NAME);
+  document.getElementById("chName").textContent = KN;
+  document.getElementById("chLink").textContent = KL;
+  document.getElementById("hsub").textContent = "Matematika · ustozlar uchun";
+
+  function send(obj){
+    if (tg && tg.sendData){ tg.sendData(JSON.stringify(obj)); }
+    else { alert("Bu ilovani botdagi «📱 Attestatsiya ilovasi» tugmasi orqali oching."); }
+  }
+  function openUrl(u){
+    if (!u) return;
+    if (/^@/.test(u)) u = "https://t.me/" + u.slice(1);
+    if (tg && /^https:\/\/t\.me\//i.test(u) && tg.openTelegramLink) tg.openTelegramLink(u);
+    else if (tg && tg.openLink && /^https?:/i.test(u)) tg.openLink(u);
+    else window.open(u, "_blank");
+  }
+  function menu(on){ dr.classList.toggle("on", on); ov.classList.toggle("on", on); bg.classList.toggle("on", on); }
+  bg.onclick = function(){ menu(!dr.classList.contains("on")); };
+  ov.onclick = function(){ menu(false); };
+  document.getElementById("chBtn").onclick = function(){ openUrl(KL); };
+  Array.prototype.forEach.call(dr.querySelectorAll(".mi"), function(b){ b.onclick = function(){ show(b.dataset.v); menu(false); }; });
+
+  function render(html){
+    var n = app.cloneNode(false); n.innerHTML = html; app.parentNode.replaceChild(n, app); app = n;
+    window.scrollTo(0, 0);
+  }
+  function show(v){
+    Array.prototype.forEach.call(dr.querySelectorAll(".mi"), function(b){ b.classList.toggle("on", b.dataset.v === v); });
+    if (v === "profil") return profil();
+    if (v === "kurs") return kurs();
+    return mock();
+  }
+
+  function mock(){
+    var paidN = TESTS.filter(function(t){ return t[3] === "p"; }).length;
+    var h = '<div class="hero"><small>Xush kelibsiz 👋</small><h3>Salom, ' + esc(first(NAME)) + '!</h3>' +
+            '<div class="stats"><div class="st"><b>' + TESTS.length + '</b>faol test</div>' +
+            '<div class="st"><b>' + (TESTS.length - paidN) + '</b>bepul</div>' +
+            '<div class="st"><b>' + paidN + '</b>pullik</div></div></div>' +
+            '<h2>📝 Mock testlar</h2><p class="sub">Attestatsiyaga tayyorlanish uchun sinov testlari</p>';
+    if (!TESTS.length) h += '<div class="card empty"><div>⏳</div>Hozircha faol test yo‘q.<br>Yangi test qo‘shilganda kanalda e’lon qilinadi.</div>';
+    TESTS.forEach(function(t, i){
+      var paid = t[3] === "p";
+      h += '<div class="card acc ' + (paid ? "paid" : "") + '"><div class="row"><div><div class="t">' + esc(t[1] || ("Test " + t[0])) + '</div>' +
+           '<div class="m">⏰ ' + esc(t[2] || "") + ' gacha</div></div>' +
+           '<span class="chip ' + (paid ? "paid" : "") + '">' + (paid ? "💳 Pullik" : "🆓 Bepul") + '</span></div>' +
+           '<button class="btn ' + (paid ? "gold" : "") + '" data-i="' + i + '">' + (paid ? "To‘lov va topshirish" : "Topshirish") + '</button></div>';
+    });
+    render(h);
+    Array.prototype.forEach.call(app.querySelectorAll("button[data-i]"), function(b){
+      b.onclick = function(){ send({ a: "take", c: TESTS[+b.dataset.i][0] }); };
+    });
+  }
+
+  function kurs(){
+    var h = '<h2>🎓 Kurslar</h2><p class="sub">Attestatsiyaga tayyorlov kurslari</p>';
+    if (!KURS.length) h += '<div class="card empty"><div>📚</div>Kurslar tez orada qo‘shiladi.</div>';
+    KURS.forEach(function(k, i){
+      h += '<div class="card acc"><div class="t">' + esc(k[0] || "") + '</div>' +
+           (k[1] ? '<div class="m">' + esc(k[1]) + '</div>' : "") +
+           (k[2] ? '<button class="btn ghost" data-u="' + i + '">Batafsil</button>' : "") + '</div>';
+    });
+    render(h);
+    Array.prototype.forEach.call(app.querySelectorAll("button[data-u]"), function(b){
+      b.onclick = function(){ openUrl(KURS[+b.dataset.u][2]); };
+    });
+  }
+
+  function profil(){
+    render('<div class="card"><div class="ava">' + esc(ini(NAME)) + '</div><div class="pname">' + esc(NAME || "—") + '</div>' +
+      '<div class="pph">' + esc(PHONE || "Telefon kiritilmagan") + '</div></div>' +
+      '<div class="card"><div class="t">✏️ Ismni tahrirlash</div>' +
+      '<div class="m">Familiya va ismingizni to‘liq, xatosiz yozing. Sertifikatga aynan shunday yoziladi.</div>' +
+      '<input id="nn" type="text" autocomplete="name" placeholder="Masalan: Karimov Aziz" value="' + esc(NAME) + '">' +
+      '<div class="err" id="er"></div><button class="btn" id="sv">Saqlash</button></div>');
+    document.getElementById("sv").onclick = function(){
+      var v = document.getElementById("nn").value.trim().replace(/\s+/g, " ");
+      var er = document.getElementById("er");
+      if (v.split(" ").length < 2 || v.length < 5){ er.textContent = "Familiya va ismni to‘liq yozing (kamida 2 ta so‘z)."; return; }
+      if (/[0-9_@#$%^&*()+=<>\/\\|~]/.test(v)){ er.textContent = "Ismda raqam yoki belgi bo‘lmasligi kerak."; return; }
+      send({ a: "name", v: v });
+    };
+  }
+
+  show("mock");
+})();
+</script>
+</body>
+</html>
