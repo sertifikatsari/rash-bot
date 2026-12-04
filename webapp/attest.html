@@ -140,6 +140,26 @@
   var P = new URLSearchParams(location.search);
   var NAME = P.get("n") || "", PHONE = P.get("p") || "";
   var KN = P.get("kn") || "Attestatsiya Pro | Matematika", KL = P.get("kl") || "@Attestatsiyakanali";
+
+  /* ---- yangi o'zbek alifbosi: g‘→ğ, o‘→ö, sh→ş, ch→ç (matnlar eski yozuvda yoziladi, ko'rsatishda o'giriladi) ---- */
+  var EXC = {rash:1, rasch:1, mock:1, channel:1, chrome:1, share:1};
+  function ylw(w){
+    var b = w.replace(/[‘'’ʻʼ`]/g, "").toLowerCase();
+    if (EXC[b] || /(sinh|cosh|tanh|coth|sech|csch)$/.test(b)) return w;
+    function cs(lo, up){ return function(m){ return m.charAt(0) === m.charAt(0).toUpperCase() && m.charAt(0).toLowerCase() !== m.charAt(0) ? up : lo; }; }
+    return w.replace(/[Gg][‘'’ʻʼ`]/g, cs("ğ","Ğ")).replace(/[Oo][‘'’ʻʼ`]/g, cs("ö","Ö"))
+            .replace(/[Ss][Hh]/g, cs("ş","Ş")).replace(/[Cc][Hh]/g, cs("ç","Ç"));
+  }
+  function Y(t){
+    return String(t).split(/(<[^<>]+>|https?:\/\/\S+|@\w+|&\w+;)/).map(function(p, i){
+      return i % 2 ? p : p.replace(/[A-Za-z‘'’ʻʼ`]+/g, ylw);
+    }).join("");
+  }
+  function yTree(root){
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function(t){ var p = t.parentNode; if (p && !/^(SCRIPT|STYLE)$/.test(p.nodeName)) t.nodeValue = Y(t.nodeValue); });
+  }
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function list(key){ var v = P.get(key) || ""; return v ? v.split("|").map(function(x){ return x.split("~"); }) : []; }
   var TESTS = list("t"), KURS = list("k");
@@ -155,7 +175,7 @@
 
   function send(obj){
     if (tg && tg.sendData){ tg.sendData(JSON.stringify(obj)); }
-    else { alert("Bu ilovani botdagi «📱 Attestatsiya ilovasi» tugmasi orqali oching."); }
+    else { alert(Y("Bu ilovani botdagi «📱 Attestatsiya ilovasi» tugmasi orqali oching.")); }
   }
   function openUrl(u){
     if (!u) return;
@@ -171,7 +191,7 @@
   Array.prototype.forEach.call(dr.querySelectorAll(".mi"), function(b){ b.onclick = function(){ show(b.dataset.v); menu(false); }; });
 
   function render(html){
-    var n = app.cloneNode(false); n.innerHTML = html; app.parentNode.replaceChild(n, app); app = n;
+    var n = app.cloneNode(false); n.innerHTML = Y(html); app.parentNode.replaceChild(n, app); app = n;
     window.scrollTo(0, 0);
   }
   function show(v){
@@ -226,12 +246,13 @@
     document.getElementById("sv").onclick = function(){
       var v = document.getElementById("nn").value.trim().replace(/\s+/g, " ");
       var er = document.getElementById("er");
-      if (v.split(" ").length < 2 || v.length < 5){ er.textContent = "Familiya va ismni to‘liq yozing (kamida 2 ta so‘z)."; return; }
-      if (/[0-9_@#$%^&*()+=<>\/\\|~]/.test(v)){ er.textContent = "Ismda raqam yoki belgi bo‘lmasligi kerak."; return; }
+      if (v.split(" ").length < 2 || v.length < 5){ er.textContent = Y("Familiya va ismni to‘liq yozing (kamida 2 ta so‘z)."); return; }
+      if (/[0-9_@#$%^&*()+=<>\/\\|~]/.test(v)){ er.textContent = Y("Ismda raqam yoki belgi bo‘lmasligi kerak."); return; }
       send({ a: "name", v: v });
     };
   }
 
+  yTree(document.querySelector("header")); yTree(dr); document.title = Y(document.title);
   show("mock");
 })();
 </script>
