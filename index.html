@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Test javoblari</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathlive@0.111.1/mathlive.min.js"></script>
+<script defer src="mathlive/mathlive.min.js"
+  onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/mathlive@0.111.1/mathlive.min.js';document.head.appendChild(s);"></script>
 <style>
   :root{
     --bg: var(--tg-theme-bg-color, #ffffff);
     --bg2: var(--tg-theme-secondary-bg-color, #f3f4f7);
     --text: var(--tg-theme-text-color, #1b1f2a);
     --hint: var(--tg-theme-hint-color, #8a8f9c);
-    --accent: #048C64;            /* asosiy rang */
-    --accent-2: #A8E6CF;          /* oltin */
+    --accent: #1F7FD0;            /* asosiy rang */
+    --accent-2: #8FDAF7;          /* oltin */
     --ok: #1E9E5A;
     --warn: #E0692B;
     --card: var(--tg-theme-bg-color, #ffffff);
@@ -251,7 +252,7 @@
     let tries = 0;
     const wait = setInterval(() => {
       tries++;
-      if ((window.customElements && customElements.get("math-field")) || tries > 30){ clearInterval(wait); startFields(); }
+      if ((window.customElements && customElements.get("math-field")) || tries > 120){ clearInterval(wait); startFields(); }
     }, 100);
   }
 
@@ -267,7 +268,7 @@
     fields.forEach(F => F.box.classList.toggle("done", !!st.open[F.j]));
     const label = (MODE === "key" ? "Kalitni saqlash" : "Yuborish") + " (" + n + "/" + total + ")";
     if (tg && tg.MainButton){
-      tg.MainButton.setParams({ text: label, color: "#048C64", text_color: "#ffffff", is_visible: true });
+      tg.MainButton.setParams({ text: label, color: "#1F7FD0", text_color: "#ffffff", is_visible: true });
     } else {
       const b = document.getElementById("fallbackBtn"); b.style.display = "block"; b.textContent = label;
     }
