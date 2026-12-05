@@ -90,7 +90,13 @@
   const NC = Math.max(0, parseInt(P.get("nc") || "0", 10));
   const VAR = Math.min(6, Math.max(2, parseInt(P.get("v") || "4", 10)));
   const OL = (P.get("ol") || "").split(",").filter(Boolean);
-  const END = parseInt(P.get("e") || "0", 10);
+  const LIM = parseInt(P.get("lim") || "0", 10);               // har ustozga ajratilgan vaqt (daqiqa)
+  let START = Math.floor(Date.now() / 1000);
+  if (LIM && MODE !== "key"){
+    try { const k = "stt:" + CODE, v = parseInt(localStorage.getItem(k) || "0", 10); if (v) START = v; else localStorage.setItem(k, String(START)); } catch(e){}
+  }
+  let END = parseInt(P.get("e") || "0", 10);
+  if (LIM && MODE !== "key"){ const pe = START + LIM * 60; END = END ? Math.min(END, pe) : pe; }
   const FAN = P.get("f") || "";
   const NAME = P.get("n") || "";
   const TEXT_MODE = P.get("it") === "t";                         // t — oddiy matn klaviaturasi (ona tili, tarix...)
@@ -276,7 +282,7 @@
 
   function payload(){
     return JSON.stringify({ t: MODE === "key" ? "key" : "ans", c: CODE,
-      cl: st.closed, op: OL.map((_, j) => st.open[j] || "") });
+      cl: st.closed, op: OL.map((_, j) => st.open[j] || ""), st: LIM ? START : 0 });
   }
   function send(){
     const data = payload();

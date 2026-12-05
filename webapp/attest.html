@@ -386,8 +386,7 @@
            (+t[6] ? '<div class="m">⏱ Test uchun <b>' + (+t[6] >= 60 ? Math.round(+t[6] / 60 * 10) / 10 + " soat" : t[6] + " daqiqa") + '</b> vaqt beriladi</div>' : "") + '</div>' +
            '<span class="chip ' + (paid ? "paid" : "") + '">' + (paid ? "💳 Pullik" : "🆓 Bepul") + '</span></div>' +
            (t[5] === "1" ? '<span class="done">✅ Javobingiz qabul qilingan</span>' :
-            (t[7] ? '<button class="btn" data-q="' + i + '">▶️ Testni ishlash</button>' :
-            '<button class="btn ' + (paid ? "gold" : "") + '" data-i="' + i + '">' + (paid ? "To‘lov va topshirish" : "Topshirish") + '</button>')) + '</div>';
+            '<button class="btn" data-q="' + i + '">▶️ Testni ishlash</button>') + '</div>';
     });
     h += '<button class="lnk" id="rf">🔄 Ro‘yxatni yangilash</button>';
     render(h);
@@ -395,9 +394,10 @@
       b.onclick = function(){ send({ a: "take", c: TESTS[+b.dataset.i][0] }); };
     });
     Array.prototype.forEach.call(app.querySelectorAll("button[data-q]"), function(b){
-      b.onclick = function(){                               // savollar ilovaning o'zida, bitta-bitta chiqadi
+      b.onclick = function(){
         var t = TESTS[+b.dataset.q];
-        location.href = "savol.html?" + new URLSearchParams({ c: t[0], nc: "50", q: t[7], te: t[4], lim: t[6] || "0", f: "Attestatsiya", n: NAME }).toString();
+        if (t[7]) { location.href = "savol.html?" + new URLSearchParams({ c: t[0], nc: "50", q: t[7], te: t[4], lim: t[6] || "0", f: "Attestatsiya", n: NAME }).toString(); return; }
+        location.href = "index.html?" + new URLSearchParams({ m: "s", c: t[0], nc: "50", vv: "50x4", ol: "", e: t[4] || "0", lim: t[6] || "0", f: "Attestatsiya", n: NAME, it: "" }).toString();
       };
     });
     var rf = document.getElementById("rf"); if (rf) rf.onclick = function(){ send({ a: "refresh" }); };
@@ -670,7 +670,7 @@
   }
 
   yTree(document.querySelector("header")); yTree(dr); document.title = Y(document.title);
-  show("mock");
+  (function(){ var go = P.get("go"); if (go){ for (var i = 0; i < D.r.length; i++){ if (D.r[i].c === go && D.r[i].s && D.r[i].m){ show("natija"); detail(i); return; } } } show("mock"); })();
 
   /* ---- kanal logosi: shu papkadagi logo.png ni almashtirsangiz, ilova logosi o'zgaradi (yo'q bo'lsa A+ qoladi) ---- */
   (function(){
