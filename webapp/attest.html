@@ -160,6 +160,12 @@
   .lnk{display:block;width:100%;border:0;background:transparent;color:var(--g2);font-weight:800;font-size:13.5px;padding:12px 0 2px;cursor:pointer}
   svg.sp{width:100%;height:96px;display:block;margin-top:6px}
 
+
+  .qs.sel{outline:3px solid #1F7FD0;outline-offset:1px}
+  .qinfo{position:fixed;left:10px;right:10px;bottom:10px;z-index:30;border-radius:16px;padding:12px 14px;background:#fff;box-shadow:0 10px 30px rgba(14,27,61,.28);border-left:6px solid #34B67C;font-size:13.5px;line-height:1.6}
+  .qinfo.bad{border-left-color:#E5493A}
+  .qinfo .qh{display:flex;justify-content:space-between;font-size:15px}
+  .qinfo .qt{margin-top:2px;color:#14213F}.qinfo .qa{color:#64748B}.qinfo i{font-style:normal;font-weight:800;color:#14213F}
   /* ---- afsonaviy yutuq ---- */
   .lg{position:relative;overflow:hidden;border-radius:20px;padding:18px 16px;margin:0 0 14px;text-align:center;color:#fff;
     background:linear-gradient(145deg,#0E1B3D,#1F3F86 60%,#0E1B3D);border:1.5px solid rgba(255,214,102,.45)}
@@ -458,7 +464,7 @@
   function cells(m, from, to, round){
     var o = "";
     for (var k = from; k < Math.min(to, m.length); k++)
-      o += '<div class="qs ' + (m.charAt(k) === "1" ? "" : "x") + (round ? " rd" : "") + '">' + (k + 1) + '</div>';
+      o += '<div class="qs ' + (m.charAt(k) === "1" ? "" : "x") + (round ? " rd" : "") + '" data-qn="' + k + '" style="cursor:pointer">' + (k + 1) + '</div>';
     return o;
   }
   function tlist(r, ok){
@@ -492,8 +498,25 @@
     h += '<details class="acc2" ' + (bad[1] ? "open" : "") + '><summary><i style="background:#E5493A"></i>Qo‘shimcha tayyorgarlik tavsiya etiladigan mavzular<span class="pill r">' + bad[1] + '</span></summary>' +
          (bad[1] ? bad[0] : '<div class="empty" style="padding:14px">🎉 Hammasi to‘g‘ri!</div>') + '</details>' +
          '<details class="acc2"><summary><i style="background:#1F7FD0"></i>Sinovlarga tayyorgarlik darajasi yetarli mavzular<span class="pill g">' + good[1] + '</span></summary>' + good[0] + '</details>';
+    h += '<div id="qi" class="qinfo" hidden></div>';
     render(h);
     document.getElementById("bk").onclick = natija;
+    var nc2 = (r.u || "").length, box = document.getElementById("qi");
+    Array.prototype.forEach.call(app.querySelectorAll("[data-qn]"), function(el){
+      el.onclick = function(){
+        var q = +el.dataset.qn, ok = r.m.charAt(q) === "1", you, key;
+        if (q < nc2){ you = r.u.charAt(q); key = r.k.charAt(q); } else { you = (r.uo || [])[q - nc2]; key = (r.ko || [])[q - nc2]; }
+        you = (you === "-" || you === "" || you == null) ? "javobsiz" : you;
+        Array.prototype.forEach.call(app.querySelectorAll(".qs.sel"), function(x){ x.classList.remove("sel"); });
+        el.classList.add("sel");
+        box.className = "qinfo " + (ok ? "ok" : "bad"); box.hidden = false;
+        box.innerHTML = '<div class="qh"><b>' + (q + 1) + '-savol</b><span>' + (ok ? "✅ To‘g‘ri" : "❌ Noto‘g‘ri") + '</span></div>' +
+          '<div class="qt">📚 Mavzu: <b>' + esc(topic(q)) + '</b></div>' +
+          (ok ? '<div class="qa">Siz to‘g‘ri javob berdingiz: <i>' + esc(key) + '</i></div>' : '<div class="qa">Sizniki: <i>' + esc(you) + '</i> · To‘g‘ri javob: <i>' + esc(key) + '</i></div>') +
+          (ok ? "" : '<div class="qa" style="margin-top:4px">Shu mavzuni takrorlang.</div>');
+        yTree(box); app.style.paddingBottom = "120px";
+      };
+    });
   }
 
   /* ---------------- Reyting ---------------- */
