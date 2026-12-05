@@ -166,6 +166,20 @@
   .qinfo.bad{border-left-color:#E5493A}
   .qinfo .qh{display:flex;justify-content:space-between;font-size:15px}
   .qinfo .qt{margin-top:2px;color:#14213F}.qinfo .qa{color:#64748B}.qinfo i{font-style:normal;font-weight:800;color:#14213F}
+
+  .grid.tap .qs{position:relative}
+  .grid.tap .qs:after{content:"i";position:absolute;top:-6px;right:-6px;width:15px;height:15px;border-radius:50%;background:#1F7FD0;color:#fff;font-size:10px;font-weight:800;font-style:italic;display:grid;place-items:center;font-family:Georgia,serif}
+  .qinfo .qx{position:absolute;top:8px;right:10px;width:30px;height:30px;border:0;border-radius:50%;background:#EEF3FA;color:#14213F;font-size:17px;font-weight:800;cursor:pointer}
+  .qinfo .qh{padding-right:34px}
+  .dg h4{margin:0 0 6px;font-size:14.5px;color:#14213F}
+  .dg .br{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:5px 0}.dg .br span{width:112px;color:#475569}
+  .dg .br div{flex:1;height:9px;border-radius:6px;background:#E3ECF7;overflow:hidden}.dg .br div i{display:block;height:100%;border-radius:6px}
+  .dg .br b{width:46px;text-align:right}
+  .dg .it{border-top:1px solid #E3ECF7;padding:10px 0;font-size:13px;line-height:1.55}
+  .dg .it b{color:#14213F}.dg .it .tg{display:inline-block;background:#FDECEA;color:#C0392B;border-radius:8px;padding:1px 7px;font-size:11.5px;font-weight:800;margin-left:4px}
+  .dg .it em{display:block;font-style:normal;color:#64748B;margin-top:3px}
+  .dg .day{display:flex;gap:10px;padding:7px 0;border-top:1px solid #E3ECF7;font-size:13px}.dg .day b{flex:none;width:58px;color:#1F7FD0}
+  .lock{border:1.5px dashed #F2B632;background:#FFF9E8;border-radius:16px;padding:14px;margin-top:12px;font-size:13px;line-height:1.55}
   /* ---- afsonaviy yutuq ---- */
   .lg{position:relative;overflow:hidden;border-radius:20px;padding:18px 16px;margin:0 0 14px;text-align:center;color:#fff;
     background:linear-gradient(145deg,#0E1B3D,#1F3F86 60%,#0E1B3D);border:1.5px solid rgba(255,214,102,.45)}
@@ -267,7 +281,7 @@
   var tg = window.Telegram && Telegram.WebApp;
   if (tg){ try{ tg.ready(); tg.expand(); tg.setHeaderColor("#0E1B3D"); tg.setBackgroundColor("#EDF4FC"); }catch(e){} }
   var P = new URLSearchParams(location.search);
-  var NAME = P.get("n") || "", PHONE = P.get("p") || "", TF = P.get("tf") || "";
+  var PRICE = parseInt(P.get("pr") || "0", 10) || 0, NAME = P.get("n") || "", PHONE = P.get("p") || "", TF = P.get("tf") || "";
   var KN = P.get("kn") || "Attestatsiya Pro | Matematika", KL = P.get("kl") || "@Attestatsiyakanali";
 
   /* ---- yangi o'zbek alifbosi: g‘→ğ, o‘→ö, sh→ş, ch→ç (matnlar eski yozuvda yoziladi, ko'rsatishda o'giriladi) ---- */
@@ -392,10 +406,16 @@
            (+t[6] ? '<div class="m">⏱ Test uchun <b>' + (+t[6] >= 60 ? Math.round(+t[6] / 60 * 10) / 10 + " soat" : t[6] + " daqiqa") + '</b> vaqt beriladi</div>' : "") + '</div>' +
            '<span class="chip ' + (paid ? "paid" : "") + '">' + (paid ? "💳 Pullik" : "🆓 Bepul") + '</span></div>' +
            (t[5] === "1" ? '<span class="done">✅ Javobingiz qabul qilingan</span>' :
-            '<button class="btn" data-q="' + i + '">▶️ Testni ishlash</button>') + '</div>';
+            (paid && t[8] === "0" ?
+              '<div class="lock">💳 <b>Bu pullik test' + (PRICE ? " — " + som(PRICE) : "") + '.</b><br>Pullik testda ball va daraja bilan birga <b>shaxsiy tashxis</b> (qaysi mavzuda xato qilganingiz), <b>tavsiyalar</b> va <b>7 kunlik reja</b> beriladi. Testni ishlash uchun avval to‘lov qiling.</div>' +
+              '<button class="btn gold" data-pay="' + i + '">💳 To‘lov qilish</button>' :
+              '<button class="btn" data-q="' + i + '">▶️ Testni ishlash</button>')) + '</div>';
     });
     h += '<button class="lnk" id="rf">🔄 Ro‘yxatni yangilash</button>';
     render(h);
+    Array.prototype.forEach.call(app.querySelectorAll("button[data-pay]"), function(b){
+      b.onclick = function(){ send({ a: "pay", c: TESTS[+b.dataset.pay][0] }); };
+    });
     Array.prototype.forEach.call(app.querySelectorAll("button[data-i]"), function(b){
       b.onclick = function(){ send({ a: "take", c: TESTS[+b.dataset.i][0] }); };
     });
@@ -450,6 +470,47 @@
   /* ---- mavzular (1–35 matematika, 36–40 kasbiy standart, 41–50 pedagogika); /mavzular bilan almashtirish mumkin ---- */
   var TOP = ["Algebraik qoidalar va formulalar", "Sonli ifodalar", "Algebraik ifodalar", "EKUB va EKUK", "Kvadrat funksiya va uning xossalari", "Foiz va aralashmaga oid matnli masalalar", "Ishga oid matnli masalalar", "Harakatga oid matnli masalalar", "Arifmetik progressiyaga oid masalalar", "Tenglamalar sistemasi", "Trigonometrik tenglamalar", "Logarifmik va ko‘rsatkichli tenglama va tengsizliklar", "Nyuton binomi", "Parametr qatnashgan tenglamalar", "Irratsional tenglama va tengsizliklar", "Kombinatorika elementlari", "Hodisaning ehtimolligi", "Funksiyaning hosilasi", "Hosilaning tatbig‘i", "Aniq integral", "Integralning tatbig‘i", "Aksioma va teoremalar", "Parallel to‘g‘ri chiziqlar va burchaklar", "Vektorlar", "To‘g‘ri burchakli uchburchaklar", "Uchburchak yuzi", "Sinuslar va kosinuslar teoremasi", "Parallelogramm, romb va ularning xossalari", "Silindrning hajmi va to‘la sirtining yuzi", "Konus hajmi va yoyilmasi", "Trapetsiya va uning xossalari", "Aylanaga ichki chizilgan ko‘pburchaklar", "Ko‘pyoqlarning tekislik bilan kesimi", "Piramidaning tekislik bilan kesimi", "Piramidaga tashqi va ichki chizilgan shar", "Kasbiy standart", "Kasbiy standart", "Kasbiy standart", "Kasbiy standart", "Kasbiy standart", "Umumiy pedagogika", "Umumiy pedagogika", "Umumiy pedagogika", "Umumiy pedagogika", "Umumiy pedagogika", "O‘qitish metodikasi", "O‘qitish metodikasi", "O‘qitish metodikasi", "Umumiy pedagogika", "Umumiy pedagogika"];
   if (D.tp && D.tp.length) TOP = D.tp.concat(TOP.slice(D.tp.length));
+  /* ---- tashxis bazasi: har mavzu uchun nimani o'rganish va odatiy xato ---- */
+  var KB = {
+    "Algebraik qoidalar va formulalar": ["Qisqa ko‘paytirish formulalarini (kvadrat ayirma, yig‘indi/ayirma kvadrati va kubi) yoddan yozib chiqing va har kuni 10 ta ifodani formula bilan soddalashtiring.", "qavs ochishda ishora tushib qolishi, formulani teskari qo‘llay olmaslik"],
+    "Sonli ifodalar": ["Amallar tartibi, darajalar va ildizlar xossalari, kasr bilan amallarni takrorlang; murakkab ifodani bo‘laklarga bo‘lib hisoblashni mashq qiling.", "manfiy daraja va ildiz ishorasida adashish, kasrni umumiy maxrajga keltirishdagi hisob xatosi"],
+    "Algebraik ifodalar": ["Ko‘paytuvchilarga ajratish usullarini (umumiy ko‘paytuvchi, guruhlash, kvadrat uchhad) va algebraik kasrlarni qisqartirishni mashq qiling.", "kasrni qisqartirishda qo‘shiluvchini qisqartirib yuborish, aniqlanish sohasini unutish"],
+    "EKUB va EKUK": ["Sonlarni tub ko‘paytuvchilarga ajratib EKUB va EKUKni topishni, hamda EKUB·EKUK = a·b munosabatini bog‘langan masalalarda qo‘llashni o‘rganing.", "EKUB bilan EKUKni almashtirib yuborish, tub ko‘paytuvchi darajasini noto‘g‘ri tanlash"],
+    "Kvadrat funksiya va uning xossalari": ["Parabola uchi, o‘qi, nollari va yo‘nalishini topishni, eng katta/eng kichik qiymat va oraliqdagi qiymatlar to‘plamini grafik bilan birga ishlang.", "uchi koordinatasini (−b/2a) noto‘g‘ri hisoblash, oraliq chegarasini hisobga olmaslik"],
+    "Foiz va aralashmaga oid matnli masalalar": ["Foizni kasrga aylantirish, «necha foizga oshdi/kamaydi» va ketma-ket foiz o‘zgarishi hamda eritma/aralashma konsentratsiyasi masalalarini jadval bilan yeching.", "ketma-ket foizni oddiy qo‘shib yuborish, aralashma massasini emas ulushini olish"],
+    "Ishga oid matnli masalalar": ["Ish = unumdorlik × vaqt formulasini o‘rnating, butun ishni 1 deb oling va birgalikdagi ish tezligini qo‘shish orqali toping; 8–10 ta tipik masalani yeching.", "unumdorlikni emas vaqtni qo‘shish, birgalikdagi ish vaqtini noto‘g‘ri chiqarish"],
+    "Harakatga oid matnli masalalar": ["Tezlik–vaqt–masofa uchligini, qarama-qarshi, quvib yetish va oqim bo‘ylab/oqimga qarshi harakat sxemalarini chizib yeching.", "yaqinlashish va quvib yetishda tezlikni qo‘shish/ayirishni almashtirish, birliklarni (km/soat, m/s) aralashtirish"],
+    "Arifmetik progressiyaga oid masalalar": ["aₙ = a₁ + (n−1)d va Sₙ formulalarini yod oling; berilganlardan a₁ va d ni topib, so‘ng so‘ralgan hadga o‘tishni mashq qiling.", "n−1 o‘rniga n ishlatish, yig‘indi formulasining ikki shaklini aralashtirish"],
+    "Tenglamalar sistemasi": ["O‘rniga qo‘yish va qo‘shish usullarini, hamda simmetrik va bir jinsli sistemalarni yechishni mashq qiling; javobni har ikkala tenglamaga qo‘yib tekshiring.", "bitta noma’lumni topib to‘xtab qolish, tekshirmasdan chet ildiz qoldirish"],
+    "Trigonometrik tenglamalar": ["sin x = a, cos x = a, tg x = a ning umumiy yechimlarini va birlik aylanadagi asosiy burchaklarni yod oling; keyin tenglamani oddiy ko‘rinishga keltirishni mashq qiling.", "yechimdagi (−1)ⁿ va 2πn ni adashtirish, ildiz olish chegarasini hisobga olmaslik"],
+    "Logarifmik va ko‘rsatkichli tenglama va tengsizliklar": ["Logarifm xossalari, asosni almashtirish va aniqlanish sohasini (argument > 0) tekshirishni mashq qiling; tengsizlikda asos 0<a<1 bo‘lsa ishora o‘zgarishini unutmang.", "aniqlanish sohasini tekshirmaslik, asos birdan kichik bo‘lganda tengsizlik ishorasini o‘zgartirmaslik"],
+    "Nyuton binomi": ["(a+b)ⁿ yoyilmasining umumiy hadi Tₖ₊₁ = Cₙᵏ aⁿ⁻ᵏ bᵏ ni va Paskal uchburchagini o‘rganing; koeffitsiyent va nomerli hadni topish masalalarini yeching.", "had raqamini k bilan k+1 ni adashtirish, kombinatsiya hisobidagi xato"],
+    "Parametr qatnashgan tenglamalar": ["Parametrli kvadrat tenglamada diskriminant va Viyet teoremasi bo‘yicha holatlarga ajratib yeching; har bir holatni alohida yozib chiqing.", "parametrning xos qiymatlarini (a = 0) tushirib qoldirish, holatlardan birini tekshirmaslik"],
+    "Irratsional tenglama va tengsizliklar": ["Ildizli tenglamani kvadratga ko‘tarib yechgach albatta tekshiring; tengsizlikda ildiz ostining manfiymasligi shartini yozing.", "kvadratga ko‘targandan keyin chet ildizni tekshirmaslik, ildiz osti shartini unutish"],
+    "Kombinatorika elementlari": ["O‘rin almashtirish, o‘rinlashtirish va guruhlash formulalarini farqlashni (tartib muhimmi?) misollar bilan mashq qiling.", "tartib muhim/muhim emasligini farqlamaslik, faktorialni noto‘g‘ri qisqartirish"],
+    "Hodisaning ehtimolligi": ["Klassik ehtimollik P = m/n, qo‘shish va ko‘paytirish qoidalarini, hamda qarama-qarshi hodisa usulini (1 − P) mashq qiling.", "sinov natijalarini sanashda takrorlash yoki tushirib qoldirish, bog‘liq/bog‘liqmas hodisani aralashtirish"],
+    "Funksiyaning hosilasi": ["Hosila jadvali, yig‘indi, ko‘paytma, bo‘linma va murakkab funksiya hosilasi qoidalarini har kuni 10 ta misolda mashq qiling.", "murakkab funksiyada ichki funksiya hosilasini ko‘paytirishni unutish"],
+    "Hosilaning tatbig‘i": ["Urinma tenglamasi, o‘sish/kamayish oraliqlari va ekstremumlarni topish algoritmini (f′ = 0 → ishora tahlili) bosqichma-bosqich yozing; kesmada eng katta/eng kichik qiymatni chetki nuqtalar bilan solishtiring.", "kesma chetlarini solishtirmaslik, urinish nuqtasini va burchak koeffitsiyentini aralashtirish"],
+    "Aniq integral": ["Boshlang‘ich funksiyalar jadvali, Nyuton–Leybnits formulasi va o‘zgaruvchini almashtirish usulini mashq qiling; chegaralarni qo‘yishda tartibga e’tibor bering.", "chegaralarga qiymat qo‘yishda ayirish tartibi, almashtirishda integral chegarasini yangilamaslik"],
+    "Integralning tatbig‘i": ["Egri chiziqli trapetsiya yuzini topishni, grafiklar kesishgan nuqtalarni chegara qilib olishni va aylanish jismi hajmi formulasini mashq qiling.", "ikki grafik orasidagi yuzda yuqori–pastki funksiyani adashtirish, kesishish nuqtalarini topmaslik"],
+    "Aksioma va teoremalar": ["Planimetriya asosiy aksiomalari va teorema shartlarini o‘qing; «agar … bo‘lsa, … bo‘ladi» ko‘rinishida to‘g‘ri va teskari tasdiqni farqlashni mashq qiling.", "teoremaga teskari tasdiqni to‘g‘ri deb hisoblash"],
+    "Parallel to‘g‘ri chiziqlar va burchaklar": ["Ikki parallel to‘g‘ri chiziqni kesuvchi hosil qilgan burchaklar (ichki almashinuvchi, mos, bir tomonli) munosabatlarini chizma ustida belgilab chiqing.", "bir tomonli burchaklar yig‘indisini 180° o‘rniga tengligini deb olish"],
+    "Vektorlar": ["Vektorni koordinatalar bilan ifodalash, skalyar ko‘paytma va vektorlar orasidagi burchak formulasini, hamda kollinearlik/perpendikulyarlik shartlarini mashq qiling.", "skalyar ko‘paytmada koordinatalarni noto‘g‘ri juftlash, uzunlik formulasida ildizni tushirish"],
+    "To‘g‘ri burchakli uchburchaklar": ["Pifagor teoremasi, sin/cos/tg ta’riflari, balandlikning proporsional kesmalari va 30°/45° uchburchaklar munosabatlarini yoddan biling.", "sinus bilan kosinusni katet tanlashda adashtirish, balandlik xossasini qo‘llamaslik"],
+    "Uchburchak yuzi": ["Yuz formulalarini (½ah, ½ab·sinC, Geron, S = pr, S = abc/4R) qaysi berilganda qaysi biri qulayligini jadvalga yozib mashq qiling.", "balandlikni mos tomonga tushirmaslik, Geron formulasida yarim perimetrni qo‘shib yuborish"],
+    "Sinuslar va kosinuslar teoremasi": ["a² = b² + c² − 2bc·cosA va a/sinA = 2R teoremalarini qachon qo‘llashni (ikki tomon va orasidagi burchak / tomon va qarshisidagi burchak) ajrating.", "kosinus teoremasida ishorani adashtirish, tashqi chizilgan aylana radiusini unutish"],
+    "Parallelogramm, romb va ularning xossalari": ["Parallelogramm diagonallari, burchaklari va yuzi, rombning diagonallari perpendikulyarligi va yuz formulalarini (ah, ab·sinα, ½d₁d₂) mashq qiling.", "rombda diagonallar yarmini butun deb olish, parallelogramm yuzida qiya tomonni balandlik deb olish"],
+    "Silindrning hajmi va to‘la sirtining yuzi": ["V = πR²H, yon sirt 2πRH va to‘la sirt 2πR(R+H) formulalarini, hamda o‘q kesimi to‘rtburchak ekanini chizma bilan o‘rganing.", "to‘la sirtda asoslar yuzini qo‘shmaslik, diametr va radiusni almashtirish"],
+    "Konus hajmi va yoyilmasi": ["V = ⅓πR²H, yon sirt πRl, yoyilma sektorining burchagi (360°·R/l) va l² = R² + H² bog‘lanishini mashq qiling.", "hajmdagi ⅓ ni unutish, yasovchi bilan balandlikni almashtirish"],
+    "Trapetsiya va uning xossalari": ["Trapetsiyaning o‘rta chizig‘i, yuzi (o‘rta chiziq × balandlik), teng yonli trapetsiya xossalari va ichki/tashqi chizilgan aylana shartlarini o‘rganing.", "o‘rta chiziqni asoslar yig‘indisi deb olish, balandlikni yon tomon deb olish"],
+    "Aylanaga ichki chizilgan ko‘pburchaklar": ["Markaziy va ichki chizilgan burchak munosabati, chizilgan to‘rtburchak shartlari (qarama-qarshi burchaklar yig‘indisi 180°) va muntazam ko‘pburchak radiusini topishni mashq qiling.", "ichki chizilgan burchakni markaziy burchak deb hisoblash"],
+    "Ko‘pyoqlarning tekislik bilan kesimi": ["Kesim yasash usullari (izlar usuli, parallellik xossalari) bo‘yicha 5–6 ta chizma ishlang; kesim shakli va yuzini bosqichma-bosqich toping.", "kesim tekisligining qirralar bilan kesishish nuqtalarini noto‘g‘ri topish"],
+    "Piramidaning tekislik bilan kesimi": ["Piramida balandligi va apofemasi orqali kesim yuzini topishni, asosga parallel kesimda o‘xshashlik koeffitsiyenti (yuz — k², hajm — k³) qoidasini mashq qiling.", "o‘xshashlik koeffitsiyentini yuzga to‘g‘ridan-to‘g‘ri qo‘llash"],
+    "Piramidaga tashqi va ichki chizilgan shar": ["Piramida atrofiga chizilgan shar markazi balandlikda yotishi va ichki chizilgan shar radiusi r = 3V/S formulasini (hajm, to‘la sirt) mashq qiling.", "tashqi va ichki shar radiusi formulalarini almashtirish"],
+    "Kasbiy standart": ["«O‘qituvchining kasbiy standarti» hujjatidagi mehnat vazifalari, zarur bilim va ko‘nikmalar bo‘limlarini o‘qib, har bir vazifaga mos misol yozib chiqing; savollar ko‘pincha vazifani kompetensiyaga moslashga asoslanadi.", "o‘xshash vazifalarni aralashtirish, hujjat iboralarini bilmaslik"],
+    "Umumiy pedagogika": ["Ta’lim to‘g‘risidagi qonun, didaktik tamoyillar, ta’lim shakllari va tarbiya metodlarini asosiy tushunchalar jadvaliga yozib, har bir tushunchaga qisqa ta’rif va misol yozing.", "o‘xshash atamalarni (metod, usul, vosita, shakl) aralashtirish"],
+    "O‘qitish metodikasi": ["Matematika o‘qitish metodlari, dars turlari va bosqichlari, formativ va summativ baholash hamda Blum taksonomiyasini real dars misollari bilan o‘rganing.", "baholash turlarini va metodlarni almashtirish, dars bosqichi vazifasini noto‘g‘ri belgilash"]
+  };
   function topic(q){ return TOP[q] || ("Savol " + (q + 1)); }
 
   /* ---------------- Test sinovi natijalari (savol-savol, mavzular bo‘yicha) ---------------- */
@@ -480,6 +541,48 @@
     }
     return [o, n];
   }
+
+  function diagnostika(r){
+    var nc = (r.u || "").length, tot = r.m.length, b = r.b || 0, blank = 0, byT = {};
+    for (var q = 0; q < tot; q++){
+      var nm = topic(q), g = byT[nm] || (byT[nm] = {n: nm, lost: 0, all: 0, qs: []});
+      g.all++;
+      if (r.m.charAt(q) !== "1"){ g.lost++; g.qs.push(q + 1); if (q < nc && r.u.charAt(q) === "-") blank++; }
+    }
+    var secs = [["Matematika", 0, 35, "#1F7FD0"], ["Kasbiy standart", 35, 40, "#8E6BD8"], ["Pedagogik mahorat", 40, 50, "#18A56E"]], sd = [];
+    secs.forEach(function(x){ var n = 0, t = 0; for (var k = x[1]; k < Math.min(x[2], tot); k++){ t++; n += r.m.charAt(k) === "1" ? 1 : 0; } if (t) sd.push({n: x[0], c: x[3], v: n, t: t, p: Math.round(100 * n / t)}); });
+    var lst = Object.keys(byT).map(function(k){ return byT[k]; }).filter(function(g){ return g.lost > 0; })
+      .sort(function(a, z){ return z.lost - a.lost || (z.lost / z.all) - (a.lost / a.all); });
+    var h = '<div class="card dg"><h4>🩺 Shaxsiy tashxis</h4>';
+    sd.forEach(function(x){ h += '<div class="br"><span>' + x.n + '</span><div><i style="width:' + x.p + '%;background:' + x.c + '"></i></div><b>' + x.v + '/' + x.t + '</b></div>'; });
+    var sorted = sd.slice().sort(function(a, z){ return z.p - a.p; });
+    if (sorted.length > 1) h += '<div class="m" style="margin-top:6px">💪 Eng kuchli bo‘lim: <b>' + sorted[0].n + '</b> (' + sorted[0].p + '%). ⚠️ Eng zaif bo‘lim: <b>' + sorted[sorted.length - 1].n + '</b> (' + sorted[sorted.length - 1].p + '%).</div>';
+    var lv = [[60, "2-toifa"], [70, "1-toifa"], [80, "Oliy toifa"]], nx = null;
+    for (var i = 0; i < lv.length; i++){ if (b < lv[i][0]){ nx = lv[i]; break; } }
+    if (nx){ var need = Math.ceil((nx[0] - b) / 2); h += '<div class="m" style="margin-top:6px">🎯 <b>' + nx[1] + '</b> uchun yana <b>' + (nx[0] - b) + ' ball</b> kerak — ya’ni <b>' + need + ' ta</b> savolni ko‘proq to‘g‘ri ishlash. ' + (lst.length ? 'Eng tez yo‘l: pastdagi «birinchi navbatda» mavzularni o‘rganish.' : '') + '</div>'; }
+    else h += '<div class="m" style="margin-top:6px">🏆 Siz Oliy toifa darajasidagi ball to‘pladingiz. Natijani saqlab qolish uchun xato mavzularni takrorlang.</div>';
+    if (blank >= 3) h += '<div class="m" style="margin-top:6px">⏱ <b>' + blank + ' ta savolga javob bermagansiz.</b> Noto‘g‘ri javob uchun ball ayirilmaydi, shuning uchun bilmaganda ham eng ehtimolli variantni belgilang. Vaqtingiz yetmagan bo‘lsa — oson savollardan boshlab, qiyinlarini oxiriga qoldiring.</div>';
+    h += '</div>';
+    if (lst.length){
+      h += '<div class="card dg"><h4>📌 Birinchi navbatda o‘rganing</h4>';
+      lst.slice(0, 5).forEach(function(g, i){
+        var k = KB[g.n];
+        h += '<div class="it"><b>' + (i + 1) + '. ' + esc(g.n) + '</b><span class="tg">' + g.lost + ' ta xato</span><em>Savollar: ' + g.qs.join(", ") + '</em>' +
+             (k ? '<div style="margin-top:4px">📖 <b>Nima qilish kerak:</b> ' + esc(k[0]) + '</div><em>⚠️ Odatiy xato: ' + esc(k[1]) + '.</em>' : '') + '</div>';
+      });
+      h += '</div>';
+      var pl = lst.slice(0, 3), days = [];
+      if (pl[0]) days.push(["1–2-kun", esc(pl[0].n) + ": qoidalarni o‘qing, so‘ng shu mavzudan 15–20 ta misol yeching va xatolaringizni daftarga yozing."]);
+      if (pl[1]) days.push(["3–4-kun", esc(pl[1].n) + ": xuddi shu tartibda ishlang — avval nazariya, keyin 15 ta misol."]);
+      if (pl[2]) days.push(["5-kun", esc(pl[2].n) + ": 10–15 ta misol; tushunmagan joyingizni yozib qo‘ying."]);
+      days.push(["6-kun", "Hammasini takrorlang: bu testdagi xato qilgan savollaringizni qaytadan, yordamsiz yeching."]);
+      days.push(["7-kun", "Yangi mock testni vaqt bilan (2 soat) ishlang va natijani shu tashxis bilan solishtiring."]);
+      h += '<div class="card dg"><h4>📅 7 kunlik reja</h4>';
+      days.forEach(function(d){ h += '<div class="day"><b>' + d[0] + '</b><span>' + d[1] + '</span></div>'; });
+      h += '</div>';
+    }
+    return h;
+  }
   function detail(i){
     var r = D.r[i], tot = r.m.length, c = (r.m.match(/1/g) || []).length, p = pc(r.b != null ? r.b : c, r.bm || tot);
     var h = '<button class="back" id="bk">← Natijalarim</button>' +
@@ -490,19 +593,31 @@
       '<div style="color:#64748B">✅ <b style="color:#14213F">' + c + '</b> / ' + tot + ' to‘g‘ri' + (r.o ? ' · 🏆 <b style="color:#14213F">' + r.o + '/' + r.j + '</b>' : "") + '</div>' +
       '<div style="color:#64748B">🎓 Daraja: <b style="color:' + (r.dr ? "#0A6B4C" : "#C0392B") + '">' + (r.dr ? esc(r.dr) : "toifa balli yetarli emas") + '</b></div></div></div>' +
       '<div class="lg2"><span><i class="qs mini"></i><i class="qs mini rd"></i> To‘g‘ri javoblar</span><span><i class="qs x mini"></i><i class="qs x mini rd"></i> Noto‘g‘ri javoblar</span><span><i class="qs mini rd"></i> Kasbiy standart</span></div>' +
-      '<div class="sl">Asosiy fan</div><div class="grid">' + cells(r.m, 0, 35, false) + '</div>';
-    if (tot > 35) h += '<div class="sl">Kasbiy standart</div><div class="grid">' + cells(r.m, 35, 40, true) + '</div>';
-    if (tot > 40) h += '<div class="sl">Pedagogik mahorat</div><div class="grid">' + cells(r.m, 40, 999, false) + '</div>';
-    h += '</div>';
-    var bad = tlist(r, false), good = tlist(r, true);
-    h += '<details class="acc2" ' + (bad[1] ? "open" : "") + '><summary><i style="background:#E5493A"></i>Qo‘shimcha tayyorgarlik tavsiya etiladigan mavzular<span class="pill r">' + bad[1] + '</span></summary>' +
-         (bad[1] ? bad[0] : '<div class="empty" style="padding:14px">🎉 Hammasi to‘g‘ri!</div>') + '</details>' +
-         '<details class="acc2"><summary><i style="background:#1F7FD0"></i>Sinovlarga tayyorgarlik darajasi yetarli mavzular<span class="pill g">' + good[1] + '</span></summary>' + good[0] + '</details>';
-    h += '<div id="qi" class="qinfo" hidden></div>';
+      '';
+    var free = r.pd === 0;
+    var sc = function(a, z){ var n = 0, t = 0; for (var k = a; k < Math.min(z, r.m.length); k++){ t++; n += r.m.charAt(k) === "1" ? 1 : 0; } return [n, t]; };
+    if (free){
+      h += '<div class="sl">Bo‘limlar bo‘yicha natija</div>';
+      [["Asosiy fan (matematika)", 0, 35], ["Kasbiy standart", 35, 40], ["Pedagogik mahorat", 40, 50]].forEach(function(x){
+        var v = sc(x[1], x[2]); if (!v[1]) return;
+        h += '<div class="kv"><span>' + x[0] + '</span><b>' + v[0] + ' / ' + v[1] + '</b></div>';
+      });
+      h += '</div><div class="lock">🔒 <b>Shaxsiy tashxis va tavsiyalar — pullik testda.</b><br>Qaysi mavzularda xato qilganingiz, nima uchun xato bo‘lishi mumkinligi, toifaga yetish uchun nima o‘rganish kerakligi va 7 kunlik tayyorgarlik rejasi pullik testda beriladi. Keyingi pullik testda qatnashing.</div>';
+    } else {
+      h += '<div class="sl">Asosiy fan</div><div class="grid tap">' + cells(r.m, 0, 35, false) + '</div>';
+      if (tot > 35) h += '<div class="sl">Kasbiy standart</div><div class="grid tap">' + cells(r.m, 35, 40, true) + '</div>';
+      if (tot > 40) h += '<div class="sl">Pedagogik mahorat</div><div class="grid tap">' + cells(r.m, 40, 999, false) + '</div>';
+      h += '</div>' + diagnostika(r);
+      var bad = tlist(r, false), good = tlist(r, true);
+      h += '<details class="acc2"><summary><i style="background:#E5493A"></i>Xato savollar ro‘yxati<span class="pill r">' + bad[1] + '</span></summary>' +
+           (bad[1] ? bad[0] : '<div class="empty" style="padding:14px">🎉 Hammasi to‘g‘ri!</div>') + '</details>' +
+           '<details class="acc2"><summary><i style="background:#1F7FD0"></i>Tayyorgarlik yetarli mavzular<span class="pill g">' + good[1] + '</span></summary>' + good[0] + '</details>';
+      h += '<div id="qi" class="qinfo" hidden></div>';
+    }
     render(h);
     document.getElementById("bk").onclick = natija;
     var nc2 = (r.u || "").length, box = document.getElementById("qi");
-    Array.prototype.forEach.call(app.querySelectorAll("[data-qn]"), function(el){
+    if (box) Array.prototype.forEach.call(app.querySelectorAll("[data-qn]"), function(el){
       el.onclick = function(){
         var q = +el.dataset.qn, ok = r.m.charAt(q) === "1", you, key;
         if (q < nc2){ you = r.u.charAt(q); key = r.k.charAt(q); } else { you = (r.uo || [])[q - nc2]; key = (r.ko || [])[q - nc2]; }
@@ -510,11 +625,12 @@
         Array.prototype.forEach.call(app.querySelectorAll(".qs.sel"), function(x){ x.classList.remove("sel"); });
         el.classList.add("sel");
         box.className = "qinfo " + (ok ? "ok" : "bad"); box.hidden = false;
-        box.innerHTML = '<div class="qh"><b>' + (q + 1) + '-savol</b><span>' + (ok ? "✅ To‘g‘ri" : "❌ Noto‘g‘ri") + '</span></div>' +
+        box.innerHTML = '<button class="qx" id="qx">✕</button><div class="qh"><b>' + (q + 1) + '-savol</b><span>' + (ok ? "✅ To‘g‘ri" : "❌ Noto‘g‘ri") + '</span></div>' +
           '<div class="qt">📚 Mavzu: <b>' + esc(topic(q)) + '</b></div>' +
           (ok ? '<div class="qa">Siz to‘g‘ri javob berdingiz: <i>' + esc(key) + '</i></div>' : '<div class="qa">Sizniki: <i>' + esc(you) + '</i> · To‘g‘ri javob: <i>' + esc(key) + '</i></div>') +
           (ok ? "" : '<div class="qa" style="margin-top:4px">Shu mavzuni takrorlang.</div>');
         yTree(box); app.style.paddingBottom = "120px";
+        document.getElementById("qx").onclick = function(){ box.hidden = true; el.classList.remove("sel"); app.style.paddingBottom = ""; };
       };
     });
   }
