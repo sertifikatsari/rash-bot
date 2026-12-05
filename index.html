@@ -9,21 +9,14 @@
   onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/mathlive@0.111.1/mathlive.min.js';document.head.appendChild(s);"></script>
 <style>
   :root{
-    --bg: var(--tg-theme-bg-color, #ffffff);
-    --bg2: var(--tg-theme-secondary-bg-color, #f3f4f7);
-    --text: var(--tg-theme-text-color, #1b1f2a);
-    --hint: var(--tg-theme-hint-color, #8a8f9c);
-    --accent: #1F7FD0;            /* asosiy rang */
-    --accent-2: #8FDAF7;          /* oltin */
-    --ok: #1E9E5A;
-    --warn: #E0692B;
-    --card: var(--tg-theme-bg-color, #ffffff);
-    --line: rgba(127,127,127,.18);
+    --bg:#FFFFFF; --bg2:#EDF4FC; --text:#14213F; --hint:#64748B;
+    --accent:#1F7FD0; --accent-2:#8FDAF7; --ok:#1E9E5A; --warn:#E0692B;
+    --card:#FFFFFF; --line:#CFE0F1;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--bg2);color:var(--text);
     font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-  .top{position:sticky;top:0;z-index:5;background:var(--accent);color:#fff;padding:12px 16px 10px}
+  .top{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#0E1B3D 0%,#172B5B 55%,#1F4C94 100%);color:#fff;padding:12px 16px 10px;box-shadow:0 4px 18px rgba(14,27,61,.28)}
   .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .title{font-weight:700;font-size:16px}
   .sub{opacity:.8;font-size:13px}
@@ -33,14 +26,14 @@
   .bar{height:6px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:10px;overflow:hidden}
   .bar i{display:block;height:100%;width:0;background:var(--accent-2);transition:width .25s}
   main{padding:12px 12px 120px}
-  h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--hint);margin:18px 6px 8px}
-  .card{background:var(--card);border-radius:14px;padding:4px 0;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+  h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#1F4C94;margin:18px 6px 8px}
+  .card{background:var(--card);border-radius:18px;padding:4px 0;box-shadow:0 1px 2px rgba(14,27,61,.06),0 6px 18px rgba(14,27,61,.07)}
   .q{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line)}
   .q:last-child{border-bottom:0}
   .num{width:34px;flex:none;font-weight:700;font-variant-numeric:tabular-nums;color:var(--hint);text-align:right}
   .q.done .num{color:var(--accent)}
   .opts{display:flex;gap:8px;flex:1;justify-content:space-between;max-width:320px}
-  .opt{flex:1;height:42px;min-width:38px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg2);
+  .opt{flex:1;height:42px;min-width:38px;border-radius:12px;border:1.5px solid var(--line);background:#F4F8FD;
     color:var(--text);font-weight:700;font-size:16px;cursor:pointer;transition:transform .08s}
   .opt:active{transform:scale(.94)}
   .q.wide .opts{max-width:none;gap:5px}
@@ -90,7 +83,13 @@
   const NC = Math.max(0, parseInt(P.get("nc") || "0", 10));
   const VAR = Math.min(6, Math.max(2, parseInt(P.get("v") || "4", 10)));
   const OL = (P.get("ol") || "").split(",").filter(Boolean);
-  const END = parseInt(P.get("e") || "0", 10);
+  const LIM = parseInt(P.get("lim") || "0", 10);               // har ustozga ajratilgan vaqt (daqiqa)
+  let START = Math.floor(Date.now() / 1000);
+  if (LIM && MODE !== "key"){
+    try { const k = "stt:" + CODE, v = parseInt(localStorage.getItem(k) || "0", 10); if (v) START = v; else localStorage.setItem(k, String(START)); } catch(e){}
+  }
+  let END = parseInt(P.get("e") || "0", 10);
+  if (LIM && MODE !== "key"){ const pe = START + LIM * 60; END = END ? Math.min(END, pe) : pe; }
   const FAN = P.get("f") || "";
   const NAME = P.get("n") || "";
   const TEXT_MODE = P.get("it") === "t";                         // t — oddiy matn klaviaturasi (ona tili, tarix...)
@@ -104,7 +103,7 @@
   const lettersFor = i => "ABCDEF".slice(0, VARS[i]).split("");
   const STORE = "rash_" + MODE + "_" + CODE;
 
-  if (tg){ tg.ready(); tg.expand(); try{ tg.enableClosingConfirmation(); }catch(e){} }
+  if (tg){ tg.ready(); tg.expand(); try{ tg.setHeaderColor("#0E1B3D"); tg.setBackgroundColor("#EDF4FC"); }catch(e){} try{ tg.enableClosingConfirmation(); }catch(e){} }
 
   let st = { closed: Array(NC).fill(""), open: Array(OL.length).fill(""), lx: {} };
   try { const s = JSON.parse(localStorage.getItem(STORE) || "null");
@@ -276,7 +275,7 @@
 
   function payload(){
     return JSON.stringify({ t: MODE === "key" ? "key" : "ans", c: CODE,
-      cl: st.closed, op: OL.map((_, j) => st.open[j] || "") });
+      cl: st.closed, op: OL.map((_, j) => st.open[j] || ""), st: LIM ? START : 0, pm: P.get("pm") || "f" });
   }
   function send(){
     const data = payload();

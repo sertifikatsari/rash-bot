@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Attestatsiya Pro | Matematika</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root{
+    --g0:#0E1B3D; --g1:#172B5B; --g2:#1F7FD0; --g3:#3A9BE0;
+    --bg:#EDF4FC; --card:#FFFFFF; --line:#CFE0F1; --soft:#E3EEFA;
+    --gold:#29B6F0; --gold2:#DDEEFC; --ink:#14213F; --mut:#64748B; --red:#B42318;
+    --sh:0 1px 2px rgba(14,27,61,.06), 0 6px 18px rgba(14,27,61,.07);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit}
+
+  /* ---- sarlavha ---- */
+  header{position:sticky;top:0;z-index:6;color:#fff;padding:12px 14px 12px;
+    background:linear-gradient(135deg,var(--g0) 0%,var(--g1) 55%,#1F4C94 100%);
+    box-shadow:0 4px 18px rgba(14,27,61,.28)}
+  header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+    background:linear-gradient(90deg,var(--gold),#8FDAF7 50%,var(--gold))}
+  .hrow{display:flex;align-items:center;gap:11px}
+  .logo{flex:none;width:40px;height:40px;border-radius:13px;background:#fff;color:var(--g1);
+    display:grid;place-items:center;font-weight:900;font-size:15px;letter-spacing:-.5px;
+    box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .logo img,.lg img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+  .logo i{font-style:normal;color:var(--gold);text-shadow:0 0 0 #000}
+  .ttl{flex:1;min-width:0}
+  .hme{flex:none;display:flex;align-items:center;gap:8px;max-width:46%;cursor:pointer;border:0;background:none;color:#fff;padding:0;font:inherit}
+  .hn{min-width:0;text-align:right;font-size:12px;line-height:1.25;font-weight:700}
+  .hn span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hn span+span{font-weight:600;opacity:.85}
+  .hav{flex:none;width:42px;height:42px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-weight:800;font-size:15px;
+    background:linear-gradient(135deg,#2AB7F0,#1F7FD0);color:#fff;border:2px solid rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.28)}
+  .hav img,.ava img{width:100%;height:100%;object-fit:cover;display:block}
+  .ava{overflow:hidden}
+  .phb{display:block;margin:8px auto 0;background:#E6F0FB;color:var(--g1);border:0;border-radius:11px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer}
+  .ttl b{display:block;font-size:16.5px;font-weight:800;letter-spacing:.2px;line-height:1.15}
+  .ttl span{display:block;font-size:11.5px;opacity:.82;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #burger{flex:none;width:42px;height:42px;border-radius:13px;border:0;background:rgba(255,255,255,.14);
+    cursor:pointer;display:grid;place-items:center;transition:.15s}
+  #burger:active{background:rgba(255,255,255,.26)}
+  #burger i{display:block;width:20px;height:2.4px;background:#fff;border-radius:2px;margin:2.5px 0;transition:.2s}
+  #burger.on i:nth-child(1){transform:translateY(4.9px) rotate(45deg)}
+  #burger.on i:nth-child(2){opacity:0}
+  #burger.on i:nth-child(3){transform:translateY(-4.9px) rotate(-45deg)}
+
+  main{padding:16px 14px 44px;max-width:580px;margin:0 auto;animation:in .25s ease}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h2{font-size:19px;font-weight:800;margin:4px 2px 4px;letter-spacing:-.2px}
+  .sub{color:var(--mut);font-size:13px;margin:0 2px 14px}
+
+  /* ---- bosh karta ---- */
+  .hero{border-radius:20px;padding:18px 16px;color:#fff;margin-bottom:16px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:var(--sh)}
+  .hero:before{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;
+    background:rgba(255,255,255,.09)}
+  .hero:after{content:"";position:absolute;right:30px;bottom:-60px;width:110px;height:110px;border-radius:50%;
+    background:rgba(242,182,50,.22)}
+  .hero small{opacity:.85;font-size:12.5px}
+  .hero h3{margin:4px 0 12px;font-size:20px;font-weight:800;position:relative;z-index:1}
+  .stats{display:flex;gap:9px;position:relative;z-index:1}
+  .st{background:rgba(255,255,255,.15);border-radius:13px;padding:8px 12px;font-size:12px;backdrop-filter:blur(2px)}
+  .st b{display:block;font-size:18px;font-weight:800}
+
+  /* ---- kartalar ---- */
+  .card{background:var(--card);border-radius:18px;padding:15px;margin-bottom:12px;box-shadow:var(--sh);
+    border:1px solid var(--line);position:relative}
+  .card.acc{border-left:5px solid var(--g2)}
+  .card.acc.paid{border-left-color:var(--gold)}
+  .row{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+  .t{font-weight:800;font-size:15.5px;line-height:1.25}
+  .m{color:var(--mut);font-size:12.8px;margin-top:5px;line-height:1.4}
+  .chip{flex:none;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--g2)}
+  .chip.paid{background:var(--gold2);color:#0E4F8F}
+  .btn{display:block;width:100%;margin-top:13px;border:0;border-radius:13px;padding:13px 16px;font-size:14.5px;
+    font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--g2),var(--g3));
+    box-shadow:0 4px 12px rgba(31,127,208,.28);transition:.12s}
+  .btn:active{transform:scale(.98);box-shadow:none}
+  .btn.ghost{background:#fff;color:var(--g1);box-shadow:none;border:1.6px solid var(--g2)}
+  .btn.gold{background:linear-gradient(135deg,#1F7FD0,#29B6F0);color:#fff;box-shadow:0 4px 12px rgba(31,127,208,.35)}
+  .empty{text-align:center;color:var(--mut);padding:34px 14px;font-size:14px;line-height:1.5}
+  .empty div{font-size:38px;margin-bottom:6px}
+
+  /* ---- profil ---- */
+  .ava{width:74px;height:74px;border-radius:50%;margin:2px auto 10px;display:grid;place-items:center;color:#fff;
+    font-weight:800;font-size:27px;background:linear-gradient(135deg,var(--g1),var(--g3));box-shadow:0 6px 16px rgba(31,127,208,.3)}
+  .pname{text-align:center;font-size:18px;font-weight:800}
+  .pph{text-align:center;color:var(--mut);font-size:13.5px;margin:3px 0 4px}
+  .kv{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #E8F0FA;font-size:14px}
+  .kv:last-child{border:0}.kv span{color:var(--mut)}.kv b{text-align:right}
+  input{width:100%;font-size:16px;padding:13px 14px;border:1.6px solid var(--line);border-radius:13px;outline:none;
+    margin-top:10px;background:#FAFCFF;color:var(--ink);transition:.15s}
+  input:focus{border-color:var(--g2);background:#fff;box-shadow:0 0 0 4px rgba(31,127,208,.12)}
+  .err{color:var(--red);font-size:13px;margin-top:7px;min-height:17px}
+
+  /* ---- yon menyu ---- */
+  #ov{position:fixed;inset:0;background:rgba(8,18,45,.5);opacity:0;pointer-events:none;transition:.22s;z-index:8;backdrop-filter:blur(2px)}
+  #ov.on{opacity:1;pointer-events:auto}
+  #dr{position:fixed;top:0;left:0;bottom:0;width:82%;max-width:310px;background:#fff;z-index:9;display:flex;flex-direction:column;
+    transform:translateX(-104%);transition:transform .27s cubic-bezier(.2,.8,.2,1)}
+  #dr.on{transform:none;box-shadow:10px 0 34px rgba(0,0,0,.18)}
+  .dh{padding:22px 18px 18px;color:#fff;background:linear-gradient(135deg,var(--g0),var(--g1) 60%,#1F4C94);position:relative}
+  .dh:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--gold)}
+  .dh .ava{margin:0 0 10px;width:54px;height:54px;font-size:20px;background:#fff;color:var(--g1);box-shadow:0 3px 10px rgba(0,0,0,.25)}
+  .dh b{display:block;font-size:16px;font-weight:800}
+  .dh span{font-size:12.5px;opacity:.85}
+  .dm{padding:10px 10px;flex:1;overflow:auto}
+  .mi{display:flex;gap:13px;align-items:center;width:100%;border:0;background:transparent;border-radius:14px;
+    padding:14px 12px;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;margin-bottom:3px;text-align:left;transition:.12s}
+  .mi svg{width:22px;height:22px;flex:none;stroke:var(--mut);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .mi.on{background:var(--soft);color:var(--g1)}
+  .mi.on svg{stroke:var(--g2)}
+  .mi:active{background:var(--soft)}
+  .df{padding:12px 14px 18px;border-top:1px solid var(--line)}
+  .ch{display:flex;gap:11px;align-items:center;width:100%;border:0;border-radius:14px;padding:12px;background:var(--soft);cursor:pointer;text-align:left}
+  .ch .lg{flex:none;width:38px;height:38px;border-radius:12px;background:var(--g1);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px}
+  .ch b{display:block;font-size:13.5px;color:var(--g1);line-height:1.2}
+  .ch span{font-size:12px;color:var(--mut)}
+
+  /* ---- natija, reyting, grafik ---- */
+  .bar{height:9px;border-radius:9px;background:#E1EBF6;overflow:hidden;margin-top:8px}
+  .bar i{display:block;height:100%;border-radius:9px;background:var(--g2)}
+  .bar i.m{background:#E0A100}.bar i.l{background:var(--red)}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 13px;box-shadow:var(--sh)}
+  .tile small{display:block;color:var(--mut);font-size:12px}
+  .tile b{display:block;font-size:24px;font-weight:800;margin-top:2px;color:var(--g1)}
+  .tip{background:#E3EEFA;border-left:5px solid #29B6F0;border-radius:12px;padding:12px 13px;font-size:13.8px;line-height:1.45;margin-bottom:12px;color:#172B5B}
+  .tip.ok{background:#E6F0FB;border-left-color:var(--g2);color:#172B5B}
+  .rowb{margin-top:11px}.rowb .top{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700}
+  .rowb .top span{color:var(--mut);font-weight:700}
+  .chips{display:flex;gap:7px;margin:4px 0 12px;flex-wrap:wrap}
+  .cp{border:1.6px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px;font-size:13px;font-weight:800;color:var(--mut);cursor:pointer}
+  .cp.on{background:var(--g1);border-color:var(--g1);color:#fff}
+  .grid{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+  .qs{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:800;background:#DDF3E8;color:#0A6B4C}
+  .qs.x{background:#FDE4E1;color:#C0392B}
+  .qr{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #E8F0FA;font-size:14px}
+  .qr:last-child{border:0}
+  .qr .n{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:12.5px;background:#DDF3E8;color:#0A6B4C}
+  .qr.x .n{background:#FDE4E1;color:#C0392B}
+  .qr .a{flex:1;line-height:1.35}.qr .a span{color:var(--mut);font-size:12.5px}
+  .back{border:0;background:transparent;color:var(--g2);font-weight:800;font-size:14px;padding:4px 2px 10px;cursor:pointer}
+  .rk{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:8px}
+  .rk .no{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:var(--soft);color:var(--g1)}
+  .rk.g1 .no{background:#FFE9A8}.rk.g2 .no{background:#E6EAEE}.rk.g3 .no{background:#F6D5B4}
+  .rk .nm{flex:1;font-weight:700;font-size:14.5px;line-height:1.25}.rk .nm span{display:block;color:var(--mut);font-size:12px;font-weight:600}
+  .rk b{font-size:17px;color:var(--g1)}
+  .me{position:sticky;bottom:10px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-radius:16px;padding:13px 15px;
+    display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 22px rgba(4,100,80,.35);margin-top:12px;font-weight:700;font-size:14px}
+  .me b{font-size:20px}
+  .cd{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:800;color:#0A6B4C;background:#E6F0FB;padding:3px 9px;border-radius:99px}
+  .cd.w{color:#0E4F8F;background:#DDEEFC}
+  .done{display:block;margin-top:12px;text-align:center;font-weight:800;color:var(--g2);font-size:14px}
+  .lnk{display:block;width:100%;border:0;background:transparent;color:var(--g2);font-weight:800;font-size:13.5px;padding:12px 0 2px;cursor:pointer}
+  svg.sp{width:100%;height:96px;display:block;margin-top:6px}
+
+
+  .qs.sel{outline:3px solid #1F7FD0;outline-offset:1px}
+  .qinfo{position:fixed;left:10px;right:10px;bottom:10px;z-index:30;border-radius:16px;padding:12px 14px;background:#fff;box-shadow:0 10px 30px rgba(14,27,61,.28);border-left:6px solid #34B67C;font-size:13.5px;line-height:1.6}
+  .qinfo.bad{border-left-color:#E5493A}
+  .qinfo .qh{display:flex;justify-content:space-between;font-size:15px}
+  .qinfo .qt{margin-top:2px;color:#14213F}.qinfo .qa{color:#64748B}.qinfo i{font-style:normal;font-weight:800;color:#14213F}
+
+  .grid.tap .qs{position:relative}
+  .grid.tap .qs:after{content:"i";position:absolute;top:-6px;right:-6px;width:15px;height:15px;border-radius:50%;background:#1F7FD0;color:#fff;font-size:10px;font-weight:800;font-style:italic;display:grid;place-items:center;font-family:Georgia,serif}
+  .qinfo .qx{position:absolute;top:8px;right:10px;width:30px;height:30px;border:0;border-radius:50%;background:#EEF3FA;color:#14213F;font-size:17px;font-weight:800;cursor:pointer}
+  .qinfo .qh{padding-right:34px}
+  .dg h4{margin:0 0 6px;font-size:14.5px;color:#14213F}
+  .dg .br{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:5px 0}.dg .br span{width:112px;color:#475569}
+  .dg .br div{flex:1;height:9px;border-radius:6px;background:#E3ECF7;overflow:hidden}.dg .br div i{display:block;height:100%;border-radius:6px}
+  .dg .br b{width:46px;text-align:right}
+  .dg .it{border-top:1px solid #E3ECF7;padding:10px 0;font-size:13px;line-height:1.55}
+  .dg .it b{color:#14213F}.dg .it .tg{display:inline-block;background:#FDECEA;color:#C0392B;border-radius:8px;padding:1px 7px;font-size:11.5px;font-weight:800;margin-left:4px}
+  .dg .it em{display:block;font-style:normal;color:#64748B;margin-top:3px}
+  .dg .day{display:flex;gap:10px;padding:7px 0;border-top:1px solid #E3ECF7;font-size:13px}.dg .day b{flex:none;width:58px;color:#1F7FD0}
+  .lock{border:1.5px dashed #3A9BE0;background:#EEF6FD;border-radius:16px;padding:14px;margin-top:12px;font-size:13px;line-height:1.55}
+  .ac .pg{display:block;margin-top:4px;font-size:11px;font-weight:800;color:#1F7FD0}
+  /* ---- afsonaviy yutuq ---- */
+  .lg{position:relative;overflow:hidden;border-radius:20px;padding:18px 16px;margin:0 0 14px;text-align:center;color:#fff;
+    background:linear-gradient(145deg,#0E1B3D,#1F3F86 60%,#0E1B3D);border:1.5px solid rgba(255,214,102,.45)}
+  .lg.off{filter:saturate(.35) brightness(.85)}
+  .lg:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(255,214,102,.28),transparent 30%,rgba(120,200,255,.22),transparent 60%);animation:lgs 6s linear infinite}
+  .lg.off:before{display:none}
+  .lg>*{position:relative}
+  .lg svg{width:92px;height:104px;filter:drop-shadow(0 6px 14px rgba(255,200,70,.55))}
+  .lg.off svg{filter:none;opacity:.55}
+  .lg b{display:block;font-size:17px;letter-spacing:.5px;margin-top:4px;color:#FFE08A}
+  .lg span{display:block;font-size:12.5px;opacity:.9;margin-top:4px}
+  .lg .lp{height:7px;border-radius:5px;background:rgba(255,255,255,.18);margin:10px auto 0;max-width:220px;overflow:hidden}
+  .lg .lp i{display:block;height:100%;background:linear-gradient(90deg,#FFD666,#fff3c4)}
+  @keyframes lgs{to{transform:rotate(360deg)}}
+  /* ---- yutuqlar ---- */
+  .sec{font-size:11.5px;font-weight:800;letter-spacing:1.3px;color:var(--mut);text-transform:uppercase;margin:20px 4px 10px;display:flex;align-items:center;gap:8px}
+  .sec:after{content:"";flex:1;height:1px;background:var(--line)}
+  .yh{border-radius:22px;padding:18px 18px 16px;color:#fff;position:relative;overflow:hidden;margin-bottom:6px;
+    background:radial-gradient(120% 140% at 100% 0%,#0B8A68 0%,transparent 55%),linear-gradient(135deg,#0E1B3D,#172B5B 55%,#1F4C94);box-shadow:var(--sh)}
+  .yh:before{content:"";position:absolute;right:-26px;top:-26px;width:130px;height:130px;border-radius:50%;border:18px solid rgba(242,182,50,.16)}
+  .yh h2{margin:0;font-size:22px;color:#fff;position:relative}
+  .yh p{margin:4px 0 12px;font-size:13px;opacity:.85;position:relative}
+  .yp{position:relative;height:9px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}
+  .yp i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#29B6F0,#FFE08A)}
+  .yc{font-size:12px;margin-top:7px;opacity:.9;position:relative}
+  .rail{display:flex;align-items:flex-start;padding:18px 6px 6px}
+  .nd{flex:none;width:64px;text-align:center}
+  .nd svg{width:58px;height:66px;display:block;margin:0 auto;transition:.2s}
+  .nd.off svg{filter:grayscale(1) opacity(.45)}
+  .nd.cur svg{filter:drop-shadow(0 6px 10px rgba(224,161,0,.55));transform:scale(1.12)}
+  .nd b{display:block;font-size:12px;margin-top:6px;line-height:1.2;color:var(--ink)}
+  .nd.off b{color:var(--mut);font-weight:700}
+  .nd small{display:block;font-size:10.5px;font-weight:800;margin-top:3px;color:var(--g2)}
+  .nd.cur small{color:#B07A00}.nd.off small{color:#9AA7A1}
+  .ln{flex:1;height:5px;border-radius:5px;background:#E1EBF6;margin:28px -4px 0;position:relative;overflow:hidden}
+  .ln i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,var(--g2),var(--gold))}
+  .ach{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ac{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 10px 13px;text-align:center;box-shadow:var(--sh);position:relative}
+  .ac svg{width:54px;height:62px;display:block;margin:0 auto 8px}
+  .ac b{display:block;font-size:13.5px;line-height:1.25}
+  .ac span{display:block;font-size:11.5px;color:var(--mut);margin-top:3px;line-height:1.3}
+  .ac.off svg{filter:grayscale(1) opacity(.4)}.ac.off b{color:var(--mut)}
+  .ac.on{border-color:#F2D58A;background:linear-gradient(180deg,#FFFBEF,#fff)}
+  .ac.on:after{content:"✓";position:absolute;top:9px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--g2);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+  .sub2{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:800;margin:2px 2px 4px}
+  .sub2 svg{width:22px;height:22px;stroke:var(--g2);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+  .qs.rd{border-radius:50%}
+  .qs{border:2px solid #34B67C;background:#E1EFFC;color:#12804F}
+  .qs.x{border:2px dashed #E5493A;background:#FDE4E1;color:#C0392B}
+  .qs.mini{display:inline-block;width:15px;height:15px;border-radius:5px;vertical-align:middle;margin-right:3px}
+  .qs.mini.rd{border-radius:50%}
+  .lg2{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#64748B;margin:12px 2px 2px}
+  .sl{font-size:13px;font-weight:700;color:#64748B;margin:14px 2px 4px}
+  .acc2{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;box-shadow:var(--sh);overflow:hidden}
+  .acc2 summary{list-style:none;display:flex;align-items:center;gap:10px;padding:15px 14px;font-weight:800;font-size:14px;line-height:1.3;cursor:pointer}
+  .acc2 summary::-webkit-details-marker{display:none}
+  .acc2 summary i{flex:none;width:5px;height:24px;border-radius:3px}
+  .acc2 summary .pill{margin-left:auto;flex:none;font-size:12.5px;padding:3px 11px;border-radius:99px}
+  .acc2 summary .pill.r{background:#FDE4E1;color:#C0392B}.acc2 summary .pill.g{background:#DDF3E8;color:#0A6B4C}
+  .acc2 summary:after{content:"⌄";flex:none;color:var(--mut);font-size:16px;margin-left:4px;transition:.2s}
+  .acc2[open] summary:after{transform:rotate(180deg)}
+  .tp{display:flex;gap:11px;align-items:flex-start;margin:0 12px 9px;padding:10px;border:1px solid var(--line);border-radius:14px}
+  .tp .n{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:13px;background:#DDF3E8;color:#0A6B4C}
+  .tp.x .n{background:#FDE4E1;color:#C0392B}
+  .tp .a span{display:block;font-size:11.5px;color:var(--mut)}.tp .a b{display:block;font-size:13.5px;line-height:1.3;margin-top:1px}
+  .tp .a em{display:block;font-style:normal;font-size:12px;color:#8A5A00;margin-top:4px}.tp .a em i{font-style:normal;font-weight:800;color:#14213F}
+  .acc2 .tp:last-child{margin-bottom:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <button id="burger" aria-label="Menyu"><i></i><i></i><i></i></button>
+    <div class="logo"><span>A<i>+</i></span></div>
+    <div class="ttl"><b>Attestatsiya Pro</b><span id="hsub">Matematika · ustozlar uchun</span></div>
+    <button class="hme" id="hme" aria-label="Profil"><div class="hn"><span id="hn1"></span><span id="hn2"></span></div><div class="hav" id="hav"></div></button>
+  </div>
+</header>
+<div id="ov"></div>
+<nav id="dr">
+  <div class="dh"><div class="ava" id="dAva">A</div><b id="dName">—</b><span id="dPhone"></span></div>
+  <div class="dm">
+    <button class="mi" data-v="mock"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg>Mock testlar</button>
+    <button class="mi" data-v="natija"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Natijalarim</button>
+    <button class="mi" data-v="rating"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 21h8M10 17h4"/></svg>Reyting</button>
+    <button class="mi" data-v="ariza"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg>Balans va ariza</button>
+    <button class="mi" data-v="ball"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Ballarim</button>
+    <button class="mi" data-v="toifa"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/></svg>Yutuqlarim</button>
+    <button class="mi" data-v="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg>Profilim</button>
+    <button class="mi" data-v="savol"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h6"/></svg>Savol berish</button>
+    <button class="mi" data-v="kurs"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg>Kurslar</button>
+  </div>
+  <div class="df"><button class="ch" id="chBtn"><div class="lg">A+</div><div><b id="chName">Attestatsiya Pro | Matematika</b><span id="chLink">@Attestatsiyakanali</span></div></button></div>
+</nav>
+<main id="app"></main>
+
+<script>
+(function(){
+  var tg = window.Telegram && Telegram.WebApp;
+  if (tg){ try{ tg.ready(); tg.expand(); tg.setHeaderColor("#0E1B3D"); tg.setBackgroundColor("#EDF4FC"); }catch(e){} }
+  var P = new URLSearchParams(location.search);
+  var CR = parseInt(P.get("cr") || "0", 10) || 0, KT = P.get("kt") || "", KE = P.get("ke") || "", KA = P.get("ka") || "", RP = P.get("rp") === "1",
+      RH = (P.get("rh") || "").split("|").filter(Boolean).map(function(x){ return x.split("~"); });
+  var PRICE = parseInt(P.get("pr") || "0", 10) || 0, NAME = P.get("n") || "", PHONE = P.get("p") || "", TF = P.get("tf") || "";
+  var KN = P.get("kn") || "Attestatsiya Pro | Matematika", KL = P.get("kl") || "@Attestatsiyakanali";
+
+  /* ---- yangi o'zbek alifbosi: g‘→ğ, o‘→ö, sh→ş, ch→ç (matnlar eski yozuvda yoziladi, ko'rsatishda o'giriladi) ---- */
+  var EXC = {rash:1, rasch:1, mock:1, channel:1, chrome:1, share:1};
+  function ylw(w){
+    var b = w.replace(/[‘'’ʻʼ`]/g, "").toLowerCase();
+    if (EXC[b] || /(sinh|cosh|tanh|coth|sech|csch)$/.test(b)) return w;
+    function cs(lo, up){ return function(m){ return m.charAt(0) === m.charAt(0).toUpperCase() && m.charAt(0).toLowerCase() !== m.charAt(0) ? up : lo; }; }
+    return w.replace(/[Gg][‘'’ʻʼ`]/g, cs("ğ","Ğ")).replace(/[Oo][‘'’ʻʼ`]/g, cs("ö","Ö"))
+            .replace(/[Ss][Hh]/g, cs("ş","Ş")).replace(/[Cc][Hh]/g, cs("ç","Ç"));
+  }
+  function Y(t){
+    return String(t).split(/(<[^<>]+>|https?:\/\/\S+|@\w+|&\w+;)/).map(function(p, i){
+      return i % 2 ? p : p.replace(/[A-Za-z‘'’ʻʼ`]+/g, ylw);
+    }).join("");
+  }
+  function yTree(root){
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function(t){ var p = t.parentNode; if (p && !/^(SCRIPT|STYLE)$/.test(p.nodeName)) t.nodeValue = Y(t.nodeValue); });
+  }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function list(key){ var v = P.get(key) || ""; return v ? v.split("|").map(function(x){ return x.split("~"); }) : []; }
+  var TESTS = list("t"), KURS = list("k");
+  var D = {r: [], top: [], me: null, tp: [], pt: {t: 0, p: 0, h: []}, bl: null};
+  try {
+    var b64 = (P.get("d") || "").replace(/-/g, "+").replace(/_/g, "/");
+    if (b64){ while (b64.length % 4) b64 += "=";
+      var bin = atob(b64), by = new Uint8Array(bin.length);
+      for (var q = 0; q < bin.length; q++) by[q] = bin.charCodeAt(q);
+      var o = JSON.parse(new TextDecoder("utf-8").decode(by));
+      D.r = o.r || []; D.top = o.top || []; D.me = o.me || null; D.tp = o.tp || []; D.pt = o.pt || D.pt; D.bl = o.bl || null; D.n9 = o.n9 || 0; D.H = o.H || []; }
+  } catch(e) {}
+  function pc(a, b){ return b ? Math.round(100 * a / b) : 0; }
+  function cls(p){ return p >= 70 ? "" : (p >= 50 ? "m" : "l"); }
+  function fmtLeft(sec){
+    if (sec <= 0) return "⏰ vaqt tugadi";
+    var d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+    return "⏳ " + (d ? d + " kun " : "") + (d || h ? h + " soat " : "") + m + " daq" + (!d && !h ? " " + s + " son" : "") + " qoldi";
+  }
+  function tickAll(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-end]"), function(el){
+      var sec = Math.round(+el.dataset.end - Date.now() / 1000);
+      el.textContent = Y(fmtLeft(sec)); el.classList.toggle("w", sec < 3600);
+    });
+  }
+  setInterval(tickAll, 1000);
+  function blocks(m){          // m — "1011.." (har savol). Bloklar: 1–35, 36–40, 41+
+    var B = [["Matematika", 0, 35], ["Kasbiy standart", 35, 40], ["Pedagogika", 40, 999]], out = [];
+    B.forEach(function(b){ var t = 0, c = 0; for (var i = b[1]; i < Math.min(b[2], m.length); i++){ t++; c += m.charAt(i) === "1" ? 1 : 0; } if (t) out.push([b[0], c, t]); });
+    return out;
+  }
+  var app = document.getElementById("app"), dr = document.getElementById("dr"), ov = document.getElementById("ov"), bg = document.getElementById("burger");
+  function ini(n){ var w = (n || "").trim().split(/\s+/); return ((w[0] || "?")[0] + (w[1] ? w[1][0] : "")).toUpperCase(); }
+  function first(n){ var w = (n || "").trim().split(/\s+/); return w[1] || w[0] || "ustoz"; }
+  document.getElementById("dName").textContent = NAME || "Ustoz";
+  document.getElementById("dPhone").textContent = PHONE;
+  var AV = P.get("av") || "", AVV = P.get("avv") || "1";
+  var TGP = ""; try { TGP = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.photo_url) || ""; } catch(e){}
+  function setAva(el){                       // yuklangan rasm -> Telegram rasmi -> bosh harflar
+    el.textContent = ini(NAME);
+    var u = AV ? "av/" + AV + ".jpg?v=" + AVV : TGP;
+    if (!u) return;
+    var im = new Image(); im.alt = "";
+    im.onload = function(){ el.textContent = ""; el.appendChild(im); };
+    im.onerror = function(){ if (AV && TGP && im.src.indexOf("av/") >= 0){ im.src = TGP; } };
+    im.src = u;
+  }
+  setAva(document.getElementById("dAva")); setAva(document.getElementById("hav"));
+  (function(){ var w = (NAME || "").trim().split(/\s+/); document.getElementById("hn1").textContent = w[0] || "Ustoz";
+               document.getElementById("hn2").textContent = w.slice(1).join(" "); })();
+  document.getElementById("hme").onclick = function(){ var b = document.querySelector('.mi[data-v="profil"]'); if (b) b.click(); };
+  document.getElementById("chName").textContent = KN;
+  document.getElementById("chLink").textContent = KL;
+  document.getElementById("hsub").textContent = "Matematika · ustozlar uchun";
+
+  function send(obj){
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.query_id){ alert(Y("Bu tugma ishlashi uchun ilovani botdagi pastki «📱 Attestatsiya ilovasi» tugmasi orqali oching.")); return; }
+    if (tg && tg.sendData){ tg.sendData(JSON.stringify(obj)); }
+    else { alert(Y("Bu ilovani botdagi «📱 Attestatsiya ilovasi» tugmasi orqali oching.")); }
+  }
+  function openUrl(u){
+    if (!u) return;
+    if (/^@/.test(u)) u = "https://t.me/" + u.slice(1);
+    if (tg && /^https:\/\/t\.me\//i.test(u) && tg.openTelegramLink) tg.openTelegramLink(u);
+    else if (tg && tg.openLink && /^https?:/i.test(u)) tg.openLink(u);
+    else window.open(u, "_blank");
+  }
+  function menu(on){ dr.classList.toggle("on", on); ov.classList.toggle("on", on); bg.classList.toggle("on", on); }
+  bg.onclick = function(){ menu(!dr.classList.contains("on")); };
+  ov.onclick = function(){ menu(false); };
+  document.getElementById("chBtn").onclick = function(){ openUrl(KL); };
+  Array.prototype.forEach.call(dr.querySelectorAll(".mi"), function(b){ b.onclick = function(){ show(b.dataset.v); menu(false); }; });
+
+  function render(html){
+    var n = app.cloneNode(false); n.innerHTML = Y(html); app.parentNode.replaceChild(n, app); app = n;
+    window.scrollTo(0, 0);
+  }
+  function show(v){
+    Array.prototype.forEach.call(dr.querySelectorAll(".mi"), function(b){ b.classList.toggle("on", b.dataset.v === v); });
+    if (v === "profil") return profil();
+    if (v === "kurs") return kurs();
+    if (v === "natija") return natija();
+    if (v === "rating") return rating();
+    if (v === "savol") return savol();
+    if (v === "ball") return ball();
+    if (v === "ariza") return ariza();
+    if (v === "toifa") return toifa();
+    return mock();
+  }
+
+  function ask(title, body, yes, no, onYes){
+    var o = document.createElement("div");
+    o.style.cssText = "position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(15,23,42,.55);z-index:99;display:flex;align-items:center;justify-content:center;padding:20px";
+    o.innerHTML = Y('<div class="card" style="max-width:380px;width:100%;margin:0"><div class="t">' + title + '</div><div class="m" style="margin:8px 0 14px;line-height:1.6">' + body + '</div><button class="btn gold" id="ay">' + yes + '</button><button class="lnk" id="an">' + no + '</button></div>');
+    document.body.appendChild(o);
+    o.querySelector("#an").onclick = function(){ o.remove(); };
+    o.querySelector("#ay").onclick = function(){ o.remove(); onYes(); };
+  }
+  function expired(t){
+    if (+t[4] && Date.now() / 1000 > +t[4]){ alert(Y("Bu testning vaqti tugagan. Ruxsatingiz yechilmadi.")); return true; }
+    return false;
+  }
+  function startTest(t, pm){
+    if (expired(t)) return;
+    if (t[7]) { location.href = "savol.html?" + new URLSearchParams({ c: t[0], nc: "50", q: t[7], te: t[4], lim: t[6] || "0", f: "Attestatsiya", n: NAME, pm: pm }).toString(); return; }
+    location.href = "index.html?" + new URLSearchParams({ m: "s", c: t[0], nc: "50", vv: "50x4", ol: "", e: t[4] || "0", lim: t[6] || "0", f: "Attestatsiya", n: NAME, it: "", pm: pm }).toString();
+  }
+  function pickPaid(t){
+    if (expired(t)) return;
+    if (CR > 0) ask("💎 Pullik ishtirok", "Balansingizda <b>" + CR + " ta</b> pullik ishtirok ruxsati bor. Shulardan <b>1 tasini</b> ishlatib, shu testda pullik ishtirok etasizmi?<br><br><small>Pullik ishtirokda: ball va daraja, qaysi savol xato ekani, shaxsiy tashxis, 7 kunlik reja, sertifikat va ko‘proq ball. Ruxsat javoblaringizni yuborganingizda ishlatiladi.</small>",
+                    "Ha, ishlataman", "Yo‘q, qoldirish", function(){ startTest(t, "p"); });
+    else ask("💎 Balansda ruxsat yo‘q", "Pullik ishtirok uchun avval ariza bering: to‘lov qilib chekni yuborasiz, admin tasdiqlagach balansingizga ruxsat yoziladi.", "Ariza berish", "Bekor qilish", ariza);
+  }
+  function pickFree(t){
+    if (expired(t)) return;
+    ask("🆓 Bepul ishtirok", "Bepul ishtirokda faqat <b>to‘g‘ri javoblar soni</b> chiqadi. Ball, daraja, xatolar tahlili, tashxis, sertifikat va qo‘shimcha ball berilmaydi.", "Davom etish", "Orqaga", function(){ startTest(t, "f"); });
+  }
+  function mock(){
+    var h = '<div class="hero"><small>Xush kelibsiz 👋</small><h3>Salom, ' + esc(first(NAME)) + '!</h3>' +
+            '<div class="stats"><div class="st"><b>' + TESTS.length + '</b>faol test</div>' +
+            '<div class="st"><b>' + CR + '</b>pullik ruxsat</div></div></div>' +
+            '<div class="card" style="display:flex;align-items:center;gap:10px"><div style="flex:1"><div class="t">💎 Balans: ' + CR + ' ta</div><div class="m">' + (RP ? "⏳ Arizangiz ko‘rib chiqilmoqda" : "Pullik ishtirok uchun ruxsat") + '</div></div><button class="btn gold" id="ar" style="width:auto;padding:10px 14px">➕ Ariza</button></div>' +
+            '<h2>📝 Mock testlar</h2><p class="sub">Har bir testda <b>pullik</b> yoki <b>bepul</b> ishtirok etishingiz mumkin</p>';
+    if (!TESTS.length) h += '<div class="card empty"><div>⏳</div>Hozircha faol test yo‘q.<br>Yangi test qo‘shilganda kanalda e’lon qilinadi.</div>';
+    TESTS.forEach(function(t, i){
+      h += '<div class="card acc"><div class="row"><div><div class="t">' + esc(t[1] || ("Test " + t[0])) + '</div>' +
+           '<div class="m">📅 ' + esc(t[2] || "") + ' gacha</div>' + (t[4] ? '<span class="cd" data-end="' + esc(t[4]) + '"></span>' : "") +
+           (+t[6] ? '<div class="m">⏱ Test uchun <b>' + (+t[6] >= 60 ? Math.round(+t[6] / 60 * 10) / 10 + " soat" : t[6] + " daqiqa") + '</b> vaqt beriladi</div>' : "") + '</div></div>' +
+           (t[5] !== "0" ? '<span class="done">✅ Javobingiz qabul qilingan · ' + (t[5] === "2" ? "💎 pullik" : "🆓 bepul") + '</span>' +
+              (t[5] === "1" ? '<div class="m" style="margin-top:8px">Test tugamaguncha pullik natijaga o‘tishingiz mumkin: ball, daraja, tahlil va sertifikat.</div><button class="btn gold" data-up="' + i + '">💎 Pullik natijaga o‘tish</button>' : "") :
+              '<div class="m" style="margin-top:10px">Ishtirok turini tanlang:</div>' +
+              '<div style="display:flex;gap:8px;margin-top:6px"><button class="btn gold" data-pp="' + i + '" style="flex:1">💎 Pullik ishtirok</button>' +
+              '<button class="btn" data-pf="' + i + '" style="flex:1">🆓 Bepul ishtirok</button></div>') + '</div>';
+    });
+    h += '<button class="lnk" id="rf">🔄 Ro‘yxatni yangilash</button>';
+    render(h);
+    var arb = document.getElementById("ar"); if (arb) arb.onclick = ariza;
+    Array.prototype.forEach.call(app.querySelectorAll("button[data-pp]"), function(b){ b.onclick = function(){ pickPaid(TESTS[+b.dataset.pp]); }; });
+    Array.prototype.forEach.call(app.querySelectorAll("button[data-up]"), function(b){ b.onclick = function(){
+      var t = TESTS[+b.dataset.up];
+      if (CR > 0) ask("💎 Pullik natijaga o‘tish", "Balansingizda <b>" + CR + " ta</b> ruxsat bor. Shulardan <b>1 tasini</b> ishlatib, shu testdagi javoblaringiz bo‘yicha pullik natija (ball, daraja, tahlil, sertifikat) olasizmi? Javoblaringiz qayta yuborilmaydi.", "Ha, o‘taman", "Yo‘q", function(){ send({ a: "upg", c: t[0] }); });
+      else ask("💎 Balansda ruxsat yo‘q", "Avval ariza bering. Tasdiqlangach test tugamaguncha pullik natijaga o‘tishingiz mumkin.", "Ariza berish", "Bekor qilish", ariza);
+    }; });
+    Array.prototype.forEach.call(app.querySelectorAll("button[data-pf]"), function(b){ b.onclick = function(){ pickFree(TESTS[+b.dataset.pf]); }; });
+    var rf = document.getElementById("rf"); if (rf) rf.onclick = function(){ send({ a: "refresh" }); };
+    tickAll();
+  }
+
+  function kurs(){
+    var h = '<h2>🎓 Kurslar</h2><p class="sub">Attestatsiyaga tayyorlov kurslari</p>';
+    if (!KURS.length) h += '<div class="card empty"><div>📚</div>Kurslar tez orada qo‘shiladi.</div>';
+    KURS.forEach(function(k, i){
+      h += '<div class="card acc"><div class="t">' + esc(k[0] || "") + '</div>' +
+           (k[1] ? '<div class="m">' + esc(k[1]) + '</div>' : "") +
+           (k[2] ? '<button class="btn ghost" data-u="' + i + '">Batafsil</button>' : "") + '</div>';
+    });
+    render(h);
+    Array.prototype.forEach.call(app.querySelectorAll("button[data-u]"), function(b){
+      b.onclick = function(){ openUrl(KURS[+b.dataset.u][2]); };
+    });
+  }
+
+
+  /* ---------------- Natijalarim ---------------- */
+  function ariza(){
+    Array.prototype.forEach.call(dr.querySelectorAll(".mi"), function(b){ b.classList.toggle("on", b.dataset.v === "ariza"); });
+    var st = { kutilmoqda: "⏳ Ko‘rib chiqilmoqda", ok: "✅ Tasdiqlangan", rad: "❌ Rad etilgan", bekor: "Bekor qilingan" };
+    var h = '<h2>💎 Balans va ariza</h2><p class="sub">Pullik ishtirok uchun ruxsat (kredit)</p>' +
+      '<div class="hero"><small>Balansingiz</small><h3 style="font-size:34px;margin:2px 0 6px">' + CR + ' <span style="font-size:15px;font-weight:700">ta ruxsat</span></h3><small>1 ruxsat = 1 ta testda pullik ishtirok</small></div>' +
+      '<div class="card"><div class="t">Qanday ariza beriladi?</div><div class="m" style="line-height:1.7;margin-top:6px">' +
+      '1️⃣ ' + (PRICE ? '<b>' + som(PRICE) + '</b> ni' : 'To‘lov summasini') + ' kartaga o‘tkazing' + (KT ? ':<br><b style="font-size:15px;letter-spacing:.5px">' + esc(KT) + '</b>' + (KE ? '<br>' + esc(KE) : "") : "") + '<br>' +
+      '2️⃣ «Chekni yuborish» tugmasini bosing — bot chatiga o‘tasiz, to‘lov izohiga yoziladigan kod beriladi<br>' +
+      '3️⃣ Chekni (skrinshot yoki PDF) botga yuboring<br>' +
+      '4️⃣ Admin tekshirib tasdiqlagach balansingizga <b>1 ruxsat</b> yoziladi va sizga xabar keladi</div></div>' +
+      (RP ? '<div class="tip">⏳ Sizning chekingiz hozir ko‘rib chiqilmoqda. Tasdiqlangach xabar keladi.</div>'
+          : '<button class="btn gold" id="ap">📤 Chekni yuborish</button>') +
+      (KA ? '<div class="m" style="margin-top:10px;text-align:center">Savol bo‘lsa yozing:<br><a href="#" id="ka" style="color:#1F7FD0;font-weight:700">' + esc(KA.replace(/^https?:\/\//, "")) + '</a></div>' : "");
+    if (RH.length){
+      h += '<h2>🕘 Arizalar tarixi</h2>';
+      RH.forEach(function(x){ h += '<div class="rk"><div class="nm">' + (st[x[0]] || esc(x[0])) + '<span>' + esc(x[2] || "") + '</span></div><b style="color:#1F7FD0">' + (+x[1] ? som(+x[1]) : "") + '</b></div>'; });
+    }
+    render(h);
+    var ap = document.getElementById("ap"); if (ap) ap.onclick = function(){ send({ a: "pay" }); };
+    var ka = document.getElementById("ka"); if (ka) ka.onclick = function(e){ e.preventDefault(); openUrl(KA); };
+  }
+
+  function natija(){
+    var h = '<h2>📊 Natijalarim</h2><p class="sub">Topshirgan testlaringiz. Birini bossangiz, savol-savol ko‘rasiz.</p>';
+    if (!D.r.length) h += '<div class="card empty"><div>📝</div>Hali test topshirmagansiz.<br>«Mock testlar» bo‘limidan boshlang.</div>';
+    D.r.forEach(function(r, i){
+      h += '<div class="card acc" data-r="' + i + '" style="cursor:pointer"><div class="row"><div><div class="t">' + esc(r.n) + '</div>' +
+           '<div class="m">📅 ' + esc(r.d) + '</div></div>';
+      if (r.s && r.m && r.pd === 0){
+        var c0 = (r.m.match(/1/g) || []).length;
+        h += '<span class="chip">🆓 Bepul</span></div><div class="m">✅ To‘g‘ri javoblar: <b>' + c0 + ' / ' + r.m.length + '</b></div></div>';
+      } else if (r.s && r.m){
+        var c = (r.m.match(/1/g) || []).length, p = pc(c, r.m.length);
+        h += '<span class="chip ' + (r.dr ? "paid" : "") + '">' + (r.dr ? esc(r.dr) : r.b + " ball") + '</span></div>' +
+             '<div class="m"><b>' + c + ' / ' + r.m.length + '</b> to‘g‘ri · Ball: <b>' + r.b + ' / ' + r.bm + '</b></div>' +
+             '<div class="bar"><i class="' + cls(p) + '" style="width:' + p + '%"></i></div></div>';
+      } else {
+        h += '<span class="chip">⏳ Kutilmoqda</span></div><div class="m">Natija va to‘g‘ri javoblar test tugagach shu yerda chiqadi.</div></div>';
+      }
+    });
+    render(h);
+    Array.prototype.forEach.call(app.querySelectorAll("[data-r]"), function(el){
+      el.onclick = function(){ var r = D.r[+el.dataset.r]; if (r.s && r.m) detail(+el.dataset.r); };
+    });
+  }
+
+  /* ---- mavzular (1–35 matematika, 36–40 kasbiy standart, 41–50 pedagogika); /mavzular bilan almashtirish mumkin ---- */
+  var TOP = ["Algebraik qoidalar va formulalar", "Sonli ifodalar", "Algebraik ifodalar", "EKUB va EKUK", "Kvadrat funksiya va uning xossalari", "Foiz va aralashmaga oid matnli masalalar", "Ishga oid matnli masalalar", "Harakatga oid matnli masalalar", "Arifmetik progressiyaga oid masalalar", "Tenglamalar sistemasi", "Trigonometrik tenglamalar", "Logarifmik va ko‘rsatkichli tenglama va tengsizliklar", "Nyuton binomi", "Parametr qatnashgan tenglamalar", "Irratsional tenglama va tengsizliklar", "Kombinatorika elementlari", "Hodisaning ehtimolligi", "Funksiyaning hosilasi", "Hosilaning tatbig‘i", "Aniq integral", "Integralning tatbig‘i", "Aksioma va teoremalar", "Parallel to‘g‘ri chiziqlar va burchaklar", "Vektorlar", "To‘g‘ri burchakli uchburchaklar", "Uchburchak yuzi", "Sinuslar va kosinuslar teoremasi", "Parallelogramm, romb va ularning xossalari", "Silindrning hajmi va to‘la sirtining yuzi", "Konus hajmi va yoyilmasi", "Trapetsiya va uning xossalari", "Aylanaga ichki chizilgan ko‘pburchaklar", "Ko‘pyoqlarning tekislik bilan kesimi", "Piramidaning tekislik bilan kesimi", "Piramidaga tashqi va ichki chizilgan shar", "Kasbiy standart", "Kasbiy standart", "Kasbiy standart", "Kasbiy standart", "Kasbiy standart", "Umumiy pedagogika", "Umumiy pedagogika", "Umumiy pedagogika", "Umumiy pedagogika", "Umumiy pedagogika", "O‘qitish metodikasi", "O‘qitish metodikasi", "O‘qitish metodikasi", "Umumiy pedagogika", "Umumiy pedagogika"];
+  if (D.tp && D.tp.length) TOP = D.tp.concat(TOP.slice(D.tp.length));
+  /* ---- tashxis bazasi: har mavzu uchun nimani o'rganish va odatiy xato ---- */
+  var KB = {
+    "Algebraik qoidalar va formulalar": ["Qisqa ko‘paytirish formulalarini (kvadrat ayirma, yig‘indi/ayirma kvadrati va kubi) yoddan yozib chiqing va har kuni 10 ta ifodani formula bilan soddalashtiring.", "qavs ochishda ishora tushib qolishi, formulani teskari qo‘llay olmaslik"],
+    "Sonli ifodalar": ["Amallar tartibi, darajalar va ildizlar xossalari, kasr bilan amallarni takrorlang; murakkab ifodani bo‘laklarga bo‘lib hisoblashni mashq qiling.", "manfiy daraja va ildiz ishorasida adashish, kasrni umumiy maxrajga keltirishdagi hisob xatosi"],
+    "Algebraik ifodalar": ["Ko‘paytuvchilarga ajratish usullarini (umumiy ko‘paytuvchi, guruhlash, kvadrat uchhad) va algebraik kasrlarni qisqartirishni mashq qiling.", "kasrni qisqartirishda qo‘shiluvchini qisqartirib yuborish, aniqlanish sohasini unutish"],
+    "EKUB va EKUK": ["Sonlarni tub ko‘paytuvchilarga ajratib EKUB va EKUKni topishni, hamda EKUB·EKUK = a·b munosabatini bog‘langan masalalarda qo‘llashni o‘rganing.", "EKUB bilan EKUKni almashtirib yuborish, tub ko‘paytuvchi darajasini noto‘g‘ri tanlash"],
+    "Kvadrat funksiya va uning xossalari": ["Parabola uchi, o‘qi, nollari va yo‘nalishini topishni, eng katta/eng kichik qiymat va oraliqdagi qiymatlar to‘plamini grafik bilan birga ishlang.", "uchi koordinatasini (−b/2a) noto‘g‘ri hisoblash, oraliq chegarasini hisobga olmaslik"],
+    "Foiz va aralashmaga oid matnli masalalar": ["Foizni kasrga aylantirish, «necha foizga oshdi/kamaydi» va ketma-ket foiz o‘zgarishi hamda eritma/aralashma konsentratsiyasi masalalarini jadval bilan yeching.", "ketma-ket foizni oddiy qo‘shib yuborish, aralashma massasini emas ulushini olish"],
+    "Ishga oid matnli masalalar": ["Ish = unumdorlik × vaqt formulasini o‘rnating, butun ishni 1 deb oling va birgalikdagi ish tezligini qo‘shish orqali toping; 8–10 ta tipik masalani yeching.", "unumdorlikni emas vaqtni qo‘shish, birgalikdagi ish vaqtini noto‘g‘ri chiqarish"],
+    "Harakatga oid matnli masalalar": ["Tezlik–vaqt–masofa uchligini, qarama-qarshi, quvib yetish va oqim bo‘ylab/oqimga qarshi harakat sxemalarini chizib yeching.", "yaqinlashish va quvib yetishda tezlikni qo‘shish/ayirishni almashtirish, birliklarni (km/soat, m/s) aralashtirish"],
+    "Arifmetik progressiyaga oid masalalar": ["aₙ = a₁ + (n−1)d va Sₙ formulalarini yod oling; berilganlardan a₁ va d ni topib, so‘ng so‘ralgan hadga o‘tishni mashq qiling.", "n−1 o‘rniga n ishlatish, yig‘indi formulasining ikki shaklini aralashtirish"],
+    "Tenglamalar sistemasi": ["O‘rniga qo‘yish va qo‘shish usullarini, hamda simmetrik va bir jinsli sistemalarni yechishni mashq qiling; javobni har ikkala tenglamaga qo‘yib tekshiring.", "bitta noma’lumni topib to‘xtab qolish, tekshirmasdan chet ildiz qoldirish"],
+    "Trigonometrik tenglamalar": ["sin x = a, cos x = a, tg x = a ning umumiy yechimlarini va birlik aylanadagi asosiy burchaklarni yod oling; keyin tenglamani oddiy ko‘rinishga keltirishni mashq qiling.", "yechimdagi (−1)ⁿ va 2πn ni adashtirish, ildiz olish chegarasini hisobga olmaslik"],
+    "Logarifmik va ko‘rsatkichli tenglama va tengsizliklar": ["Logarifm xossalari, asosni almashtirish va aniqlanish sohasini (argument > 0) tekshirishni mashq qiling; tengsizlikda asos 0<a<1 bo‘lsa ishora o‘zgarishini unutmang.", "aniqlanish sohasini tekshirmaslik, asos birdan kichik bo‘lganda tengsizlik ishorasini o‘zgartirmaslik"],
+    "Nyuton binomi": ["(a+b)ⁿ yoyilmasining umumiy hadi Tₖ₊₁ = Cₙᵏ aⁿ⁻ᵏ bᵏ ni va Paskal uchburchagini o‘rganing; koeffitsiyent va nomerli hadni topish masalalarini yeching.", "had raqamini k bilan k+1 ni adashtirish, kombinatsiya hisobidagi xato"],
+    "Parametr qatnashgan tenglamalar": ["Parametrli kvadrat tenglamada diskriminant va Viyet teoremasi bo‘yicha holatlarga ajratib yeching; har bir holatni alohida yozib chiqing.", "parametrning xos qiymatlarini (a = 0) tushirib qoldirish, holatlardan birini tekshirmaslik"],
+    "Irratsional tenglama va tengsizliklar": ["Ildizli tenglamani kvadratga ko‘tarib yechgach albatta tekshiring; tengsizlikda ildiz ostining manfiymasligi shartini yozing.", "kvadratga ko‘targandan keyin chet ildizni tekshirmaslik, ildiz osti shartini unutish"],
+    "Kombinatorika elementlari": ["O‘rin almashtirish, o‘rinlashtirish va guruhlash formulalarini farqlashni (tartib muhimmi?) misollar bilan mashq qiling.", "tartib muhim/muhim emasligini farqlamaslik, faktorialni noto‘g‘ri qisqartirish"],
+    "Hodisaning ehtimolligi": ["Klassik ehtimollik P = m/n, qo‘shish va ko‘paytirish qoidalarini, hamda qarama-qarshi hodisa usulini (1 − P) mashq qiling.", "sinov natijalarini sanashda takrorlash yoki tushirib qoldirish, bog‘liq/bog‘liqmas hodisani aralashtirish"],
+    "Funksiyaning hosilasi": ["Hosila jadvali, yig‘indi, ko‘paytma, bo‘linma va murakkab funksiya hosilasi qoidalarini har kuni 10 ta misolda mashq qiling.", "murakkab funksiyada ichki funksiya hosilasini ko‘paytirishni unutish"],
+    "Hosilaning tatbig‘i": ["Urinma tenglamasi, o‘sish/kamayish oraliqlari va ekstremumlarni topish algoritmini (f′ = 0 → ishora tahlili) bosqichma-bosqich yozing; kesmada eng katta/eng kichik qiymatni chetki nuqtalar bilan solishtiring.", "kesma chetlarini solishtirmaslik, urinish nuqtasini va burchak koeffitsiyentini aralashtirish"],
+    "Aniq integral": ["Boshlang‘ich funksiyalar jadvali, Nyuton–Leybnits formulasi va o‘zgaruvchini almashtirish usulini mashq qiling; chegaralarni qo‘yishda tartibga e’tibor bering.", "chegaralarga qiymat qo‘yishda ayirish tartibi, almashtirishda integral chegarasini yangilamaslik"],
+    "Integralning tatbig‘i": ["Egri chiziqli trapetsiya yuzini topishni, grafiklar kesishgan nuqtalarni chegara qilib olishni va aylanish jismi hajmi formulasini mashq qiling.", "ikki grafik orasidagi yuzda yuqori–pastki funksiyani adashtirish, kesishish nuqtalarini topmaslik"],
+    "Aksioma va teoremalar": ["Planimetriya asosiy aksiomalari va teorema shartlarini o‘qing; «agar … bo‘lsa, … bo‘ladi» ko‘rinishida to‘g‘ri va teskari tasdiqni farqlashni mashq qiling.", "teoremaga teskari tasdiqni to‘g‘ri deb hisoblash"],
+    "Parallel to‘g‘ri chiziqlar va burchaklar": ["Ikki parallel to‘g‘ri chiziqni kesuvchi hosil qilgan burchaklar (ichki almashinuvchi, mos, bir tomonli) munosabatlarini chizma ustida belgilab chiqing.", "bir tomonli burchaklar yig‘indisini 180° o‘rniga tengligini deb olish"],
+    "Vektorlar": ["Vektorni koordinatalar bilan ifodalash, skalyar ko‘paytma va vektorlar orasidagi burchak formulasini, hamda kollinearlik/perpendikulyarlik shartlarini mashq qiling.", "skalyar ko‘paytmada koordinatalarni noto‘g‘ri juftlash, uzunlik formulasida ildizni tushirish"],
+    "To‘g‘ri burchakli uchburchaklar": ["Pifagor teoremasi, sin/cos/tg ta’riflari, balandlikning proporsional kesmalari va 30°/45° uchburchaklar munosabatlarini yoddan biling.", "sinus bilan kosinusni katet tanlashda adashtirish, balandlik xossasini qo‘llamaslik"],
+    "Uchburchak yuzi": ["Yuz formulalarini (½ah, ½ab·sinC, Geron, S = pr, S = abc/4R) qaysi berilganda qaysi biri qulayligini jadvalga yozib mashq qiling.", "balandlikni mos tomonga tushirmaslik, Geron formulasida yarim perimetrni qo‘shib yuborish"],
+    "Sinuslar va kosinuslar teoremasi": ["a² = b² + c² − 2bc·cosA va a/sinA = 2R teoremalarini qachon qo‘llashni (ikki tomon va orasidagi burchak / tomon va qarshisidagi burchak) ajrating.", "kosinus teoremasida ishorani adashtirish, tashqi chizilgan aylana radiusini unutish"],
+    "Parallelogramm, romb va ularning xossalari": ["Parallelogramm diagonallari, burchaklari va yuzi, rombning diagonallari perpendikulyarligi va yuz formulalarini (ah, ab·sinα, ½d₁d₂) mashq qiling.", "rombda diagonallar yarmini butun deb olish, parallelogramm yuzida qiya tomonni balandlik deb olish"],
+    "Silindrning hajmi va to‘la sirtining yuzi": ["V = πR²H, yon sirt 2πRH va to‘la sirt 2πR(R+H) formulalarini, hamda o‘q kesimi to‘rtburchak ekanini chizma bilan o‘rganing.", "to‘la sirtda asoslar yuzini qo‘shmaslik, diametr va radiusni almashtirish"],
+    "Konus hajmi va yoyilmasi": ["V = ⅓πR²H, yon sirt πRl, yoyilma sektorining burchagi (360°·R/l) va l² = R² + H² bog‘lanishini mashq qiling.", "hajmdagi ⅓ ni unutish, yasovchi bilan balandlikni almashtirish"],
+    "Trapetsiya va uning xossalari": ["Trapetsiyaning o‘rta chizig‘i, yuzi (o‘rta chiziq × balandlik), teng yonli trapetsiya xossalari va ichki/tashqi chizilgan aylana shartlarini o‘rganing.", "o‘rta chiziqni asoslar yig‘indisi deb olish, balandlikni yon tomon deb olish"],
+    "Aylanaga ichki chizilgan ko‘pburchaklar": ["Markaziy va ichki chizilgan burchak munosabati, chizilgan to‘rtburchak shartlari (qarama-qarshi burchaklar yig‘indisi 180°) va muntazam ko‘pburchak radiusini topishni mashq qiling.", "ichki chizilgan burchakni markaziy burchak deb hisoblash"],
+    "Ko‘pyoqlarning tekislik bilan kesimi": ["Kesim yasash usullari (izlar usuli, parallellik xossalari) bo‘yicha 5–6 ta chizma ishlang; kesim shakli va yuzini bosqichma-bosqich toping.", "kesim tekisligining qirralar bilan kesishish nuqtalarini noto‘g‘ri topish"],
+    "Piramidaning tekislik bilan kesimi": ["Piramida balandligi va apofemasi orqali kesim yuzini topishni, asosga parallel kesimda o‘xshashlik koeffitsiyenti (yuz — k², hajm — k³) qoidasini mashq qiling.", "o‘xshashlik koeffitsiyentini yuzga to‘g‘ridan-to‘g‘ri qo‘llash"],
+    "Piramidaga tashqi va ichki chizilgan shar": ["Piramida atrofiga chizilgan shar markazi balandlikda yotishi va ichki chizilgan shar radiusi r = 3V/S formulasini (hajm, to‘la sirt) mashq qiling.", "tashqi va ichki shar radiusi formulalarini almashtirish"],
+    "Kasbiy standart": ["«O‘qituvchining kasbiy standarti» hujjatidagi mehnat vazifalari, zarur bilim va ko‘nikmalar bo‘limlarini o‘qib, har bir vazifaga mos misol yozib chiqing; savollar ko‘pincha vazifani kompetensiyaga moslashga asoslanadi.", "o‘xshash vazifalarni aralashtirish, hujjat iboralarini bilmaslik"],
+    "Umumiy pedagogika": ["Ta’lim to‘g‘risidagi qonun, didaktik tamoyillar, ta’lim shakllari va tarbiya metodlarini asosiy tushunchalar jadvaliga yozib, har bir tushunchaga qisqa ta’rif va misol yozing.", "o‘xshash atamalarni (metod, usul, vosita, shakl) aralashtirish"],
+    "O‘qitish metodikasi": ["Matematika o‘qitish metodlari, dars turlari va bosqichlari, formativ va summativ baholash hamda Blum taksonomiyasini real dars misollari bilan o‘rganing.", "baholash turlarini va metodlarni almashtirish, dars bosqichi vazifasini noto‘g‘ri belgilash"]
+  };
+  function topic(q){ return TOP[q] || ("Savol " + (q + 1)); }
+
+  /* ---------------- Test sinovi natijalari (savol-savol, mavzular bo‘yicha) ---------------- */
+  function ring(p){
+    var R = 52, C = 2 * Math.PI * R;
+    return '<svg viewBox="0 0 130 130" style="width:128px;height:128px;flex:none"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#29B6F0"/><stop offset="1" stop-color="#1F7FD0"/></linearGradient></defs>' +
+      '<circle cx="65" cy="65" r="' + R + '" fill="none" stroke="#E1EBF6" stroke-width="12"/>' +
+      '<circle cx="65" cy="65" r="' + R + '" fill="none" stroke="url(#rg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + (C * p / 100).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 65 65)"/>' +
+      '<text x="65" y="68" text-anchor="middle" font-size="27" font-weight="800" fill="#172B5B" font-family="Montserrat,system-ui,sans-serif">' + p + '%</text>' +
+      '<text x="65" y="86" text-anchor="middle" font-size="10.5" fill="#64748B" font-family="Montserrat,system-ui,sans-serif">ball</text></svg>';
+  }
+  function cells(m, from, to, round){
+    var o = "";
+    for (var k = from; k < Math.min(to, m.length); k++)
+      o += '<div class="qs ' + (m.charAt(k) === "1" ? "" : "x") + (round ? " rd" : "") + '" data-qn="' + k + '" style="cursor:pointer">' + (k + 1) + '</div>';
+    return o;
+  }
+  function tlist(r, ok){
+    var o = "", n = 0, nc = (r.u || "").length;
+    for (var q = 0; q < r.m.length; q++){
+      if ((r.m.charAt(q) === "1") !== ok) continue;
+      n++;
+      var you, key;
+      if (q < nc){ you = r.u.charAt(q); key = r.k.charAt(q); } else { you = (r.uo || [])[q - nc]; key = (r.ko || [])[q - nc]; }
+      you = (you === "-" || you === "" || you == null) ? "javobsiz" : you;
+      o += '<div class="tp ' + (ok ? "" : "x") + '"><div class="n">' + (q + 1) + '</div><div class="a"><span>' + (q + 1) + '-savol</span><b>' + esc(topic(q)) + '</b>' +
+           (ok ? "" : '<em>Sizniki: <i>' + esc(you) + '</i> · To‘g‘ri: <i>' + esc(key) + '</i></em>') + '</div></div>';
+    }
+    return [o, n];
+  }
+
+  function diagnostika(r){
+    var nc = (r.u || "").length, tot = r.m.length, b = r.b || 0, blank = 0, byT = {};
+    for (var q = 0; q < tot; q++){
+      var nm = topic(q), g = byT[nm] || (byT[nm] = {n: nm, lost: 0, all: 0, qs: []});
+      g.all++;
+      if (r.m.charAt(q) !== "1"){ g.lost++; g.qs.push(q + 1); if (q < nc && r.u.charAt(q) === "-") blank++; }
+    }
+    var secs = [["Matematika", 0, 35, "#1F7FD0"], ["Kasbiy standart", 35, 40, "#8E6BD8"], ["Pedagogik mahorat", 40, 50, "#18A56E"]], sd = [];
+    secs.forEach(function(x){ var n = 0, t = 0; for (var k = x[1]; k < Math.min(x[2], tot); k++){ t++; n += r.m.charAt(k) === "1" ? 1 : 0; } if (t) sd.push({n: x[0], c: x[3], v: n, t: t, p: Math.round(100 * n / t)}); });
+    var lst = Object.keys(byT).map(function(k){ return byT[k]; }).filter(function(g){ return g.lost > 0; })
+      .sort(function(a, z){ return z.lost - a.lost || (z.lost / z.all) - (a.lost / a.all); });
+    var h = '<div class="card dg"><h4>🩺 Shaxsiy tashxis</h4>';
+    sd.forEach(function(x){ h += '<div class="br"><span>' + x.n + '</span><div><i style="width:' + x.p + '%;background:' + x.c + '"></i></div><b>' + x.v + '/' + x.t + '</b></div>'; });
+    var sorted = sd.slice().sort(function(a, z){ return z.p - a.p; });
+    if (sorted.length > 1){
+      var bs = sorted[0], ws = sorted[sorted.length - 1];
+      if (bs.p === ws.p) h += '<div class="m" style="margin-top:6px">' + (bs.p === 100 ? '🎉 Barcha bo‘limlar <b>100%</b> — a’lo natija!' : '📊 Bo‘limlar bo‘yicha natijangiz bir xil: <b>' + bs.p + '%</b>.') + '</div>';
+      else h += '<div class="m" style="margin-top:6px">💪 Eng kuchli bo‘lim: <b>' + bs.n + '</b> (' + bs.p + '%).' + (ws.p < 100 ? ' ⚠️ Eng zaif bo‘lim: <b>' + ws.n + '</b> (' + ws.p + '%).' : '') + '</div>';
+    }
+    var lv = [[60, "2-toifa"], [70, "1-toifa"], [80, "Oliy toifa"]], nx = null;
+    for (var i = 0; i < lv.length; i++){ if (b < lv[i][0]){ nx = lv[i]; break; } }
+    if (nx){ var need = Math.ceil((nx[0] - b) / 2); h += '<div class="m" style="margin-top:6px">🎯 <b>' + nx[1] + '</b> uchun yana <b>' + (nx[0] - b) + ' ball</b> kerak — ya’ni <b>' + need + ' ta</b> savolni ko‘proq to‘g‘ri ishlash. ' + (lst.length ? 'Eng tez yo‘l: pastdagi «birinchi navbatda» mavzularni o‘rganish.' : '') + '</div>'; }
+    else h += '<div class="m" style="margin-top:6px">🏆 Siz Oliy toifa darajasidagi ball to‘pladingiz. Natijani saqlab qolish uchun xato mavzularni takrorlang.</div>';
+    if (blank >= 3) h += '<div class="m" style="margin-top:6px">⏱ <b>' + blank + ' ta savolga javob bermagansiz.</b> Noto‘g‘ri javob uchun ball ayirilmaydi, shuning uchun bilmaganda ham eng ehtimolli variantni belgilang. Vaqtingiz yetmagan bo‘lsa — oson savollardan boshlab, qiyinlarini oxiriga qoldiring.</div>';
+    h += '</div>';
+    if (lst.length){
+      h += '<div class="card dg"><h4>📌 Birinchi navbatda o‘rganing</h4>';
+      lst.slice(0, 5).forEach(function(g, i){
+        var k = KB[g.n];
+        h += '<div class="it"><b>' + (i + 1) + '. ' + esc(g.n) + '</b><span class="tg">' + g.lost + ' ta xato</span><em>Savollar: ' + g.qs.join(", ") + '</em>' +
+             (k ? '<div style="margin-top:4px">📖 <b>Nima qilish kerak:</b> ' + esc(k[0]) + '</div><em>⚠️ Odatiy xato: ' + esc(k[1]) + '.</em>' : '') + '</div>';
+      });
+      h += '</div>';
+      var pl = lst.slice(0, 3), days = [];
+      if (pl[0]) days.push(["1–2-kun", esc(pl[0].n) + ": qoidalarni o‘qing, so‘ng shu mavzudan 15–20 ta misol yeching va xatolaringizni daftarga yozing."]);
+      if (pl[1]) days.push(["3–4-kun", esc(pl[1].n) + ": xuddi shu tartibda ishlang — avval nazariya, keyin 15 ta misol."]);
+      if (pl[2]) days.push(["5-kun", esc(pl[2].n) + ": 10–15 ta misol; tushunmagan joyingizni yozib qo‘ying."]);
+      days.push(["6-kun", "Hammasini takrorlang: bu testdagi xato qilgan savollaringizni qaytadan, yordamsiz yeching."]);
+      days.push(["7-kun", "Yangi mock testni vaqt bilan (2 soat) ishlang va natijani shu tashxis bilan solishtiring."]);
+      h += '<div class="card dg"><h4>📅 7 kunlik reja</h4>';
+      days.forEach(function(d){ h += '<div class="day"><b>' + d[0] + '</b><span>' + d[1] + '</span></div>'; });
+      h += '</div>';
+    }
+    return h;
+  }
+  function detail(i){
+    var r = D.r[i], tot = r.m.length, c = (r.m.match(/1/g) || []).length, p = pc(r.b != null ? r.b : c, r.bm || tot);
+    if (r.pd === 0){
+      render('<button class="back" id="bk">← Natijalarim</button><div class="card" style="padding:16px"><div class="t" style="margin-bottom:10px">🆓 Bepul ishtirok natijasi</div>' +
+        '<div class="kv"><span>Test</span><b>' + esc(r.n) + '</b></div><div class="kv"><span>Sana</span><b>' + esc(r.d) + '</b></div>' +
+        '<div style="text-align:center;margin:14px 0"><div style="font-size:42px;font-weight:800;color:#1F7FD0">' + c + ' <span style="font-size:18px;color:#64748B">/ ' + tot + '</span></div><div class="m">to‘g‘ri javoblar</div></div></div>' +
+        '<div class="lock">💎 <b>Pullik ishtirokda</b> ball va daraja, har bir savol bo‘yicha to‘g‘ri/xato, mavzular tahlili, shaxsiy tashxis, 7 kunlik reja va <b>sertifikat</b> beriladi. Keyingi testda pullik ishtirok eting.</div>');
+      document.getElementById("bk").onclick = natija;
+      return;
+    }
+    var h = '<button class="back" id="bk">← Natijalarim</button>' +
+      '<div class="card" style="padding:16px"><div class="t" style="margin-bottom:12px">Test sinovi natijalari</div><div style="display:flex;gap:14px;align-items:center;background:#EFF5FC;border-radius:16px;padding:12px">' + ring(p) +
+      '<div style="flex:1;font-size:13.2px;line-height:1.9"><div>Jami ball: <b style="font-size:21px;color:#1F7FD0">' + (r.b != null ? r.b : c) + '</b> <span style="color:#64748B">/ ' + (r.bm || tot) + '</span></div>' +
+      '<div style="color:#64748B">📅 Sana: <b style="color:#14213F">' + esc(r.d) + '</b></div>' +
+      (r.tm ? '<div style="color:#64748B">⏱ Topshirildi: <b style="color:#14213F">' + esc(r.tm) + '</b></div>' : "") +
+      '<div style="color:#64748B">✅ <b style="color:#14213F">' + c + '</b> / ' + tot + ' to‘g‘ri' + (r.o ? ' · 🏆 <b style="color:#14213F">' + r.o + '/' + r.j + '</b>' : "") + '</div>' +
+      '<div style="color:#64748B">🎓 Daraja: <b style="color:' + (r.dr ? "#0A6B4C" : "#C0392B") + '">' + (r.dr ? esc(r.dr) : "toifa balli yetarli emas") + '</b></div></div></div>' +
+      '<div class="lg2"><span><i class="qs mini"></i><i class="qs mini rd"></i> To‘g‘ri javoblar</span><span><i class="qs x mini"></i><i class="qs x mini rd"></i> Noto‘g‘ri javoblar</span><span><i class="qs mini rd"></i> Kasbiy standart</span></div>' +
+      '';
+    var free = r.pd === 0;
+    var sc = function(a, z){ var n = 0, t = 0; for (var k = a; k < Math.min(z, r.m.length); k++){ t++; n += r.m.charAt(k) === "1" ? 1 : 0; } return [n, t]; };
+    if (free){
+      h += '<div class="sl">Bo‘limlar bo‘yicha natija</div>';
+      [["Asosiy fan (matematika)", 0, 35], ["Kasbiy standart", 35, 40], ["Pedagogik mahorat", 40, 50]].forEach(function(x){
+        var v = sc(x[1], x[2]); if (!v[1]) return;
+        h += '<div class="kv"><span>' + x[0] + '</span><b>' + v[0] + ' / ' + v[1] + '</b></div>';
+      });
+      h += '</div><div class="lock">🔒 <b>Shaxsiy tashxis va tavsiyalar — pullik testda.</b><br>Qaysi mavzularda xato qilganingiz, nima uchun xato bo‘lishi mumkinligi, toifaga yetish uchun nima o‘rganish kerakligi va 7 kunlik tayyorgarlik rejasi pullik testda beriladi. Keyingi pullik testda qatnashing.</div>';
+    } else {
+      h += '<div class="sl">Asosiy fan</div><div class="grid tap">' + cells(r.m, 0, 35, false) + '</div>';
+      if (tot > 35) h += '<div class="sl">Kasbiy standart</div><div class="grid tap">' + cells(r.m, 35, 40, true) + '</div>';
+      if (tot > 40) h += '<div class="sl">Pedagogik mahorat</div><div class="grid tap">' + cells(r.m, 40, 999, false) + '</div>';
+      h += '</div>' + diagnostika(r);
+      var bad = tlist(r, false), good = tlist(r, true);
+      h += '<details class="acc2"><summary><i style="background:#E5493A"></i>Xato savollar ro‘yxati<span class="pill r">' + bad[1] + '</span></summary>' +
+           (bad[1] ? bad[0] : '<div class="empty" style="padding:14px">🎉 Hammasi to‘g‘ri!</div>') + '</details>' +
+           '<details class="acc2"><summary><i style="background:#1F7FD0"></i>Tayyorgarlik yetarli mavzular<span class="pill g">' + good[1] + '</span></summary>' + good[0] + '</details>';
+      h += '<div id="qi" class="qinfo" hidden></div>';
+    }
+    render(h);
+    document.getElementById("bk").onclick = natija;
+    var nc2 = (r.u || "").length, box = document.getElementById("qi");
+    if (box) Array.prototype.forEach.call(app.querySelectorAll("[data-qn]"), function(el){
+      el.onclick = function(){
+        var q = +el.dataset.qn, ok = r.m.charAt(q) === "1", you, key;
+        if (q < nc2){ you = r.u.charAt(q); key = r.k.charAt(q); } else { you = (r.uo || [])[q - nc2]; key = (r.ko || [])[q - nc2]; }
+        you = (you === "-" || you === "" || you == null) ? "javobsiz" : you;
+        Array.prototype.forEach.call(app.querySelectorAll(".qs.sel"), function(x){ x.classList.remove("sel"); });
+        el.classList.add("sel");
+        box.className = "qinfo " + (ok ? "ok" : "bad"); box.hidden = false;
+        box.innerHTML = '<button class="qx" id="qx">✕</button><div class="qh"><b>' + (q + 1) + '-savol</b><span>' + (ok ? "✅ To‘g‘ri" : "❌ Noto‘g‘ri") + '</span></div>' +
+          '<div class="qt">📚 Mavzu: <b>' + esc(topic(q)) + '</b></div>' +
+          (ok ? '<div class="qa">Siz to‘g‘ri javob berdingiz: <i>' + esc(key) + '</i></div>' : '<div class="qa">Sizniki: <i>' + esc(you) + '</i> · To‘g‘ri javob: <i>' + esc(key) + '</i></div>') +
+          (ok ? "" : '<div class="qa" style="margin-top:4px">Shu mavzuni takrorlang.</div>');
+        yTree(box); app.style.paddingBottom = "120px";
+        document.getElementById("qx").onclick = function(){ box.hidden = true; el.classList.remove("sel"); app.style.paddingBottom = ""; };
+      };
+    });
+  }
+
+  /* ---------------- Reyting ---------------- */
+  function rating(){
+    var h = '<h2>🏆 Reyting</h2><p class="sub">Yakunlangan testlar bo‘yicha o‘rtacha ball</p>';
+    if (!D.top.length) h += '<div class="card empty"><div>🏁</div>Reyting hali shakllanmagan.<br>Birinchi pullik mock natijasidan keyin chiqadi.</div>';
+    D.top.forEach(function(t, i){
+      h += '<div class="rk ' + (i < 3 ? "g" + (i + 1) : "") + '"><div class="no">' + (i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1) + '</div>' +
+           '<div class="nm">' + esc(t[0]) + '<span>' + t[2] + ' ta test</span></div><b>' + t[1] + '</b></div>';
+    });
+    if (D.me) h += '<div class="me"><div>Sizning o‘rningiz<br><small style="opacity:.85">' + D.me[1] + ' ball · ' + D.me[2] + ' ustoz ichida</small></div><b>#' + D.me[0] + '</b></div>';
+    else if (D.top.length) h += '<div class="me"><div>Reytingga kirish uchun<br><small style="opacity:.85">pullik mock topshiring</small></div><b>—</b></div>';
+    render(h);
+  }
+
+
+  /* ---------------- Ballarim, davomat, balans ---------------- */
+  function som(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so‘m"; }
+  function ball(){
+    var h = '<div class="hero"><small>Umumiy ballingiz</small><h3 style="font-size:34px;margin:2px 0 6px">' + (D.pt.t || 0) + ' <span style="font-size:15px;font-weight:700">ball</span></h3>' +
+            '<small>Ballar bo‘yicha o‘rningiz: <b>#' + (D.pt.p || "—") + '</b></small></div>';
+    h += '<div class="card"><div class="t">📅 Davomat</div><div class="m">Dars kodini kiriting — +2 ball. Test topshirsangiz +5 ball.</div>' +
+         '<button class="btn" id="dv">Davomat belgilash</button></div>';
+    if (D.bl){
+      var j = +D.bl[0], t = +D.bl[1], q = Math.max(j - t, 0), p = pc(t, j);
+      h += '<div class="card"><div class="t">💰 Kurs to‘lovi</div>' +
+           '<div class="kv"><span>Jami narx</span><b>' + som(j) + '</b></div><div class="kv"><span>To‘langan</span><b>' + som(t) + '</b></div>' +
+           '<div class="kv"><span>Qoldiq</span><b>' + som(q) + '</b></div><div class="kv"><span>Muddat</span><b>' + esc(D.bl[2]) + '</b></div>' +
+           '<div class="bar"><i class="' + (q ? "m" : "") + '" style="width:' + p + '%"></i></div>' +
+           '<div class="m">' + (q ? "Qolgan summani muddatigacha to‘lang." : "✅ To‘liq to‘langan!") + '</div></div>';
+    }
+    var mo = D.pt.mo || [0, 0, 0], mt = D.pt.mt || [];
+    h += '<h2>🏅 Oylik faollik reytingi</h2><p class="sub">Shu oyda to‘plangan ballar bo‘yicha Top 10</p>';
+    if (!mt.length) h += '<div class="card empty"><div>🏅</div>Bu oy hali ball to‘planmagan. Birinchi bo‘ling!</div>';
+    mt.forEach(function(x, i){
+      h += '<div class="rk"><div class="nm">' + (i < 3 ? ["🥇", "🥈", "🥉"][i] + " " : (i + 1) + ". ") + esc(x[0]) + '</div><b style="color:#1F7FD0">' + x[1] + '</b></div>';
+    });
+    h += mo[0] ? '<div class="me"><div>Sizning o‘rningiz<br><small style="opacity:.85">' + mo[1] + ' ball · ' + mo[2] + ' kishidan</small></div><b>#' + mo[0] + '</b></div>'
+               : '<div class="tip" style="margin-top:8px">Reytingga kirish uchun bu oyda ball to‘plang: test, davomat yoki ⚡ Tez hisob o‘yini.</div>';
+    h += '<h2>🕘 Ball tarixi</h2>';
+    if (!D.pt.h.length) h += '<div class="card empty"><div>🎯</div>Hali ball yo‘q. Test topshiring yoki davomat qiling.</div>';
+    D.pt.h.forEach(function(x){
+      h += '<div class="rk"><div class="nm">' + esc(x[1]) + '<span>' + esc(x[2]) + '</span></div><b style="color:#1F7FD0">+' + x[0] + '</b></div>';
+    });
+    render(h);
+    document.getElementById("dv").onclick = function(){ send({ a: "dav" }); };
+  }
+
+
+  /* ---------------- Yutuqlarim: toifa sertifikatlari va yutuqlar ---------------- */
+  var MG = {m: ["#8FD3BC", "#2E8B73"], b: ["#E7B28A", "#9A5B34"], s: ["#DDE3E8", "#8D9AA3"], g: ["#FFE08A", "#E0A100"]};
+  function medal(kind, glyph, id){
+    var c = MG[kind];
+    var inner = glyph === "star" ? '<path d="M32 21l3.2 6.6 7.2 1-5.2 5 1.3 7.2L32 37.4l-6.5 3.4 1.3-7.2-5.2-5 7.2-1z" fill="#fff" fill-opacity=".95"/>'
+              : '<text x="32" y="40" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Montserrat,system-ui,sans-serif">' + glyph + '</text>';
+    return '<svg viewBox="0 0 64 72"><defs><linearGradient id="mg' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></linearGradient></defs>' +
+      '<path d="M20 44l-6 22 10-5 6 7 4-20z" fill="' + c[1] + '"/><path d="M44 44l6 22-10-5-6 7-4-20z" fill="' + c[1] + '" fill-opacity=".85"/>' +
+      '<circle cx="32" cy="30" r="25" fill="url(#mg' + id + ')"/><circle cx="32" cy="30" r="25" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>' +
+      '<circle cx="32" cy="30" r="19" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="2.5 3"/>' + inner + '</svg>';
+  }
+  function toifa(){
+    var L = [["Mutaxassis", "m", "M", 0], ["2-toifa", "b", "2", 60], ["1-toifa", "s", "1", 70], ["Oliy toifa", "g", "star", 80]];
+    var cur = -1; L.forEach(function(x, i){ if (x[0] === TF) cur = i; });
+    var tests = D.r.filter(function(r){ return r.s && r.m; }), best = 0;
+    tests.forEach(function(r){ best = Math.max(best, r.b || 0); });
+    var H = D.H && D.H.length ? D.H : tests.slice().reverse().map(function(r){ var m = r.m || ""; function c(x, y){ var n = 0; for (var k = x; k < y; k++) n += m.charAt(k) === "1" ? 1 : 0; return n; } return [r.b || 0, c(0, 35), c(35, 40), c(40, 50)]; });
+    var nT = Math.max(H.length, D.r.length), pts = (D.pt && D.pt.t) || 0, rk = D.me ? D.me[0] : 0, nPart = D.me ? D.me[2] : 0;
+    function cnt(f){ return H.filter(f).length; }
+    function run(f){ var m = 0, c = 0; H.forEach(function(x, i){ if (f(x, i)){ c++; m = Math.max(m, c); } else c = 0; }); return m; }
+    var bests = H.map(function(x){ return x[0]; }), best = bests.length ? Math.max.apply(null, bests) : 0;
+    var n90 = cnt(function(x){ return x[0] >= 90; }), top3 = rk > 0 && rk <= 3 && nPart >= 30, lgOn = n90 >= 10 && top3;
+    var last5 = bests.slice(-5), avg5 = last5.length >= 5 ? last5.reduce(function(a, z){ return a + z; }, 0) / 5 : 0;
+    var inc = run(function(x, i){ return i > 0 && x[0] > H[i - 1][0]; }) + 1; if (H.length < 2) inc = 0;
+    var jump = H.length >= 3 ? best - H[0][0] : 0;
+    var comeback = 0; (function(){ var low = false; H.forEach(function(x){ if (low && x[0] >= 80) comeback = 1; if (x[0] < 60) low = true; }); })();
+    var AC = []; function A(shape, sym, title, desc, cur, goal){ cur = Math.max(0, Math.min(cur, goal)); AC.push([shape, sym, title, desc, cur >= goal, cur + " / " + goal]); }
+    var nPartOk = nPart >= 30;
+    var avg8 = bests.length >= 6 ? bests.slice(-6).reduce(function(a, z){ return a + z; }, 0) / 6 : 0;
+    var allUp = cnt(function(x, i){ return i > 0 && x[1] > H[i-1][1] && x[2] >= H[i-1][2] && x[3] >= H[i-1][3]; });
+    var comeback2 = 0; (function(){ var low = false; H.forEach(function(x){ if (low && x[0] >= 90) comeback2 = 1; if (x[0] < 60) low = true; }); })();
+    A("m", "5", "Sinovchi", "3 ta mock test topshiring", nT, 3);
+    A("m", "12", "Izchil ustoz", "8 ta mock test topshiring", nT, 8);
+    A("b", "25", "Mashqchi", "15 ta mock test topshiring", nT, 15);
+    A("s", "50", "Marafonchi", "30 ta mock test topshiring", nT, 30);
+    A("g", "100", "Temir iroda", "60 ta mock test topshiring", nT, 60);
+    A("m", "2", "2-toifa ishonchi", "4 ta testda 60+ ball to‘plang", cnt(function(x){ return x[0] >= 60; }), 4);
+    A("b", "1", "1-toifa kuchi", "6 ta testda 70+ ball to‘plang", cnt(function(x){ return x[0] >= 70; }), 6);
+    A("s", "star", "Oliy toifa darajasi", "4 ta testda 80+ ball to‘plang", cnt(function(x){ return x[0] >= 80; }), 4);
+    A("s", "90", "A’lochi", "3 ta testda 90+ ball to‘plang", n90, 3);
+    A("g", "96", "Deyarli mukammal", "Bitta testda 96+ ball to‘plang", cnt(function(x){ return x[0] >= 96; }), 1);
+    A("g", "100", "Yuz ball", "100 ball — barcha javob to‘g‘ri", best >= 100 ? 1 : 0, 1);
+    A("b", "7×", "Barqaror ustoz", "Ketma-ket 5 ta testda 70+ ball oling", run(function(x){ return x[0] >= 70; }), 5);
+    A("s", "5×", "Zanjir", "Ketma-ket 4 ta testda 80+ ball oling", run(function(x){ return x[0] >= 80; }), 4);
+    A("g", "3×", "Po‘lat zanjir", "Ketma-ket 3 ta testda 90+ ball oling", run(function(x){ return x[0] >= 90; }), 3);
+    A("s", "Ø", "Doimiy yuqori", "Oxirgi 6 ta test o‘rtachasi 85+ bo‘lsin", Math.round(avg8), 85);
+    A("b", "↑", "O‘sish", "Ketma-ket 4 ta testda har safar ko‘proq ball oling", inc, 4);
+    A("s", "+35", "Sakrash", "Eng yaxshi natijangiz birinchi testingizdan 35+ ball ko‘p bo‘lsin", jump, 35);
+    A("g", "↺", "Qaytish", "60 balldan past natijadan keyin 90+ ball oling", comeback2, 1);
+    A("b", "↗", "Hamma yo‘nalishda o‘sish", "3 marta matematikada oldingi testdan ko‘proq to‘plab, kasbiy va pedagogikada pasaymang", allUp, 3);
+    A("s", "M", "Matematik", "2 ta testda matematikadan 34+ ta to‘g‘ri javob bering", cnt(function(x){ return x[1] >= 34; }), 2);
+    A("b", "K", "Standart bilimdoni", "6 ta testda kasbiy standartdan 5 / 5 oling", cnt(function(x){ return x[2] >= 5; }), 6);
+    A("g", "K5", "Standart ustasi", "Ketma-ket 4 ta testda kasbiy standartdan 5 / 5 oling", run(function(x){ return x[2] >= 5; }), 4);
+    A("b", "P", "Pedagog ustoz", "6 ta testda pedagogik mahoratdan 10 / 10 oling", cnt(function(x){ return x[3] >= 10; }), 6);
+    A("g", "P5", "Ideal pedagog", "Ketma-ket 4 ta testda pedagogik mahoratdan 10 / 10 oling", run(function(x){ return x[3] >= 10; }), 4);
+    A("g", "3✓", "Uch yo‘nalishda kuchli", "2 ta testda: matematika 34+, kasbiy 5/5, pedagogik 10/10", cnt(function(x){ return x[1] >= 34 && x[2] >= 5 && x[3] >= 10; }), 2);
+    A("s", "10", "Top 10", "30+ ishtirokchili testda dastlabki o‘nlikka kiring", (rk > 0 && rk <= 10 && nPartOk) ? 1 : 0, 1);
+    A("g", "3", "Top 3", "30+ ishtirokchili testda dastlabki uchlikka kiring", (rk > 0 && rk <= 3 && nPartOk) ? 1 : 0, 1);
+    A("g", "1", "Chempion", "30+ ishtirokchili testda 1-o‘rinni egallang", (rk === 1 && nPartOk) ? 1 : 0, 1);
+    A("b", "★", "Faol a’zo", "Bot orqali 400 ball to‘plang", pts, 400);
+    A("g", "★★", "Faollik yulduzi", "Bot orqali 1200 ball to‘plang", pts, 1200);
+    var nDone = AC.filter(function(x){ return x[4]; }).length;
+    lgOn = nDone === AC.length;                              // afsona — barcha boshqa yutuqlar olingandan keyin
+    var got = nDone + (lgOn ? 1 : 0);
+    var h = '<div class="yh"><h2>⭐ Yutuqlarim</h2><p>Toifa yo‘lingiz va yutuqlaringiz</p><div class="yp"><i style="width:' + pc(got, AC.length + 1) + '%"></i></div>' +
+            '<div class="yc">' + got + ' / ' + (AC.length + 1) + ' yutuq ochilgan</div></div>';
+    h += '<div class="sec">Toifa sertifikatlari</div><div class="card"><div class="sub2"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg>Matematika</div><div class="rail">';
+    L.forEach(function(x, i){
+      var cls2 = i === cur ? "cur" : (cur >= 0 && i < cur ? "" : "off");
+      var st = i === cur ? "Hozirgi" : (cur >= 0 && i < cur ? "✓ Olingan" : (i === cur + 1 ? "Maqsad" : "Yopiq"));
+      h += '<div class="nd ' + cls2 + '">' + medal(x[1], x[2], "t" + i) + '<b>' + x[0] + '</b><small>' + st + '</small></div>';
+      if (i < 3) h += '<div class="ln"><i style="width:' + (cur > i ? 100 : 0) + '%"></i></div>';
+    });
+    h += '</div>';
+    if (cur < 0) h += '<div class="tip" style="margin-top:12px">Toifangiz tanlanmagan. Profilda «O‘zgartirish» ni bosing.</div>';
+    else if (cur === 3) h += '<div class="tip ok" style="margin-top:12px">🏆 Siz <b>Oliy toifa</b>dasiz. Saqlab qolish uchun attestatsiyada kamida <b>80 ball</b> kerak.</div>';
+    else h += '<div class="tip ok" style="margin-top:12px">🎯 Keyingi maqsad: <b>' + L[cur + 1][0] + '</b> — attestatsiyada kamida <b>' + L[cur + 1][3] + ' ball</b>.</div>';
+    h += '</div>';
+    var LG = '<svg viewBox="0 0 100 112"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".5" stop-color="#FFC93C"/><stop offset="1" stop-color="#C98A00"/></linearGradient>' +
+      '<linearGradient id="lgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9EE3FF"/><stop offset="1" stop-color="#2F7FE0"/></linearGradient></defs>' +
+      '<path d="M50 4l10 12 15-6 2 16 16 3-7 14 12 11-14 8 3 16-16-2-6 15-15-9-15 9-6-15-16 2 3-16-14-8 12-11-7-14 16-3 2-16 15 6z" fill="url(#lgA)" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/>' +
+      '<path d="M50 30l17 16-17 34-17-34z" fill="url(#lgB)" stroke="#fff" stroke-width="2"/><path d="M33 46h34M50 30l-8 16 8 34 8-34z" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.4"/>' +
+      '<path d="M30 100l-6 10 12-3 6 5 3-14zM70 100l6 10-12-3-6 5-3-14z" fill="#C98A00"/></svg>';
+    h += '<div class="sec">Afsonaviy yutuq</div><div class="lg ' + (lgOn ? "on" : "off") + '">' + LG + '<b>ATTESTATSIYA AFSONASI</b>' +
+         '<span>Pastdagi barcha ' + AC.length + ' ta yutuqni qo‘lga kiriting — shunda bu nishon yonadi</span>' +
+         '<span>' + (lgOn ? "🏆 Siz bu yutuqni qo‘lga kiritdingiz!" : "Yutuqlar: " + nDone + " / " + AC.length) + '</span>' +
+         '<div class="lp"><i style="width:' + pc(nDone, AC.length) + '%"></i></div></div><div class="sec">Test yutuqlari</div><div class="ach">';
+
+    AC.forEach(function(x, i){
+      h += '<div class="ac ' + (x[4] ? "on" : "off") + '">' + medal(x[0], x[1], "a" + i) + '<b>' + x[2] + '</b><span>' + x[3] + '</span>' + (x[4] ? '' : '<small class="pg">' + x[5] + '</small>') + '</div>';
+    });
+    h += '</div><div class="sec">Toifa shartlari</div><div class="card">' +
+         '<div class="kv"><span>Oliy toifa</span><b>80+ ball</b></div><div class="kv"><span>1-toifa</span><b>70–79 ball</b></div><div class="kv"><span>2-toifa</span><b>60–69 ball</b></div></div>';
+    render(h);
+  }
+
+  /* ---------------- Savol berish ---------------- */
+  function savol(){
+    render('<h2>✉️ Savol berish</h2><p class="sub">Savolingizni adminga yuboring — javob botga keladi.</p>' +
+           '<div class="card"><div class="t">Qanday ishlaydi?</div><div class="m">1) Tugmani bosing<br>2) Botda savolingizni yozing (matn, rasm, ovoz)<br>3) Javob shu chatga keladi</div>' +
+           '<button class="btn" id="ask">Savol yozish</button></div>');
+    document.getElementById("ask").onclick = function(){ send({ a: "ask" }); };
+  }
+
+  function profil(){
+    var done = D.r.filter(function(r){ return r.s && r.m; });
+    var h = '<div class="card"><div class="ava" id="pAva">' + esc(ini(NAME)) + '</div><div class="pname">' + esc(NAME || "—") + '</div>' +
+            '<button class="phb" id="phb">📷 Rasm yuklash</button>' +
+            '<div class="pph">' + esc(PHONE || "Telefon kiritilmagan") + '</div>' +
+            '<div class="pph" style="margin-top:8px"><span class="chip">🎓 ' + esc(TF || "Toifa tanlanmagan") + '</span> ' +
+            '<button class="lnk" id="tfb" style="display:inline;width:auto;padding:0 0 0 8px">O‘zgartirish</button></div></div>';
+    if (done.length){
+      var tot = 0, cor = 0, best = 0, bestb = 0, sumb = 0, tb = {};
+      done.forEach(function(r){
+        var c = (r.m.match(/1/g) || []).length; tot += r.m.length; cor += c; best = Math.max(best, pc(c, r.m.length)); bestb = Math.max(bestb, r.b || 0); sumb += r.b || 0;
+        blocks(r.m).forEach(function(b){ var x = tb[b[0]] = tb[b[0]] || [0, 0]; x[0] += b[1]; x[1] += b[2]; });
+      });
+      h += '<div class="tiles"><div class="tile"><small>📝 Testlar</small><b>' + done.length + '</b></div>' +
+           '<div class="tile"><small>📊 O‘rtacha ball</small><b>' + Math.round(sumb / done.length * 10) / 10 + '</b></div>' +
+           '<div class="tile"><small>🏆 Eng yaxshi ball</small><b>' + bestb + '</b></div>' +
+           '<div class="tile"><small>✅ To‘g‘ri jami</small><b>' + cor + '</b></div></div>';
+      var names = Object.keys(tb), weak = null;
+      names.forEach(function(n){ var q = pc(tb[n][0], tb[n][1]); if (!weak || q < weak[1]) weak = [n, q]; });
+      if (names.length > 1 && weak && weak[1] < 70) h += '<div class="tip">💡 Eng zaif blok: <b>' + esc(weak[0]) + '</b> (' + weak[1] + '%). Shundan boshlab takrorlang.</div>';
+      else h += '<div class="tip ok">👏 Yaxshi natija! Barcha bloklarda barqaror ishlayapsiz.</div>';
+      if (done.length > 1){                                  // dinamika: oxirgi testlar bo'yicha foiz
+        var pts = done.slice().reverse().map(function(r){ return pc((r.m.match(/1/g) || []).length, r.m.length); });
+        var W = 300, H = 90, st = W / (pts.length - 1), path = "", dots = "";
+        pts.forEach(function(v, i){ var x = i * st, y = H - 8 - (H - 22) * v / 100; path += (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+          dots += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.5" fill="#1F7FD0"/><text x="' + Math.min(Math.max(x, 12), W - 12).toFixed(1) + '" y="' + (y - 9).toFixed(1) + '" font-size="11" font-weight="700" text-anchor="middle" fill="#172B5B">' + v + '</text>'; });
+        h += '<div class="card"><div class="t">📈 Dinamika</div><div class="m">Oxirgi testlar bo‘yicha to‘g‘ri javoblar foizi</div>' +
+             '<svg class="sp" viewBox="-6 0 ' + (W + 12) + ' ' + H + '"><path d="' + path + '" fill="none" stroke="#1F7FD0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>' + dots + '</svg></div>';
+      } else h += '<div class="card"><div class="t">📈 Dinamika</div><div class="m">Grafik uchun kamida 2 ta test kerak.</div></div>';
+      h += '<div class="card"><div class="t">🎯 Bloklar bo‘yicha</div>' + names.map(function(n){ var q = pc(tb[n][0], tb[n][1]);
+        return '<div class="rowb"><div class="top">' + n + '<span>' + tb[n][0] + ' / ' + tb[n][1] + ' · ' + q + '%</span></div><div class="bar"><i class="' + cls(q) + '" style="width:' + q + '%"></i></div></div>'; }).join("") + '</div>';
+      var mt = {};                                           // mavzular bo'yicha zaif joylar
+      done.forEach(function(r){ for (var i = 0; i < r.m.length; i++){ var nm = topic(i).replace(/^.*Mavzu:\s*/, "").replace(/\)$/, ""); var x = mt[nm] = mt[nm] || [0, 0]; x[1]++; x[0] += r.m.charAt(i) === "1" ? 1 : 0; } });
+      var arr = Object.keys(mt).map(function(k){ return [k, mt[k][0], mt[k][1]]; }).filter(function(x){ return x[1] < x[2]; })
+                 .sort(function(a, b){ return a[1] / a[2] - b[1] / b[2]; }).slice(0, 5);
+      if (arr.length) h += '<div class="card"><div class="t">📚 Takrorlash kerak mavzular</div>' + arr.map(function(x){ var q = pc(x[1], x[2]);
+        return '<div class="rowb"><div class="top" style="gap:10px"><span style="color:#14213F;flex:1">' + esc(x[0]) + '</span><span>' + x[1] + ' / ' + x[2] + '</span></div><div class="bar"><i class="' + cls(q) + '" style="width:' + q + '%"></i></div></div>'; }).join("") + '</div>';
+    } else h += '<div class="card empty"><div>📊</div>Statistika birinchi test natijasidan keyin chiqadi.</div>';
+    h += '<div class="card"><div class="t">✏️ Ismni tahrirlash</div>' +
+      '<div class="m">Familiya va ismingizni to‘liq, xatosiz yozing. Sertifikatga aynan shunday yoziladi.</div>' +
+      '<input id="nn" type="text" autocomplete="name" placeholder="Masalan: Karimov Aziz" value="' + esc(NAME) + '">' +
+      '<div class="err" id="er"></div><button class="btn" id="sv">Saqlash</button></div>';
+    render(h);
+    document.getElementById("tfb").onclick = function(){ send({ a: "toifa" }); };
+    var pb = document.getElementById("phb"); if (pb) pb.onclick = function(){ send({ a: "photo" }); };
+    var pa = document.getElementById("pAva"); if (pa) setAva(pa);
+    document.getElementById("sv").onclick = function(){
+      var v = document.getElementById("nn").value.trim().replace(/\s+/g, " ");
+      var er = document.getElementById("er");
+      if (v.split(" ").length < 2 || v.length < 5){ er.textContent = Y("Familiya va ismni to‘liq yozing (kamida 2 ta so‘z)."); return; }
+      if (/[0-9_@#$%^&*()+=<>\/\\|~]/.test(v)){ er.textContent = Y("Ismda raqam yoki belgi bo‘lmasligi kerak."); return; }
+      send({ a: "name", v: v });
+    };
+  }
+
+  yTree(document.querySelector("header")); yTree(dr); document.title = Y(document.title);
+  (function(){ var go = P.get("go"); if (go){ for (var i = 0; i < D.r.length; i++){ if (D.r[i].c === go && D.r[i].s && D.r[i].m){ show("natija"); detail(i); return; } } } show("mock"); })();
+
+  /* ---- kanal logosi: shu papkadagi logo.png ni almashtirsangiz, ilova logosi o'zgaradi (yo'q bo'lsa A+ qoladi) ---- */
+  (function(){
+    var im = new Image();
+    im.onload = function(){
+      document.querySelectorAll(".logo,.lg").forEach(function(el){
+        el.innerHTML = ""; el.style.padding = "0"; el.style.overflow = "hidden";
+        var c = new Image(); c.src = im.src; c.alt = ""; el.appendChild(c);
+      });
+    };
+    im.src = "logo.png?v=" + (document.lastModified ? Date.parse(document.lastModified) || 1 : 1);
+  })();
+})();
+</script>
+</body>
+</html>
