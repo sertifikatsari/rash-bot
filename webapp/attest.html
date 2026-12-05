@@ -180,6 +180,7 @@
   .dg .it em{display:block;font-style:normal;color:#64748B;margin-top:3px}
   .dg .day{display:flex;gap:10px;padding:7px 0;border-top:1px solid #E3ECF7;font-size:13px}.dg .day b{flex:none;width:58px;color:#1F7FD0}
   .lock{border:1.5px dashed #F2B632;background:#FFF9E8;border-radius:16px;padding:14px;margin-top:12px;font-size:13px;line-height:1.55}
+  .ac .pg{display:block;margin-top:4px;font-size:11px;font-weight:800;color:#1F7FD0}
   /* ---- afsonaviy yutuq ---- */
   .lg{position:relative;overflow:hidden;border-radius:20px;padding:18px 16px;margin:0 0 14px;text-align:center;color:#fff;
     background:linear-gradient(145deg,#0E1B3D,#1F3F86 60%,#0E1B3D);border:1.5px solid rgba(255,214,102,.45)}
@@ -313,7 +314,7 @@
       var bin = atob(b64), by = new Uint8Array(bin.length);
       for (var q = 0; q < bin.length; q++) by[q] = bin.charCodeAt(q);
       var o = JSON.parse(new TextDecoder("utf-8").decode(by));
-      D.r = o.r || []; D.top = o.top || []; D.me = o.me || null; D.tp = o.tp || []; D.pt = o.pt || D.pt; D.bl = o.bl || null; D.n9 = o.n9 || 0; }
+      D.r = o.r || []; D.top = o.top || []; D.me = o.me || null; D.tp = o.tp || []; D.pt = o.pt || D.pt; D.bl = o.bl || null; D.n9 = o.n9 || 0; D.H = o.H || []; }
   } catch(e) {}
   function pc(a, b){ return b ? Math.round(100 * a / b) : 0; }
   function cls(p){ return p >= 70 ? "" : (p >= 50 ? "m" : "l"); }
@@ -664,6 +665,14 @@
            '<div class="bar"><i class="' + (q ? "m" : "") + '" style="width:' + p + '%"></i></div>' +
            '<div class="m">' + (q ? "Qolgan summani muddatigacha to‘lang." : "✅ To‘liq to‘langan!") + '</div></div>';
     }
+    var mo = D.pt.mo || [0, 0, 0], mt = D.pt.mt || [];
+    h += '<h2>🏅 Oylik faollik reytingi</h2><p class="sub">Shu oyda to‘plangan ballar bo‘yicha Top 10</p>';
+    if (!mt.length) h += '<div class="card empty"><div>🏅</div>Bu oy hali ball to‘planmagan. Birinchi bo‘ling!</div>';
+    mt.forEach(function(x, i){
+      h += '<div class="rk"><div class="nm">' + (i < 3 ? ["🥇", "🥈", "🥉"][i] + " " : (i + 1) + ". ") + esc(x[0]) + '</div><b style="color:#1F7FD0">' + x[1] + '</b></div>';
+    });
+    h += mo[0] ? '<div class="me"><div>Sizning o‘rningiz<br><small style="opacity:.85">' + mo[1] + ' ball · ' + mo[2] + ' kishidan</small></div><b>#' + mo[0] + '</b></div>'
+               : '<div class="tip" style="margin-top:8px">Reytingga kirish uchun bu oyda ball to‘plang: test, davomat yoki ⚡ Tez hisob o‘yini.</div>';
     h += '<h2>🕘 Ball tarixi</h2>';
     if (!D.pt.h.length) h += '<div class="card empty"><div>🎯</div>Hali ball yo‘q. Test topshiring yoki davomat qiling.</div>';
     D.pt.h.forEach(function(x){
@@ -690,28 +699,51 @@
     var cur = -1; L.forEach(function(x, i){ if (x[0] === TF) cur = i; });
     var tests = D.r.filter(function(r){ return r.s && r.m; }), best = 0;
     tests.forEach(function(r){ best = Math.max(best, r.b || 0); });
-    function sec(a, b){ var mx = 0; tests.forEach(function(r){ var c = 0; for (var k = a; k < b; k++) c += (r.m || "").charAt(k) === "1" ? 1 : 0; mx = Math.max(mx, c); }); return mx; }
-    var nT = D.r.length, pts = (D.pt && D.pt.t) || 0, rk = D.me ? D.me[0] : 0;
-    var n90 = Math.max(D.n9 || 0, tests.filter(function(r){ return (r.b || 0) >= 90; }).length), top3 = rk > 0 && rk <= 3, lgOn = n90 >= 10 && top3;
-    var grow = D.r.length >= 2 && D.r[0].b > D.r[1].b;
-    var AC = [
-      ["m", "1", "Birinchi qadam", "Birinchi testni topshiring", nT >= 1],
-      ["m", "3", "Izchil ustoz", "3 ta test topshiring", nT >= 3],
-      ["b", "5", "Faol ustoz", "5 ta test topshiring", nT >= 5],
-      ["b", "2", "2-toifa darajasi", "Testda 60+ ball to‘plang", best >= 60],
-      ["s", "1", "1-toifa darajasi", "Testda 70+ ball to‘plang", best >= 70],
-      ["g", "star", "Oliy toifa darajasi", "Testda 80+ ball to‘plang", best >= 80],
-      ["g", "90", "A’lochi", "Testda 90+ ball to‘plang", best >= 90],
-      ["g", "100", "Mukammal natija", "100 ball — barcha javob to‘g‘ri", best >= 100],
-      ["s", "M", "Matematik", "Matematikadan 30+ ta to‘g‘ri javob", sec(0, 35) >= 30],
-      ["b", "K", "Standart bilimdoni", "Kasbiy standartdan 5 tadan 5 ta to‘g‘ri", sec(35, 40) >= 5],
-      ["b", "P", "Pedagog", "Pedagogik mahoratdan 9+ ta to‘g‘ri", sec(40, 50) >= 9],
-      ["g", "↑", "O‘sish", "Oxirgi testda avvalgisidan ko‘p ball oling", grow],
-      ["s", "10", "Top 10", "Reytingda dastlabki o‘nlikka kiring", rk > 0 && rk <= 10],
-      ["g", "3", "Top 3", "Reytingda dastlabki uchlikka kiring", rk > 0 && rk <= 3],
-      ["g", "1", "Chempion", "Reytingda 1-o‘rinni egallang", rk === 1],
-      ["m", "★", "Faol a’zo", "Bot orqali 100 ball to‘plang", pts >= 100]
-    ];
+    var H = D.H && D.H.length ? D.H : tests.slice().reverse().map(function(r){ var m = r.m || ""; function c(x, y){ var n = 0; for (var k = x; k < y; k++) n += m.charAt(k) === "1" ? 1 : 0; return n; } return [r.b || 0, c(0, 35), c(35, 40), c(40, 50)]; });
+    var nT = Math.max(H.length, D.r.length), pts = (D.pt && D.pt.t) || 0, rk = D.me ? D.me[0] : 0, nPart = D.me ? D.me[2] : 0;
+    function cnt(f){ return H.filter(f).length; }
+    function run(f){ var m = 0, c = 0; H.forEach(function(x, i){ if (f(x, i)){ c++; m = Math.max(m, c); } else c = 0; }); return m; }
+    var bests = H.map(function(x){ return x[0]; }), best = bests.length ? Math.max.apply(null, bests) : 0;
+    var n90 = cnt(function(x){ return x[0] >= 90; }), top3 = rk > 0 && rk <= 3 && nPart >= 30, lgOn = n90 >= 10 && top3;
+    var last5 = bests.slice(-5), avg5 = last5.length >= 5 ? last5.reduce(function(a, z){ return a + z; }, 0) / 5 : 0;
+    var inc = run(function(x, i){ return i > 0 && x[0] > H[i - 1][0]; }) + 1; if (H.length < 2) inc = 0;
+    var jump = H.length >= 3 ? best - H[0][0] : 0;
+    var comeback = 0; (function(){ var low = false; H.forEach(function(x){ if (low && x[0] >= 80) comeback = 1; if (x[0] < 60) low = true; }); })();
+    var AC = []; function A(shape, sym, title, desc, cur, goal){ cur = Math.max(0, Math.min(cur, goal)); AC.push([shape, sym, title, desc, cur >= goal, cur + " / " + goal]); }
+    var nPartOk = nPart >= 30;
+    var avg8 = bests.length >= 6 ? bests.slice(-6).reduce(function(a, z){ return a + z; }, 0) / 6 : 0;
+    var allUp = cnt(function(x, i){ return i > 0 && x[1] > H[i-1][1] && x[2] >= H[i-1][2] && x[3] >= H[i-1][3]; });
+    var comeback2 = 0; (function(){ var low = false; H.forEach(function(x){ if (low && x[0] >= 90) comeback2 = 1; if (x[0] < 60) low = true; }); })();
+    A("m", "5", "Sinovchi", "3 ta mock test topshiring", nT, 3);
+    A("m", "12", "Izchil ustoz", "8 ta mock test topshiring", nT, 8);
+    A("b", "25", "Mashqchi", "15 ta mock test topshiring", nT, 15);
+    A("s", "50", "Marafonchi", "30 ta mock test topshiring", nT, 30);
+    A("g", "100", "Temir iroda", "60 ta mock test topshiring", nT, 60);
+    A("m", "2", "2-toifa ishonchi", "4 ta testda 60+ ball to‘plang", cnt(function(x){ return x[0] >= 60; }), 4);
+    A("b", "1", "1-toifa kuchi", "6 ta testda 70+ ball to‘plang", cnt(function(x){ return x[0] >= 70; }), 6);
+    A("s", "star", "Oliy toifa darajasi", "4 ta testda 80+ ball to‘plang", cnt(function(x){ return x[0] >= 80; }), 4);
+    A("s", "90", "A’lochi", "3 ta testda 90+ ball to‘plang", n90, 3);
+    A("g", "96", "Deyarli mukammal", "Bitta testda 96+ ball to‘plang", cnt(function(x){ return x[0] >= 96; }), 1);
+    A("g", "100", "Yuz ball", "100 ball — barcha javob to‘g‘ri", best >= 100 ? 1 : 0, 1);
+    A("b", "7×", "Barqaror ustoz", "Ketma-ket 5 ta testda 70+ ball oling", run(function(x){ return x[0] >= 70; }), 5);
+    A("s", "5×", "Zanjir", "Ketma-ket 4 ta testda 80+ ball oling", run(function(x){ return x[0] >= 80; }), 4);
+    A("g", "3×", "Po‘lat zanjir", "Ketma-ket 3 ta testda 90+ ball oling", run(function(x){ return x[0] >= 90; }), 3);
+    A("s", "Ø", "Doimiy yuqori", "Oxirgi 6 ta test o‘rtachasi 85+ bo‘lsin", Math.round(avg8), 85);
+    A("b", "↑", "O‘sish", "Ketma-ket 4 ta testda har safar ko‘proq ball oling", inc, 4);
+    A("s", "+35", "Sakrash", "Eng yaxshi natijangiz birinchi testingizdan 35+ ball ko‘p bo‘lsin", jump, 35);
+    A("g", "↺", "Qaytish", "60 balldan past natijadan keyin 90+ ball oling", comeback2, 1);
+    A("b", "↗", "Hamma yo‘nalishda o‘sish", "3 marta matematikada oldingi testdan ko‘proq to‘plab, kasbiy va pedagogikada pasaymang", allUp, 3);
+    A("s", "M", "Matematik", "2 ta testda matematikadan 34+ ta to‘g‘ri javob bering", cnt(function(x){ return x[1] >= 34; }), 2);
+    A("b", "K", "Standart bilimdoni", "6 ta testda kasbiy standartdan 5 / 5 oling", cnt(function(x){ return x[2] >= 5; }), 6);
+    A("g", "K5", "Standart ustasi", "Ketma-ket 4 ta testda kasbiy standartdan 5 / 5 oling", run(function(x){ return x[2] >= 5; }), 4);
+    A("b", "P", "Pedagog ustoz", "6 ta testda pedagogik mahoratdan 10 / 10 oling", cnt(function(x){ return x[3] >= 10; }), 6);
+    A("g", "P5", "Ideal pedagog", "Ketma-ket 4 ta testda pedagogik mahoratdan 10 / 10 oling", run(function(x){ return x[3] >= 10; }), 4);
+    A("g", "3✓", "Uch yo‘nalishda kuchli", "2 ta testda: matematika 34+, kasbiy 5/5, pedagogik 10/10", cnt(function(x){ return x[1] >= 34 && x[2] >= 5 && x[3] >= 10; }), 2);
+    A("s", "10", "Top 10", "30+ ishtirokchili testda dastlabki o‘nlikka kiring", (rk > 0 && rk <= 10 && nPartOk) ? 1 : 0, 1);
+    A("g", "3", "Top 3", "30+ ishtirokchili testda dastlabki uchlikka kiring", (rk > 0 && rk <= 3 && nPartOk) ? 1 : 0, 1);
+    A("g", "1", "Chempion", "30+ ishtirokchili testda 1-o‘rinni egallang", (rk === 1 && nPartOk) ? 1 : 0, 1);
+    A("b", "★", "Faol a’zo", "Bot orqali 400 ball to‘plang", pts, 400);
+    A("g", "★★", "Faollik yulduzi", "Bot orqali 1200 ball to‘plang", pts, 1200);
     var got = AC.filter(function(x){ return x[4]; }).length + (lgOn ? 1 : 0);
     var h = '<div class="yh"><h2>⭐ Yutuqlarim</h2><p>Toifa yo‘lingiz va yutuqlaringiz</p><div class="yp"><i style="width:' + pc(got, AC.length + 1) + '%"></i></div>' +
             '<div class="yc">' + got + ' / ' + (AC.length + 1) + ' yutuq ochilgan</div></div>';
@@ -733,12 +765,12 @@
       '<path d="M50 30l17 16-17 34-17-34z" fill="url(#lgB)" stroke="#fff" stroke-width="2"/><path d="M33 46h34M50 30l-8 16 8 34 8-34z" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.4"/>' +
       '<path d="M30 100l-6 10 12-3 6 5 3-14zM70 100l6 10-12-3-6 5-3-14z" fill="#C98A00"/></svg>';
     h += '<div class="sec">Afsonaviy yutuq</div><div class="lg ' + (lgOn ? "on" : "off") + '">' + LG + '<b>ATTESTATSIYA AFSONASI</b>' +
-         '<span>10 ta testda 90+ ball to‘plang va reytingda dastlabki uchlikka kiring</span>' +
+         '<span>10 ta testda 90+ ball to‘plang va 30+ ishtirokchili testda dastlabki uchlikka kiring</span>' +
          '<span>' + (lgOn ? "🏆 Siz bu yutuqni qo‘lga kiritdingiz!" : "Test: " + Math.min(n90, 10) + " / 10 · Top 3: " + (top3 ? "✓" : "hali yo‘q")) + '</span>' +
          '<div class="lp"><i style="width:' + pc((Math.min(n90, 10) + (top3 ? 1 : 0)), 11) + '%"></i></div></div><div class="sec">Test yutuqlari</div><div class="ach">';
 
     AC.forEach(function(x, i){
-      h += '<div class="ac ' + (x[4] ? "on" : "off") + '">' + medal(x[0], x[1], "a" + i) + '<b>' + x[2] + '</b><span>' + x[3] + '</span></div>';
+      h += '<div class="ac ' + (x[4] ? "on" : "off") + '">' + medal(x[0], x[1], "a" + i) + '<b>' + x[2] + '</b><span>' + x[3] + '</span>' + (x[4] ? '' : '<small class="pg">' + x[5] + '</small>') + '</div>';
     });
     h += '</div><div class="sec">Toifa shartlari</div><div class="card">' +
          '<div class="kv"><span>Oliy toifa</span><b>80+ ball</b></div><div class="kv"><span>1-toifa</span><b>70–79 ball</b></div><div class="kv"><span>2-toifa</span><b>60–69 ball</b></div></div>';
