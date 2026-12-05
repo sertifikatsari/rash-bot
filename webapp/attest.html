@@ -267,6 +267,7 @@
     <button class="mi" data-v="mock"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg>Mock testlar</button>
     <button class="mi" data-v="natija"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Natijalarim</button>
     <button class="mi" data-v="rating"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 21h8M10 17h4"/></svg>Reyting</button>
+    <button class="mi" data-v="ariza"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg>Balans va ariza</button>
     <button class="mi" data-v="ball"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Ballarim</button>
     <button class="mi" data-v="toifa"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/></svg>Yutuqlarim</button>
     <button class="mi" data-v="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg>Profilim</button>
@@ -282,6 +283,8 @@
   var tg = window.Telegram && Telegram.WebApp;
   if (tg){ try{ tg.ready(); tg.expand(); tg.setHeaderColor("#0E1B3D"); tg.setBackgroundColor("#EDF4FC"); }catch(e){} }
   var P = new URLSearchParams(location.search);
+  var CR = parseInt(P.get("cr") || "0", 10) || 0, KT = P.get("kt") || "", KE = P.get("ke") || "", KA = P.get("ka") || "", RP = P.get("rp") === "1",
+      RH = (P.get("rh") || "").split("|").filter(Boolean).map(function(x){ return x.split("~"); });
   var PRICE = parseInt(P.get("pr") || "0", 10) || 0, NAME = P.get("n") || "", PHONE = P.get("p") || "", TF = P.get("tf") || "";
   var KN = P.get("kn") || "Attestatsiya Pro | Matematika", KL = P.get("kl") || "@Attestatsiyakanali";
 
@@ -360,6 +363,7 @@
   document.getElementById("hsub").textContent = "Matematika · ustozlar uchun";
 
   function send(obj){
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.query_id){ alert(Y("Bu tugma ishlashi uchun ilovani botdagi pastki «📱 Attestatsiya ilovasi» tugmasi orqali oching.")); return; }
     if (tg && tg.sendData){ tg.sendData(JSON.stringify(obj)); }
     else { alert(Y("Bu ilovani botdagi «📱 Attestatsiya ilovasi» tugmasi orqali oching.")); }
   }
@@ -388,45 +392,58 @@
     if (v === "rating") return rating();
     if (v === "savol") return savol();
     if (v === "ball") return ball();
+    if (v === "ariza") return ariza();
     if (v === "toifa") return toifa();
     return mock();
   }
 
+  function ask(title, body, yes, no, onYes){
+    var o = document.createElement("div");
+    o.style.cssText = "position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(15,23,42,.55);z-index:99;display:flex;align-items:center;justify-content:center;padding:20px";
+    o.innerHTML = Y('<div class="card" style="max-width:380px;width:100%;margin:0"><div class="t">' + title + '</div><div class="m" style="margin:8px 0 14px;line-height:1.6">' + body + '</div><button class="btn gold" id="ay">' + yes + '</button><button class="lnk" id="an">' + no + '</button></div>');
+    document.body.appendChild(o);
+    o.querySelector("#an").onclick = function(){ o.remove(); };
+    o.querySelector("#ay").onclick = function(){ o.remove(); onYes(); };
+  }
+  function startTest(t, pm){
+    if (t[7]) { location.href = "savol.html?" + new URLSearchParams({ c: t[0], nc: "50", q: t[7], te: t[4], lim: t[6] || "0", f: "Attestatsiya", n: NAME, pm: pm }).toString(); return; }
+    location.href = "index.html?" + new URLSearchParams({ m: "s", c: t[0], nc: "50", vv: "50x4", ol: "", e: t[4] || "0", lim: t[6] || "0", f: "Attestatsiya", n: NAME, it: "", pm: pm }).toString();
+  }
+  function pickPaid(t){
+    if (CR > 0) ask("💎 Pullik ishtirok", "Balansingizda <b>" + CR + " ta</b> pullik ishtirok ruxsati bor. Shulardan <b>1 tasini</b> ishlatib, shu testda pullik ishtirok etasizmi?<br><br><small>Pullik ishtirokda: ball va daraja, qaysi savol xato ekani, shaxsiy tashxis, 7 kunlik reja, sertifikat va ko‘proq ball. Ruxsat javoblaringizni yuborganingizda ishlatiladi.</small>",
+                    "Ha, ishlataman", "Yo‘q, qoldirish", function(){ startTest(t, "p"); });
+    else ask("💎 Balansda ruxsat yo‘q", "Pullik ishtirok uchun avval ariza bering: to‘lov qilib chekni yuborasiz, admin tasdiqlagach balansingizga ruxsat yoziladi.", "Ariza berish", "Bekor qilish", ariza);
+  }
+  function pickFree(t){
+    ask("🆓 Bepul ishtirok", "Bepul ishtirokda faqat <b>to‘g‘ri javoblar soni</b> chiqadi. Ball, daraja, xatolar tahlili, tashxis, sertifikat va qo‘shimcha ball berilmaydi.", "Davom etish", "Orqaga", function(){ startTest(t, "f"); });
+  }
   function mock(){
-    var paidN = TESTS.filter(function(t){ return t[3] === "p"; }).length;
     var h = '<div class="hero"><small>Xush kelibsiz 👋</small><h3>Salom, ' + esc(first(NAME)) + '!</h3>' +
             '<div class="stats"><div class="st"><b>' + TESTS.length + '</b>faol test</div>' +
-            '<div class="st"><b>' + (TESTS.length - paidN) + '</b>bepul</div>' +
-            '<div class="st"><b>' + paidN + '</b>pullik</div></div></div>' +
-            '<h2>📝 Mock testlar</h2><p class="sub">Attestatsiyaga tayyorlanish uchun sinov testlari</p>';
+            '<div class="st"><b>' + CR + '</b>pullik ruxsat</div></div></div>' +
+            '<div class="card" style="display:flex;align-items:center;gap:10px"><div style="flex:1"><div class="t">💎 Balans: ' + CR + ' ta</div><div class="m">' + (RP ? "⏳ Arizangiz ko‘rib chiqilmoqda" : "Pullik ishtirok uchun ruxsat") + '</div></div><button class="btn gold" id="ar" style="width:auto;padding:10px 14px">➕ Ariza</button></div>' +
+            '<h2>📝 Mock testlar</h2><p class="sub">Har bir testda <b>pullik</b> yoki <b>bepul</b> ishtirok etishingiz mumkin</p>';
     if (!TESTS.length) h += '<div class="card empty"><div>⏳</div>Hozircha faol test yo‘q.<br>Yangi test qo‘shilganda kanalda e’lon qilinadi.</div>';
     TESTS.forEach(function(t, i){
-      var paid = t[3] === "p";
-      h += '<div class="card acc ' + (paid ? "paid" : "") + '"><div class="row"><div><div class="t">' + esc(t[1] || ("Test " + t[0])) + '</div>' +
+      h += '<div class="card acc"><div class="row"><div><div class="t">' + esc(t[1] || ("Test " + t[0])) + '</div>' +
            '<div class="m">📅 ' + esc(t[2] || "") + ' gacha</div>' + (t[4] ? '<span class="cd" data-end="' + esc(t[4]) + '"></span>' : "") +
-           (+t[6] ? '<div class="m">⏱ Test uchun <b>' + (+t[6] >= 60 ? Math.round(+t[6] / 60 * 10) / 10 + " soat" : t[6] + " daqiqa") + '</b> vaqt beriladi</div>' : "") + '</div>' +
-           '<span class="chip ' + (paid ? "paid" : "") + '">' + (paid ? "💳 Pullik" : "🆓 Bepul") + '</span></div>' +
-           (t[5] === "1" ? '<span class="done">✅ Javobingiz qabul qilingan</span>' :
-            (paid && t[8] === "0" ?
-              '<div class="lock">💳 <b>Bu pullik test' + (PRICE ? " — " + som(PRICE) : "") + '.</b><br>Pullik testda ball va daraja bilan birga <b>shaxsiy tashxis</b> (qaysi mavzuda xato qilganingiz), <b>tavsiyalar</b> va <b>7 kunlik reja</b> beriladi. Testni ishlash uchun avval to‘lov qiling.</div>' +
-              '<button class="btn gold" data-pay="' + i + '">💳 To‘lov qilish</button>' :
-              '<button class="btn" data-q="' + i + '">▶️ Testni ishlash</button>')) + '</div>';
+           (+t[6] ? '<div class="m">⏱ Test uchun <b>' + (+t[6] >= 60 ? Math.round(+t[6] / 60 * 10) / 10 + " soat" : t[6] + " daqiqa") + '</b> vaqt beriladi</div>' : "") + '</div></div>' +
+           (t[5] !== "0" ? '<span class="done">✅ Javobingiz qabul qilingan · ' + (t[5] === "2" ? "💎 pullik" : "🆓 bepul") + '</span>' +
+              (t[5] === "1" ? '<div class="m" style="margin-top:8px">Test tugamaguncha pullik natijaga o‘tishingiz mumkin: ball, daraja, tahlil va sertifikat.</div><button class="btn gold" data-up="' + i + '">💎 Pullik natijaga o‘tish</button>' : "") :
+              '<div class="m" style="margin-top:10px">Ishtirok turini tanlang:</div>' +
+              '<div style="display:flex;gap:8px;margin-top:6px"><button class="btn gold" data-pp="' + i + '" style="flex:1">💎 Pullik ishtirok</button>' +
+              '<button class="btn" data-pf="' + i + '" style="flex:1">🆓 Bepul ishtirok</button></div>') + '</div>';
     });
     h += '<button class="lnk" id="rf">🔄 Ro‘yxatni yangilash</button>';
     render(h);
-    Array.prototype.forEach.call(app.querySelectorAll("button[data-pay]"), function(b){
-      b.onclick = function(){ send({ a: "pay", c: TESTS[+b.dataset.pay][0] }); };
-    });
-    Array.prototype.forEach.call(app.querySelectorAll("button[data-i]"), function(b){
-      b.onclick = function(){ send({ a: "take", c: TESTS[+b.dataset.i][0] }); };
-    });
-    Array.prototype.forEach.call(app.querySelectorAll("button[data-q]"), function(b){
-      b.onclick = function(){
-        var t = TESTS[+b.dataset.q];
-        if (t[7]) { location.href = "savol.html?" + new URLSearchParams({ c: t[0], nc: "50", q: t[7], te: t[4], lim: t[6] || "0", f: "Attestatsiya", n: NAME }).toString(); return; }
-        location.href = "index.html?" + new URLSearchParams({ m: "s", c: t[0], nc: "50", vv: "50x4", ol: "", e: t[4] || "0", lim: t[6] || "0", f: "Attestatsiya", n: NAME, it: "" }).toString();
-      };
-    });
+    var arb = document.getElementById("ar"); if (arb) arb.onclick = ariza;
+    Array.prototype.forEach.call(app.querySelectorAll("button[data-pp]"), function(b){ b.onclick = function(){ pickPaid(TESTS[+b.dataset.pp]); }; });
+    Array.prototype.forEach.call(app.querySelectorAll("button[data-up]"), function(b){ b.onclick = function(){
+      var t = TESTS[+b.dataset.up];
+      if (CR > 0) ask("💎 Pullik natijaga o‘tish", "Balansingizda <b>" + CR + " ta</b> ruxsat bor. Shulardan <b>1 tasini</b> ishlatib, shu testdagi javoblaringiz bo‘yicha pullik natija (ball, daraja, tahlil, sertifikat) olasizmi? Javoblaringiz qayta yuborilmaydi.", "Ha, o‘taman", "Yo‘q", function(){ send({ a: "upg", c: t[0] }); });
+      else ask("💎 Balansda ruxsat yo‘q", "Avval ariza bering. Tasdiqlangach test tugamaguncha pullik natijaga o‘tishingiz mumkin.", "Ariza berish", "Bekor qilish", ariza);
+    }; });
+    Array.prototype.forEach.call(app.querySelectorAll("button[data-pf]"), function(b){ b.onclick = function(){ pickFree(TESTS[+b.dataset.pf]); }; });
     var rf = document.getElementById("rf"); if (rf) rf.onclick = function(){ send({ a: "refresh" }); };
     tickAll();
   }
@@ -447,13 +464,37 @@
 
 
   /* ---------------- Natijalarim ---------------- */
+  function ariza(){
+    Array.prototype.forEach.call(dr.querySelectorAll(".mi"), function(b){ b.classList.toggle("on", b.dataset.v === "ariza"); });
+    var st = { kutilmoqda: "⏳ Ko‘rib chiqilmoqda", ok: "✅ Tasdiqlangan", rad: "❌ Rad etilgan", bekor: "Bekor qilingan" };
+    var h = '<h2>💎 Balans va ariza</h2><p class="sub">Pullik ishtirok uchun ruxsat (kredit)</p>' +
+      '<div class="hero"><small>Balansingiz</small><h3 style="font-size:34px;margin:2px 0 6px">' + CR + ' <span style="font-size:15px;font-weight:700">ta ruxsat</span></h3><small>1 ruxsat = 1 ta testda pullik ishtirok</small></div>' +
+      '<div class="card"><div class="t">Qanday ariza beriladi?</div><div class="m" style="line-height:1.7;margin-top:6px">' +
+      '1️⃣ ' + (PRICE ? '<b>' + som(PRICE) + '</b> ni' : 'To‘lov summasini') + ' kartaga o‘tkazing' + (KT ? ':<br><b style="font-size:15px;letter-spacing:.5px">' + esc(KT) + '</b>' + (KE ? '<br>' + esc(KE) : "") : "") + '<br>' +
+      '2️⃣ «Chekni yuborish» tugmasini bosing — bot chatiga o‘tasiz, to‘lov izohiga yoziladigan kod beriladi<br>' +
+      '3️⃣ Chekni (skrinshot yoki PDF) botga yuboring<br>' +
+      '4️⃣ Admin tekshirib tasdiqlagach balansingizga <b>1 ruxsat</b> yoziladi va sizga xabar keladi</div></div>' +
+      (RP ? '<div class="tip">⏳ Sizning chekingiz hozir ko‘rib chiqilmoqda. Tasdiqlangach xabar keladi.</div>'
+          : '<button class="btn gold" id="ap">📤 Chekni yuborish</button>') +
+      (KA ? '<div class="m" style="margin-top:10px;text-align:center">Savol bo‘lsa: <b>' + esc(KA) + '</b></div>' : "");
+    if (RH.length){
+      h += '<h2>🕘 Arizalar tarixi</h2>';
+      RH.forEach(function(x){ h += '<div class="rk"><div class="nm">' + (st[x[0]] || esc(x[0])) + '<span>' + esc(x[2] || "") + '</span></div><b style="color:#1F7FD0">' + (+x[1] ? som(+x[1]) : "") + '</b></div>'; });
+    }
+    render(h);
+    var ap = document.getElementById("ap"); if (ap) ap.onclick = function(){ send({ a: "pay" }); };
+  }
+
   function natija(){
     var h = '<h2>📊 Natijalarim</h2><p class="sub">Topshirgan testlaringiz. Birini bossangiz, savol-savol ko‘rasiz.</p>';
     if (!D.r.length) h += '<div class="card empty"><div>📝</div>Hali test topshirmagansiz.<br>«Mock testlar» bo‘limidan boshlang.</div>';
     D.r.forEach(function(r, i){
       h += '<div class="card acc" data-r="' + i + '" style="cursor:pointer"><div class="row"><div><div class="t">' + esc(r.n) + '</div>' +
            '<div class="m">📅 ' + esc(r.d) + '</div></div>';
-      if (r.s && r.m){
+      if (r.s && r.m && r.pd === 0){
+        var c0 = (r.m.match(/1/g) || []).length;
+        h += '<span class="chip">🆓 Bepul</span></div><div class="m">✅ To‘g‘ri javoblar: <b>' + c0 + ' / ' + r.m.length + '</b></div></div>';
+      } else if (r.s && r.m){
         var c = (r.m.match(/1/g) || []).length, p = pc(c, r.m.length);
         h += '<span class="chip ' + (r.dr ? "paid" : "") + '">' + (r.dr ? esc(r.dr) : r.b + " ball") + '</span></div>' +
              '<div class="m"><b>' + c + ' / ' + r.m.length + '</b> to‘g‘ri · Ball: <b>' + r.b + ' / ' + r.bm + '</b></div>' +
@@ -586,6 +627,14 @@
   }
   function detail(i){
     var r = D.r[i], tot = r.m.length, c = (r.m.match(/1/g) || []).length, p = pc(r.b != null ? r.b : c, r.bm || tot);
+    if (r.pd === 0){
+      render('<button class="back" id="bk">← Natijalarim</button><div class="card" style="padding:16px"><div class="t" style="margin-bottom:10px">🆓 Bepul ishtirok natijasi</div>' +
+        '<div class="kv"><span>Test</span><b>' + esc(r.n) + '</b></div><div class="kv"><span>Sana</span><b>' + esc(r.d) + '</b></div>' +
+        '<div style="text-align:center;margin:14px 0"><div style="font-size:42px;font-weight:800;color:#1F7FD0">' + c + ' <span style="font-size:18px;color:#64748B">/ ' + tot + '</span></div><div class="m">to‘g‘ri javoblar</div></div></div>' +
+        '<div class="lock">💎 <b>Pullik ishtirokda</b> ball va daraja, har bir savol bo‘yicha to‘g‘ri/xato, mavzular tahlili, shaxsiy tashxis, 7 kunlik reja va <b>sertifikat</b> beriladi. Keyingi testda pullik ishtirok eting.</div>');
+      document.getElementById("bk").onclick = natija;
+      return;
+    }
     var h = '<button class="back" id="bk">← Natijalarim</button>' +
       '<div class="card" style="padding:16px"><div class="t" style="margin-bottom:12px">Test sinovi natijalari</div><div style="display:flex;gap:14px;align-items:center;background:#EFF5FC;border-radius:16px;padding:12px">' + ring(p) +
       '<div style="flex:1;font-size:13.2px;line-height:1.9"><div>Jami ball: <b style="font-size:21px;color:#1F7FD0">' + (r.b != null ? r.b : c) + '</b> <span style="color:#64748B">/ ' + (r.bm || tot) + '</span></div>' +

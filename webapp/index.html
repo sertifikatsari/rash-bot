@@ -282,7 +282,7 @@
 
   function payload(){
     return JSON.stringify({ t: MODE === "key" ? "key" : "ans", c: CODE,
-      cl: st.closed, op: OL.map((_, j) => st.open[j] || ""), st: LIM ? START : 0 });
+      cl: st.closed, op: OL.map((_, j) => st.open[j] || ""), st: LIM ? START : 0, pm: P.get("pm") || "f" });
   }
   function send(){
     const data = payload();
