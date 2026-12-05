@@ -483,7 +483,7 @@
       '4️⃣ Admin tekshirib tasdiqlagach balansingizga <b>1 ruxsat</b> yoziladi va sizga xabar keladi</div></div>' +
       (RP ? '<div class="tip">⏳ Sizning chekingiz hozir ko‘rib chiqilmoqda. Tasdiqlangach xabar keladi.</div>'
           : '<button class="btn gold" id="ap">📤 Chekni yuborish</button>') +
-      (KA ? '<div class="m" style="margin-top:10px;text-align:center">Savol bo‘lsa yozing:<br><a href="#" id="ka" style="color:#1F7FD0;font-weight:700">' + esc(KA.replace(/^https?:\/\//, "")) + '</a></div>' : "");
+      (KA ? '<div class="m" style="margin-top:10px;text-align:center">Savol bo‘lsa yozing:<br><a href="#" id="ka" style="color:#1F7FD0;font-weight:700">' + esc(KA.replace(/^https?:\/\/(t\.me\/)?/, "@")) + '</a></div>' : "");
     if (RH.length){
       h += '<h2>🕘 Arizalar tarixi</h2>';
       RH.forEach(function(x){ h += '<div class="rk"><div class="nm">' + (st[x[0]] || esc(x[0])) + '<span>' + esc(x[2] || "") + '</span></div><b style="color:#1F7FD0">' + (+x[1] ? som(+x[1]) : "") + '</b></div>'; });
