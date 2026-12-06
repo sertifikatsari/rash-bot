@@ -17,10 +17,9 @@
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
   button{font-family:inherit}
 
-  if (TK) document.getElementById("mtk").style.display = "";
   /* ---- sarlavha ---- */
   header{position:sticky;top:0;z-index:6;color:#fff;padding:12px 14px 12px;
-    background:linear-gradient(135deg,var(--g0) 0%,var(--g1) 55%,#1F4C94 100%);
+    background:linear-gradient(135deg,var(--g0) 0%,var(--g1) 55%,#0E7490 100%);
     box-shadow:0 4px 18px rgba(14,27,61,.28)}
   header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
     background:linear-gradient(90deg,var(--gold),#9CF0F6 50%,var(--gold))}
@@ -105,7 +104,7 @@
   #dr{position:fixed;top:0;left:0;bottom:0;width:82%;max-width:310px;background:#fff;z-index:9;display:flex;flex-direction:column;
     transform:translateX(-104%);transition:transform .27s cubic-bezier(.2,.8,.2,1)}
   #dr.on{transform:none;box-shadow:10px 0 34px rgba(0,0,0,.18)}
-  .dh{padding:22px 18px 18px;color:#fff;background:linear-gradient(135deg,var(--g0),var(--g1) 60%,#1F4C94);position:relative}
+  .dh{padding:22px 18px 18px;color:#fff;background:linear-gradient(135deg,var(--g0),var(--g1) 60%,#0E7490);position:relative}
   .dh:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--gold)}
   .dh .ava{margin:0 0 10px;width:54px;height:54px;font-size:20px;background:#fff;color:var(--g1);box-shadow:0 3px 10px rgba(0,0,0,.25)}
   .dh b{display:block;font-size:16px;font-weight:800}
@@ -222,6 +221,8 @@
   #xb{position:fixed;top:78px;right:12px;z-index:5;width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:var(--g1);font-size:17px;font-weight:800;line-height:1;box-shadow:0 2px 10px rgba(6,30,48,.22);display:none;cursor:pointer}
   #xb.on{display:block}
   .pr{display:inline-block;background:#FFF4D6;color:#8A5A00;border-radius:9px;padding:2px 9px;font-size:12px;font-weight:800;margin-top:6px}
+  .sub2{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:800;margin:2px 2px 4px}
+  .sub2 svg{width:22px;height:22px;stroke:var(--g2);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -262,7 +263,7 @@
   var PT = +P.get("pt") || 0, PK = +P.get("pk") || 0, PY = +P.get("py") || 0;
   var KT = P.get("kt") || "", KE = P.get("ke") || "", KA = P.get("ka") || "", RP = P.get("rp") === "1";
   var RH = (P.get("rh") || "").split("|").filter(Boolean).map(function(x){ return x.split("~"); });
-  var TESTS = list("t"), CERTS = list("c"), TAH = list("th"), TK = P.get("tk") === "1", KURS = list("ks"), SA = P.get("sa") || "https://t.me/SertifikatSari_Admin", ADM = P.get("ad") === "1", RN = +P.get("rn") || 0, RB = +P.get("rb") || 3, RL = P.get("rl") || "", KL = P.get("kl") || "@Sertifikat_Sariuz";
+  var TESTS = list("t"), CERTS = list("c"), TAH = list("th"), TK = P.get("tk") === "1", SD = P.get("sd") || "", AV = P.get("av") || "", AVV = P.get("avv") || "1", KURS = list("ks"), SA = P.get("sa") || "https://t.me/SertifikatSari_Admin", ADM = P.get("ad") === "1", RN = +P.get("rn") || 0, RB = +P.get("rb") || 3, RL = P.get("rl") || "", KL = P.get("kl") || "@Sertifikat_Sariuz";
   document.getElementById("chLink").textContent = KL;
 
   /* ---- yangi o'zbek alifbosi ---- */
@@ -468,8 +469,19 @@
       '<path d="M50 4l10 12 15-6 2 16 16 3-7 14 12 11-14 8 3 16-16-2-6 15-15-9-15 9-6-15-16 2 3-16-14-8 12-11-7-14 16-3 2-16 15 6z" fill="url(#lgA)" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/>' +
       '<path d="M50 30l17 16-17 34-17-34z" fill="url(#lgB)" stroke="#fff" stroke-width="2"/><path d="M33 46h34M50 30l-8 16 8 34 8-34z" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.4"/>' +
       '<path d="M30 100l-6 10 12-3 6 5 3-14zM70 100l6 10-12-3-6 5-3-14z" fill="#C98A00"/></svg>';
+    var DL = [["C", "m", "C", 46], ["C+", "m", "C+", 50], ["B", "b", "B", 55], ["B+", "b", "B+", 60], ["A", "s", "A", 65], ["A+", "g", "A+", 70]], cur = -1;
+    DL.forEach(function(x, i){ if ((SD === x[0]) || H.some(function(t){ return t.l > 0 && t.l >= LV.indexOf(x[0]); })) cur = Math.max(cur, i); });
+    var rail = '<div class="sec">Daraja yo‘li</div><div class="card"><div class="sub2"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg>Milliy sertifikat · matematika</div><div class="rail" style="overflow-x:auto;padding-bottom:10px">';
+    DL.forEach(function(x, i){
+      var c2 = i === cur ? "cur" : (i < cur ? "" : "off"), st = i === cur ? "Hozirgi" : (i < cur ? "✓ Olingan" : (i === cur + 1 ? "Maqsad" : "Yopiq"));
+      rail += '<div class="nd ' + c2 + '" style="width:54px">' + medal(x[1], x[2], "t" + i) + '<b>' + x[0] + '</b><small>' + st + '</small></div>';
+      if (i < DL.length - 1) rail += '<div class="ln" style="min-width:8px"><i style="width:' + (cur > i ? 100 : 0) + '%"></i></div>';
+    });
+    rail += '</div>' + (cur < 0 ? '<div class="tip" style="margin-top:8px">Hali daraja yo‘q. Birinchi maqsad: <b>C</b> — kamida <b>46 ball</b>.</div>' :
+      cur === 5 ? '<div class="tip ok" style="margin-top:8px">🏆 Siz eng yuqori — <b>A+</b> darajadasiz! Saqlab qolish uchun testlarda kamida 70 ball oling.</div>' :
+      '<div class="tip ok" style="margin-top:8px">🎯 Keyingi maqsad: <b>' + DL[cur + 1][0] + '</b> — kamida <b>' + DL[cur + 1][3] + ' ball</b>.</div>') + '</div>';
     var h = '<div class="yh"><h2>⭐ Yutuqlarim</h2><p>Mock testlardagi yutuqlaringiz</p><div class="yp"><i style="width:' + pc(got, AC.length + 1) + '%"></i></div>' +
-            '<div class="yc">' + got + ' / ' + (AC.length + 1) + ' yutuq ochilgan</div></div>';
+            '<div class="yc">' + got + ' / ' + (AC.length + 1) + ' yutuq ochilgan</div></div>' + rail;
     h += '<div class="sec">Afsonaviy yutuq</div><div class="lgd ' + (lgOn ? "on" : "off") + '">' + LG + '<b>SERTIFIKAT SARI AFSONASI</b>' +
          '<span>Pastdagi barcha ' + AC.length + ' ta yutuqni qo‘lga kiriting — shunda bu nishon yonadi</span>' +
          '<span>' + (lgOn ? "🏆 Siz bu yutuqni qo‘lga kiritdingiz!" : "Yutuqlar: " + nDone + " / " + AC.length) + '</span>' +
@@ -504,8 +516,6 @@
     if (FR) h += '<div class="tip">🆓 Hozir bot <b>hamma uchun bepul</b> — to‘lov shart emas.</div>';
     var pr = ""; 
     if (PT) pr += '<div class="pl2"><span>1 ta pullik test</span><b>' + som(PT) + '</b></div>';
-    if (PK) pr += '<div class="pl2"><span>Oylik obuna (ko‘rish)</span><b>' + som(PK) + '</b></div>';
-    if (PY) pr += '<div class="pl2"><span>Oylik obuna (yuklab olish)</span><b>' + som(PY) + '</b></div>';
     if (pr) h += '<div class="card"><div class="t">Narxlar</div>' + pr + '</div>';
     h += '<div class="card"><div class="t">Qanday to‘lanadi?</div><div class="m" style="line-height:1.7;margin-top:6px">' +
       '1️⃣ Summani kartaga o‘tkazing' + (KT ? ':<br><b class="cp" data-cp="' + esc(KT) + '" style="font-size:15px;letter-spacing:.5px;cursor:pointer;background:#DFF3F7;padding:3px 9px;border-radius:8px;display:inline-block">' + esc(KT) + ' 📋</b>' + (KE ? '<br>' + esc(KE) : "") : "") + '<br>' +
@@ -537,9 +547,37 @@
 
   /* ---------------- Profil, savol ---------------- */
   function profil(){
-    var h = '<div class="card"><div class="ava">' + esc(ini(NAME)) + '</div><div class="pname">' + esc(NAME || "—") + '</div><div class="pph">' + esc(PHONE || "Telefon kiritilmagan") + '</div></div>' +
-      '<div class="card"><div class="t">Ismni o‘zgartirish</div><div class="m">Sertifikatda shu ism yoziladi (familiya va ism).</div><input id="ni" value="' + esc(NAME) + '" maxlength="60"><button class="btn" id="ns">Saqlash</button></div>';
+    var LV = ["NC", "C", "C+", "B", "B+", "A", "A+"];
+    var H = CERTS.slice().reverse().map(function(c){ var q = +c[9] || 0; return {b: +c[4] || 0, d: c[5], o: +c[6] || 0, n: +c[7] || 0, p: q ? Math.round(100 * (+c[8] || 0) / q) : 0, name: c[2] || c[1]}; });
+    var h = '<div class="card"><div class="ava" id="pAva">' + esc(ini(NAME)) + '</div><div class="pname">' + esc(NAME || "—") + '</div>' +
+            '<button class="phb" id="phb">📷 Rasm yuklash</button><div class="pph">' + esc(PHONE || "Telefon kiritilmagan") + '</div>' +
+            '<div class="pph" style="margin-top:8px"><span class="chip">🎓 ' + (SD && SD !== "-" ? "Sertifikat: " + esc(SD) : (SD === "-" ? "Sertifikat yo‘q" : "Daraja tanlanmagan")) + '</span> ' +
+            '<button class="lnk" id="sdb" style="display:inline;width:auto;padding:0 0 0 8px">O‘zgartirish</button></div></div>';
+    if (H.length){
+      var sum = 0, best = 0, acc = 0, rk = 0, rn = 0, cntL = {};
+      H.forEach(function(x){ sum += x.b; best = Math.max(best, x.b); acc += x.p; if (x.o){ rk += x.o; rn++; } cntL[x.d] = (cntL[x.d] || 0) + 1; });
+      var r1 = function(v){ return Math.round(v * 10) / 10; };
+      h += '<div class="tiles"><div class="tile"><small>📝 Testlar</small><b>' + H.length + '</b></div>' +
+           '<div class="tile"><small>📊 O‘rtacha ball</small><b>' + r1(sum / H.length) + '</b></div>' +
+           '<div class="tile"><small>🏆 Eng yuqori ball</small><b>' + r1(best) + '</b></div>' +
+           '<div class="tile"><small>✅ O‘rtacha to‘g‘ri</small><b>' + Math.round(acc / H.length) + '%</b></div></div>';
+      if (rn) h += '<div class="tip ok">🥇 O‘rtacha o‘rningiz: <b>' + r1(rk / rn) + '</b></div>';
+      if (H.length > 1){
+        var W = 300, HH = 90, mx = Math.max(75, best), st = W / (H.length - 1), path = "", dots = "";
+        H.forEach(function(x, i){ var px = i * st, py = HH - 8 - (HH - 22) * x.b / mx; path += (i ? "L" : "M") + px.toFixed(1) + " " + py.toFixed(1);
+          dots += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="4.5" fill="#0891B2"/><text x="' + Math.min(Math.max(px, 14), W - 14).toFixed(1) + '" y="' + (py - 9).toFixed(1) + '" font-size="11" font-weight="700" text-anchor="middle" fill="#0A2540">' + r1(x.b) + '</text>'; });
+        h += '<div class="card"><div class="t">📈 Dinamika</div><div class="m">Testlar bo‘yicha Rash bali (eskidan yangiga)</div><svg class="sp" viewBox="-6 0 ' + (W + 12) + ' ' + HH + '"><path d="' + path + '" fill="none" stroke="#0891B2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>' + dots + '</svg></div>';
+      } else h += '<div class="card"><div class="t">📈 Dinamika</div><div class="m">Grafik uchun kamida 2 ta test kerak.</div></div>';
+      h += '<div class="card"><div class="t">🎓 Darajalar bo‘yicha</div>' + LV.slice().reverse().filter(function(d){ return cntL[d]; }).map(function(d){
+        var q = pc(cntL[d], H.length); return '<div class="rowb"><div class="top">' + d + '<span>' + cntL[d] + ' ta · ' + q + '%</span></div><div class="bar"><i style="width:' + q + '%"></i></div></div>'; }).join("") + '</div>';
+      h += '<div class="card"><div class="t">🕘 Oxirgi natijalar</div>' + H.slice(-5).reverse().map(function(x){
+        return '<div class="kv"><span>' + esc(x.name) + '</span><b>' + r1(x.b) + ' · ' + esc(x.d) + '</b></div>'; }).join("") + '</div>';
+    } else h += '<div class="card empty"><div>📊</div>Diagnostika va o‘rtacha ball birinchi test natijasidan keyin shu yerda chiqadi.</div>';
+    h += '<div class="card"><div class="t">✏️ Ismni o‘zgartirish</div><div class="m">Sertifikatda shu ism yoziladi (familiya va ism).</div><input id="ni" value="' + esc(NAME) + '" maxlength="60"><button class="btn" id="ns">Saqlash</button></div>';
     render(h);
+    document.getElementById("phb").onclick = function(){ send({ a: "photo" }); };
+    document.getElementById("sdb").onclick = function(){ send({ a: "sdar" }); };
+    setAva(document.getElementById("pAva"));
     document.getElementById("ns").onclick = function(){ var v = document.getElementById("ni").value.trim(); if (v.length < 5){ note("Familiya va ismingizni to‘liq yozing."); return; } send({ a: "name", v: v }); };
   }
   function savol(){
@@ -548,10 +586,20 @@
   }
 
   /* ---- sarlavha ---- */
+  if (TK) document.getElementById("mtk").style.display = "";
   document.getElementById("hn1").textContent = NAME || "";
   document.getElementById("hn2").textContent = PHONE || "";
-  document.getElementById("hav").textContent = ini(NAME);
-  document.getElementById("dAva").textContent = ini(NAME);
+  var TGP = ""; try { TGP = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.photo_url) || ""; } catch(e){}
+  function setAva(el){                       // yuklangan rasm -> Telegram rasmi -> bosh harflar
+    el.textContent = ini(NAME);
+    var u = AV ? "av/" + AV + ".jpg?v=" + AVV : TGP;
+    if (!u) return;
+    var im = new Image(); im.alt = "";
+    im.onload = function(){ el.textContent = ""; el.appendChild(im); };
+    im.onerror = function(){ if (AV && TGP && im.src.indexOf("av/") >= 0){ im.src = TGP; } };
+    im.src = u;
+  }
+  setAva(document.getElementById("hav")); setAva(document.getElementById("dAva"));
   document.getElementById("dName").textContent = NAME || "—";
   document.getElementById("dPhone").textContent = PHONE || "";
   document.getElementById("hme").onclick = function(){ show("profil"); };
