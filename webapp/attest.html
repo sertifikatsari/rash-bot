@@ -9,7 +9,7 @@
   :root{
     --g0:#0E1B3D; --g1:#172B5B; --g2:#1F7FD0; --g3:#3A9BE0;
     --bg:#EDF4FC; --card:#FFFFFF; --line:#CFE0F1; --soft:#E3EEFA;
-    --gold:#29B6F0; --gold2:#FFF3D1; --ink:#14213F; --mut:#64748B; --red:#B42318;
+    --gold:#29B6F0; --gold2:#DDEEFC; --ink:#14213F; --mut:#64748B; --red:#B42318;
     --sh:0 1px 2px rgba(14,27,61,.06), 0 6px 18px rgba(14,27,61,.07);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -76,13 +76,13 @@
   .t{font-weight:800;font-size:15.5px;line-height:1.25}
   .m{color:var(--mut);font-size:12.8px;margin-top:5px;line-height:1.4}
   .chip{flex:none;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--g2)}
-  .chip.paid{background:var(--gold2);color:#8A6100}
+  .chip.paid{background:var(--gold2);color:#0E4F8F}
   .btn{display:block;width:100%;margin-top:13px;border:0;border-radius:13px;padding:13px 16px;font-size:14.5px;
     font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--g2),var(--g3));
     box-shadow:0 4px 12px rgba(31,127,208,.28);transition:.12s}
   .btn:active{transform:scale(.98);box-shadow:none}
   .btn.ghost{background:#fff;color:var(--g1);box-shadow:none;border:1.6px solid var(--g2)}
-  .btn.gold{background:linear-gradient(135deg,#29B6F0,#FFCF5C);color:#4A3500;box-shadow:0 4px 12px rgba(242,182,50,.35)}
+  .btn.gold{background:linear-gradient(135deg,#1F7FD0,#29B6F0);color:#fff;box-shadow:0 4px 12px rgba(31,127,208,.35)}
   .empty{text-align:center;color:var(--mut);padding:34px 14px;font-size:14px;line-height:1.5}
   .empty div{font-size:38px;margin-bottom:6px}
 
@@ -110,6 +110,7 @@
   .dh b{display:block;font-size:16px;font-weight:800}
   .dh span{font-size:12.5px;opacity:.85}
   .dm{padding:10px 10px;flex:1;overflow:auto}
+  .pl{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#1F7FD0,#29B6F0);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
   .mi{display:flex;gap:13px;align-items:center;width:100%;border:0;background:transparent;border-radius:14px;
     padding:14px 12px;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;margin-bottom:3px;text-align:left;transition:.12s}
   .mi svg{width:22px;height:22px;flex:none;stroke:var(--mut);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -130,7 +131,7 @@
   .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 13px;box-shadow:var(--sh)}
   .tile small{display:block;color:var(--mut);font-size:12px}
   .tile b{display:block;font-size:24px;font-weight:800;margin-top:2px;color:var(--g1)}
-  .tip{background:#FFF8E6;border-left:5px solid #F2B632;border-radius:12px;padding:12px 13px;font-size:13.8px;line-height:1.45;margin-bottom:12px;color:#5A4300}
+  .tip{background:#E3EEFA;border-left:5px solid #29B6F0;border-radius:12px;padding:12px 13px;font-size:13.8px;line-height:1.45;margin-bottom:12px;color:#172B5B}
   .tip.ok{background:#E6F0FB;border-left-color:var(--g2);color:#172B5B}
   .rowb{margin-top:11px}.rowb .top{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700}
   .rowb .top span{color:var(--mut);font-weight:700}
@@ -155,7 +156,7 @@
     display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 22px rgba(4,100,80,.35);margin-top:12px;font-weight:700;font-size:14px}
   .me b{font-size:20px}
   .cd{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:800;color:#0A6B4C;background:#E6F0FB;padding:3px 9px;border-radius:99px}
-  .cd.w{color:#9A6700;background:#FFF3D1}
+  .cd.w{color:#0E4F8F;background:#DDEEFC}
   .done{display:block;margin-top:12px;text-align:center;font-weight:800;color:var(--g2);font-size:14px}
   .lnk{display:block;width:100%;border:0;background:transparent;color:var(--g2);font-weight:800;font-size:13.5px;padding:12px 0 2px;cursor:pointer}
   svg.sp{width:100%;height:96px;display:block;margin-top:6px}
@@ -179,7 +180,7 @@
   .dg .it b{color:#14213F}.dg .it .tg{display:inline-block;background:#FDECEA;color:#C0392B;border-radius:8px;padding:1px 7px;font-size:11.5px;font-weight:800;margin-left:4px}
   .dg .it em{display:block;font-style:normal;color:#64748B;margin-top:3px}
   .dg .day{display:flex;gap:10px;padding:7px 0;border-top:1px solid #E3ECF7;font-size:13px}.dg .day b{flex:none;width:58px;color:#1F7FD0}
-  .lock{border:1.5px dashed #F2B632;background:#FFF9E8;border-radius:16px;padding:14px;margin-top:12px;font-size:13px;line-height:1.55}
+  .lock{border:1.5px dashed #3A9BE0;background:#EEF6FD;border-radius:16px;padding:14px;margin-top:12px;font-size:13px;line-height:1.55}
   .ac .pg{display:block;margin-top:4px;font-size:11px;font-weight:800;color:#1F7FD0}
   /* ---- afsonaviy yutuq ---- */
   .lg{position:relative;overflow:hidden;border-radius:20px;padding:18px 16px;margin:0 0 14px;text-align:center;color:#fff;
@@ -204,7 +205,7 @@
   .yh h2{margin:0;font-size:22px;color:#fff;position:relative}
   .yh p{margin:4px 0 12px;font-size:13px;opacity:.85;position:relative}
   .yp{position:relative;height:9px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}
-  .yp i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#29B6F0,#FFE08A)}
+  .yp i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#1F7FD0,#29B6F0)}
   .yc{font-size:12px;margin-top:7px;opacity:.9;position:relative}
   .rail{display:flex;align-items:flex-start;padding:18px 6px 6px}
   .nd{flex:none;width:64px;text-align:center}
@@ -267,12 +268,13 @@
     <button class="mi" data-v="mock"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg>Mock testlar</button>
     <button class="mi" data-v="natija"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Natijalarim</button>
     <button class="mi" data-v="rating"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 21h8M10 17h4"/></svg>Reyting</button>
-    <button class="mi" data-v="ariza"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg>Balans va ariza</button>
     <button class="mi" data-v="ball"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Ballarim</button>
     <button class="mi" data-v="toifa"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/></svg>Yutuqlarim</button>
+    <button class="mi" data-v="ariza"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg>Balans va ariza</button>
+    <button class="mi" data-v="dars"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>Bepul darslar</button>
+    <button class="mi" data-v="kurs"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg>Kurslar</button>
     <button class="mi" data-v="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg>Profilim</button>
     <button class="mi" data-v="savol"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h6"/></svg>Savol berish</button>
-    <button class="mi" data-v="kurs"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg>Kurslar</button>
   </div>
   <div class="df"><button class="ch" id="chBtn"><div class="lg">A+</div><div><b id="chName">Attestatsiya Pro | Matematika</b><span id="chLink">@Attestatsiyakanali</span></div></button></div>
 </nav>
@@ -309,7 +311,7 @@
   }
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function list(key){ var v = P.get(key) || ""; return v ? v.split("|").map(function(x){ return x.split("~"); }) : []; }
-  var TESTS = list("t"), KURS = list("k");
+  var TESTS = list("t"), KURS = list("k"), DARS = list("ds"), TAH = list("th"), ADM = P.get("ad") === "1";
   var D = {r: [], top: [], me: null, tp: [], pt: {t: 0, p: 0, h: []}, bl: null};
   try {
     var b64 = (P.get("d") || "").replace(/-/g, "+").replace(/_/g, "/");
@@ -362,10 +364,11 @@
   document.getElementById("chLink").textContent = KL;
   document.getElementById("hsub").textContent = "Matematika · ustozlar uchun";
 
+  function note(t){ t = Y(t); try{ if (tg && tg.showAlert) return tg.showAlert(t); }catch(e){} alert(t); }
   function send(obj){
-    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.query_id){ alert(Y("Bu tugma ishlashi uchun ilovani botdagi pastki «📱 Attestatsiya ilovasi» tugmasi orqali oching.")); return; }
-    if (tg && tg.sendData){ tg.sendData(JSON.stringify(obj)); }
-    else { alert(Y("Bu ilovani botdagi «📱 Attestatsiya ilovasi» tugmasi orqali oching.")); }
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.query_id){ note("Bu tugma ishlashi uchun ilovani botdagi pastki «📱 Attestatsiya ilovasi» tugmasi orqali oching."); return; }
+    if (tg && tg.sendData){ try{ tg.sendData(JSON.stringify(obj)); }catch(e){ note("Yuborib bo‘lmadi. Ilovani botdagi pastki «📱 Attestatsiya ilovasi» tugmasi orqali qayta oching."); } }
+    else { note("Bu ilovani botdagi «📱 Attestatsiya ilovasi» tugmasi orqali oching."); }
   }
   function openUrl(u){
     if (!u) return;
@@ -388,6 +391,7 @@
     Array.prototype.forEach.call(dr.querySelectorAll(".mi"), function(b){ b.classList.toggle("on", b.dataset.v === v); });
     if (v === "profil") return profil();
     if (v === "kurs") return kurs();
+    if (v === "dars") return dars();
     if (v === "natija") return natija();
     if (v === "rating") return rating();
     if (v === "savol") return savol();
@@ -405,16 +409,23 @@
     o.querySelector("#an").onclick = function(){ o.remove(); };
     o.querySelector("#ay").onclick = function(){ o.remove(); onYes(); };
   }
+  function expired(t){
+    if (+t[4] && Date.now() / 1000 > +t[4]){ note("Bu testning vaqti tugagan. Ruxsatingiz yechilmadi."); return true; }
+    return false;
+  }
   function startTest(t, pm){
+    if (expired(t)) return;
     if (t[7]) { location.href = "savol.html?" + new URLSearchParams({ c: t[0], nc: "50", q: t[7], te: t[4], lim: t[6] || "0", f: "Attestatsiya", n: NAME, pm: pm }).toString(); return; }
     location.href = "index.html?" + new URLSearchParams({ m: "s", c: t[0], nc: "50", vv: "50x4", ol: "", e: t[4] || "0", lim: t[6] || "0", f: "Attestatsiya", n: NAME, it: "", pm: pm }).toString();
   }
   function pickPaid(t){
+    if (expired(t)) return;
     if (CR > 0) ask("💎 Pullik ishtirok", "Balansingizda <b>" + CR + " ta</b> pullik ishtirok ruxsati bor. Shulardan <b>1 tasini</b> ishlatib, shu testda pullik ishtirok etasizmi?<br><br><small>Pullik ishtirokda: ball va daraja, qaysi savol xato ekani, shaxsiy tashxis, 7 kunlik reja, sertifikat va ko‘proq ball. Ruxsat javoblaringizni yuborganingizda ishlatiladi.</small>",
                     "Ha, ishlataman", "Yo‘q, qoldirish", function(){ startTest(t, "p"); });
     else ask("💎 Balansda ruxsat yo‘q", "Pullik ishtirok uchun avval ariza bering: to‘lov qilib chekni yuborasiz, admin tasdiqlagach balansingizga ruxsat yoziladi.", "Ariza berish", "Bekor qilish", ariza);
   }
   function pickFree(t){
+    if (expired(t)) return;
     ask("🆓 Bepul ishtirok", "Bepul ishtirokda faqat <b>to‘g‘ri javoblar soni</b> chiqadi. Ball, daraja, xatolar tahlili, tashxis, sertifikat va qo‘shimcha ball berilmaydi.", "Davom etish", "Orqaga", function(){ startTest(t, "f"); });
   }
   function mock(){
@@ -434,8 +445,21 @@
               '<div style="display:flex;gap:8px;margin-top:6px"><button class="btn gold" data-pp="' + i + '" style="flex:1">💎 Pullik ishtirok</button>' +
               '<button class="btn" data-pf="' + i + '" style="flex:1">🆓 Bepul ishtirok</button></div>') + '</div>';
     });
+    if (TAH.length || ADM){
+      h += '<h2>🎬 Mock test tahlillari</h2><p class="sub">Test tugagach video tahlilni ko‘ring</p>';
+      TAH.forEach(function(d, i){
+        h += '<div class="card acc dr" data-th="' + i + '" style="cursor:pointer;padding:11px 14px"><div class="row"><div style="display:flex;gap:11px;align-items:center;min-width:0"><div class="pl">▶</div><div class="t" style="min-width:0">' + esc(d[0] || "") + '</div></div>' +
+             (ADM ? '<button class="lnk" data-tx="' + i + '" style="width:auto;padding:4px 8px;margin:0;color:var(--red)">🗑</button>' : '') + '</div></div>';
+      });
+      if (ADM) h += '<button class="btn ghost" id="ta">➕ Tahlil videosi qo‘shish</button>';
+    }
     h += '<button class="lnk" id="rf">🔄 Ro‘yxatni yangilash</button>';
     render(h);
+    Array.prototype.forEach.call(app.querySelectorAll("[data-th]"), function(c){ c.onclick = function(){ player(TAH[+c.dataset.th]); }; });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-tx]"), function(b){
+      b.onclick = function(e){ e.stopPropagation(); var i = +b.dataset.tx; ask("🗑 Tahlilni o‘chirasizmi?", esc(TAH[i][0]), "O‘chirish", "Bekor qilish", function(){ send({ a: "th_del", i: i }); }); };
+    });
+    var ta = document.getElementById("ta"); if (ta) ta.onclick = function(){ send({ a: "th_add" }); };
     var arb = document.getElementById("ar"); if (arb) arb.onclick = ariza;
     Array.prototype.forEach.call(app.querySelectorAll("button[data-pp]"), function(b){ b.onclick = function(){ pickPaid(TESTS[+b.dataset.pp]); }; });
     Array.prototype.forEach.call(app.querySelectorAll("button[data-up]"), function(b){ b.onclick = function(){
@@ -446,6 +470,34 @@
     Array.prototype.forEach.call(app.querySelectorAll("button[data-pf]"), function(b){ b.onclick = function(){ pickFree(TESTS[+b.dataset.pf]); }; });
     var rf = document.getElementById("rf"); if (rf) rf.onclick = function(){ send({ a: "refresh" }); };
     tickAll();
+  }
+
+  function dars(){
+    var h = '<h2>🎬 Bepul darslar</h2><p class="sub">Mavzuni tanlang — video dars shu yerning o‘zida ochiladi</p>';
+    if (ADM) h += '<button class="btn" id="da">➕ Dars qo‘shish</button><div style="height:12px"></div>';
+    if (!DARS.length) h += '<div class="card empty"><div>🎬</div>Bepul darslar tez orada qo‘shiladi.</div>';
+    DARS.forEach(function(d, i){
+      h += '<div class="card acc dr" data-d="' + i + '" style="cursor:pointer"><div class="row"><div style="display:flex;gap:11px;align-items:center;min-width:0">' +
+           '<div class="pl">▶</div><div class="t" style="min-width:0">' + esc(d[0] || "") + '</div></div>' +
+           (ADM ? '<button class="lnk" data-x="' + i + '" style="width:auto;padding:4px 8px;margin:0;color:var(--red)">🗑</button>' : '') + '</div></div>';
+    });
+    render(h);
+    var da = document.getElementById("da"); if (da) da.onclick = function(){ send({ a: "dars_add" }); };
+    Array.prototype.forEach.call(app.querySelectorAll("[data-x]"), function(b){
+      b.onclick = function(e){ e.stopPropagation(); var i = +b.dataset.x; ask("🗑 Darsni o‘chirasizmi?", esc(DARS[i][0]), "O‘chirish", "Bekor qilish", function(){ send({ a: "dars_del", i: i }); }); };
+    });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-d]"), function(c){ c.onclick = function(){ player(DARS[+c.dataset.d]); }; });
+  }
+  function player(d){
+    var o = document.createElement("div");
+    o.style.cssText = "position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(14,27,61,.92);z-index:99;display:flex;flex-direction:column;justify-content:center;padding:14px";
+    o.innerHTML = Y('<div style="color:#fff;font-weight:800;font-size:15px;margin-bottom:10px">' + esc(d[0]) + '</div>' +
+      '<div style="position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:14px;overflow:hidden"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(d[1]) + '?rel=0&playsinline=1" ' +
+      'style="position:absolute;left:0;top:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' +
+      '<button class="btn" id="yt">▶ YouTube’da ochish</button><button class="lnk" id="pc" style="color:#fff">Yopish</button>');
+    document.body.appendChild(o);
+    o.querySelector("#pc").onclick = function(){ o.remove(); };
+    o.querySelector("#yt").onclick = function(){ openUrl("https://youtu.be/" + d[1]); };
   }
 
   function kurs(){
@@ -476,13 +528,14 @@
       '4️⃣ Admin tekshirib tasdiqlagach balansingizga <b>1 ruxsat</b> yoziladi va sizga xabar keladi</div></div>' +
       (RP ? '<div class="tip">⏳ Sizning chekingiz hozir ko‘rib chiqilmoqda. Tasdiqlangach xabar keladi.</div>'
           : '<button class="btn gold" id="ap">📤 Chekni yuborish</button>') +
-      (KA ? '<div class="m" style="margin-top:10px;text-align:center">Savol bo‘lsa: <b>' + esc(KA) + '</b></div>' : "");
+      (KA ? '<div class="m" style="margin-top:10px;text-align:center">Savol bo‘lsa yozing:<br><a href="' + esc(KA) + '" id="ka" style="color:#1F7FD0;font-weight:700">' + esc(KA.replace(/^https?:\/\/(t\.me\/)?/, "@")) + '</a></div>' : "");
     if (RH.length){
       h += '<h2>🕘 Arizalar tarixi</h2>';
       RH.forEach(function(x){ h += '<div class="rk"><div class="nm">' + (st[x[0]] || esc(x[0])) + '<span>' + esc(x[2] || "") + '</span></div><b style="color:#1F7FD0">' + (+x[1] ? som(+x[1]) : "") + '</b></div>'; });
     }
     render(h);
     var ap = document.getElementById("ap"); if (ap) ap.onclick = function(){ send({ a: "pay" }); };
+    var ka = document.getElementById("ka"); if (ka) ka.onclick = function(e){ e.preventDefault(); openUrl(KA); };
   }
 
   function natija(){
@@ -598,7 +651,11 @@
     var h = '<div class="card dg"><h4>🩺 Shaxsiy tashxis</h4>';
     sd.forEach(function(x){ h += '<div class="br"><span>' + x.n + '</span><div><i style="width:' + x.p + '%;background:' + x.c + '"></i></div><b>' + x.v + '/' + x.t + '</b></div>'; });
     var sorted = sd.slice().sort(function(a, z){ return z.p - a.p; });
-    if (sorted.length > 1) h += '<div class="m" style="margin-top:6px">💪 Eng kuchli bo‘lim: <b>' + sorted[0].n + '</b> (' + sorted[0].p + '%). ⚠️ Eng zaif bo‘lim: <b>' + sorted[sorted.length - 1].n + '</b> (' + sorted[sorted.length - 1].p + '%).</div>';
+    if (sorted.length > 1){
+      var bs = sorted[0], ws = sorted[sorted.length - 1];
+      if (bs.p === ws.p) h += '<div class="m" style="margin-top:6px">' + (bs.p === 100 ? '🎉 Barcha bo‘limlar <b>100%</b> — a’lo natija!' : '📊 Bo‘limlar bo‘yicha natijangiz bir xil: <b>' + bs.p + '%</b>.') + '</div>';
+      else h += '<div class="m" style="margin-top:6px">💪 Eng kuchli bo‘lim: <b>' + bs.n + '</b> (' + bs.p + '%).' + (ws.p < 100 ? ' ⚠️ Eng zaif bo‘lim: <b>' + ws.n + '</b> (' + ws.p + '%).' : '') + '</div>';
+    }
     var lv = [[60, "2-toifa"], [70, "1-toifa"], [80, "Oliy toifa"]], nx = null;
     for (var i = 0; i < lv.length; i++){ if (b < lv[i][0]){ nx = lv[i]; break; } }
     if (nx){ var need = Math.ceil((nx[0] - b) / 2); h += '<div class="m" style="margin-top:6px">🎯 <b>' + nx[1] + '</b> uchun yana <b>' + (nx[0] - b) + ' ball</b> kerak — ya’ni <b>' + need + ' ta</b> savolni ko‘proq to‘g‘ri ishlash. ' + (lst.length ? 'Eng tez yo‘l: pastdagi «birinchi navbatda» mavzularni o‘rganish.' : '') + '</div>'; }
@@ -793,7 +850,9 @@
     A("g", "1", "Chempion", "30+ ishtirokchili testda 1-o‘rinni egallang", (rk === 1 && nPartOk) ? 1 : 0, 1);
     A("b", "★", "Faol a’zo", "Bot orqali 400 ball to‘plang", pts, 400);
     A("g", "★★", "Faollik yulduzi", "Bot orqali 1200 ball to‘plang", pts, 1200);
-    var got = AC.filter(function(x){ return x[4]; }).length + (lgOn ? 1 : 0);
+    var nDone = AC.filter(function(x){ return x[4]; }).length;
+    lgOn = nDone === AC.length;                              // afsona — barcha boshqa yutuqlar olingandan keyin
+    var got = nDone + (lgOn ? 1 : 0);
     var h = '<div class="yh"><h2>⭐ Yutuqlarim</h2><p>Toifa yo‘lingiz va yutuqlaringiz</p><div class="yp"><i style="width:' + pc(got, AC.length + 1) + '%"></i></div>' +
             '<div class="yc">' + got + ' / ' + (AC.length + 1) + ' yutuq ochilgan</div></div>';
     h += '<div class="sec">Toifa sertifikatlari</div><div class="card"><div class="sub2"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg>Matematika</div><div class="rail">';
@@ -814,9 +873,9 @@
       '<path d="M50 30l17 16-17 34-17-34z" fill="url(#lgB)" stroke="#fff" stroke-width="2"/><path d="M33 46h34M50 30l-8 16 8 34 8-34z" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.4"/>' +
       '<path d="M30 100l-6 10 12-3 6 5 3-14zM70 100l6 10-12-3-6 5-3-14z" fill="#C98A00"/></svg>';
     h += '<div class="sec">Afsonaviy yutuq</div><div class="lg ' + (lgOn ? "on" : "off") + '">' + LG + '<b>ATTESTATSIYA AFSONASI</b>' +
-         '<span>10 ta testda 90+ ball to‘plang va 30+ ishtirokchili testda dastlabki uchlikka kiring</span>' +
-         '<span>' + (lgOn ? "🏆 Siz bu yutuqni qo‘lga kiritdingiz!" : "Test: " + Math.min(n90, 10) + " / 10 · Top 3: " + (top3 ? "✓" : "hali yo‘q")) + '</span>' +
-         '<div class="lp"><i style="width:' + pc((Math.min(n90, 10) + (top3 ? 1 : 0)), 11) + '%"></i></div></div><div class="sec">Test yutuqlari</div><div class="ach">';
+         '<span>Pastdagi barcha ' + AC.length + ' ta yutuqni qo‘lga kiriting — shunda bu nishon yonadi</span>' +
+         '<span>' + (lgOn ? "🏆 Siz bu yutuqni qo‘lga kiritdingiz!" : "Yutuqlar: " + nDone + " / " + AC.length) + '</span>' +
+         '<div class="lp"><i style="width:' + pc(nDone, AC.length) + '%"></i></div></div><div class="sec">Test yutuqlari</div><div class="ach">';
 
     AC.forEach(function(x, i){
       h += '<div class="ac ' + (x[4] ? "on" : "off") + '">' + medal(x[0], x[1], "a" + i) + '<b>' + x[2] + '</b><span>' + x[3] + '</span>' + (x[4] ? '' : '<small class="pg">' + x[5] + '</small>') + '</div>';
