@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Sertifikat sari</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root{
+    --g0:#0E1B3D; --g1:#172B5B; --g2:#1F7FD0; --g3:#3A9BE0;
+    --bg:#EDF4FC; --card:#FFFFFF; --line:#CFE0F1; --soft:#E3EEFA;
+    --gold:#29B6F0; --gold2:#DDEEFC; --ink:#14213F; --mut:#64748B; --red:#B42318;
+    --sh:0 1px 2px rgba(14,27,61,.06), 0 6px 18px rgba(14,27,61,.07);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit}
+
+  /* ---- sarlavha ---- */
+  header{position:sticky;top:0;z-index:6;color:#fff;padding:12px 14px 12px;
+    background:linear-gradient(135deg,var(--g0) 0%,var(--g1) 55%,#1F4C94 100%);
+    box-shadow:0 4px 18px rgba(14,27,61,.28)}
+  header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+    background:linear-gradient(90deg,var(--gold),#8FDAF7 50%,var(--gold))}
+  .hrow{display:flex;align-items:center;gap:11px}
+  .logo{flex:none;width:40px;height:40px;border-radius:50%;background:transparent;color:var(--g1);
+    display:grid;place-items:center;font-weight:900;font-size:15px;letter-spacing:-.5px;
+    box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  .logo img,.lg img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+  .logo i{font-style:normal;color:var(--gold);text-shadow:0 0 0 #000}
+  .ttl{flex:1;min-width:0}
+  .hme{flex:none;display:flex;align-items:center;gap:8px;max-width:46%;cursor:pointer;border:0;background:none;color:#fff;padding:0;font:inherit}
+  .hn{min-width:0;text-align:right;font-size:12px;line-height:1.25;font-weight:700}
+  .hn span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hn span+span{font-weight:600;opacity:.85}
+  .hav{flex:none;width:42px;height:42px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-weight:800;font-size:15px;
+    background:linear-gradient(135deg,#2AB7F0,#1F7FD0);color:#fff;border:2px solid rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.28)}
+  .hav img,.ava img{width:100%;height:100%;object-fit:cover;display:block}
+  .ava{overflow:hidden}
+  .phb{display:block;margin:8px auto 0;background:#E6F0FB;color:var(--g1);border:0;border-radius:11px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer}
+  .ttl b{display:block;font-size:16.5px;font-weight:800;letter-spacing:.2px;line-height:1.15}
+  .ttl span{display:block;font-size:11.5px;opacity:.82;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #burger{flex:none;width:42px;height:42px;border-radius:13px;border:0;background:rgba(255,255,255,.14);
+    cursor:pointer;display:grid;place-items:center;transition:.15s}
+  #burger:active{background:rgba(255,255,255,.26)}
+  #burger i{display:block;width:20px;height:2.4px;background:#fff;border-radius:2px;margin:2.5px 0;transition:.2s}
+  #burger.on i:nth-child(1){transform:translateY(4.9px) rotate(45deg)}
+  #burger.on i:nth-child(2){opacity:0}
+  #burger.on i:nth-child(3){transform:translateY(-4.9px) rotate(-45deg)}
+
+  main{padding:16px 14px 44px;max-width:580px;margin:0 auto;animation:in .25s ease}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h2{font-size:19px;font-weight:800;margin:4px 2px 4px;letter-spacing:-.2px}
+  .sub{color:var(--mut);font-size:13px;margin:0 2px 14px}
+
+  /* ---- bosh karta ---- */
+  .hero{border-radius:20px;padding:18px 16px;color:#fff;margin-bottom:16px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:var(--sh)}
+  .hero:before{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;
+    background:rgba(255,255,255,.09)}
+  .hero:after{content:"";position:absolute;right:30px;bottom:-60px;width:110px;height:110px;border-radius:50%;
+    background:rgba(242,182,50,.22)}
+  .hero small{opacity:.85;font-size:12.5px}
+  .hero h3{margin:4px 0 12px;font-size:20px;font-weight:800;position:relative;z-index:1}
+  .stats{display:flex;gap:9px;position:relative;z-index:1}
+  .st{background:rgba(255,255,255,.15);border-radius:13px;padding:8px 12px;font-size:12px;backdrop-filter:blur(2px)}
+  .st b{display:block;font-size:18px;font-weight:800}
+
+  /* ---- kartalar ---- */
+  .card{background:var(--card);border-radius:18px;padding:15px;margin-bottom:12px;box-shadow:var(--sh);
+    border:1px solid var(--line);position:relative}
+  .card.acc{border-left:5px solid var(--g2)}
+  .card.acc.paid{border-left-color:var(--gold)}
+  .row{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+  .t{font-weight:800;font-size:15.5px;line-height:1.25}
+  .m{color:var(--mut);font-size:12.8px;margin-top:5px;line-height:1.4}
+  .chip{flex:none;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--g2)}
+  .chip.paid{background:var(--gold2);color:#0E4F8F}
+  .btn{display:block;width:100%;margin-top:13px;border:0;border-radius:13px;padding:13px 16px;font-size:14.5px;
+    font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--g2),var(--g3));
+    box-shadow:0 4px 12px rgba(31,127,208,.28);transition:.12s}
+  .btn:active{transform:scale(.98);box-shadow:none}
+  .btn.ghost{background:#fff;color:var(--g1);box-shadow:none;border:1.6px solid var(--g2)}
+  .btn.gold{background:linear-gradient(135deg,#1F7FD0,#29B6F0);color:#fff;box-shadow:0 4px 12px rgba(31,127,208,.35)}
+  .empty{text-align:center;color:var(--mut);padding:34px 14px;font-size:14px;line-height:1.5}
+  .empty div{font-size:38px;margin-bottom:6px}
+
+  /* ---- profil ---- */
+  .ava{width:74px;height:74px;border-radius:50%;margin:2px auto 10px;display:grid;place-items:center;color:#fff;
+    font-weight:800;font-size:27px;background:linear-gradient(135deg,var(--g1),var(--g3));box-shadow:0 6px 16px rgba(31,127,208,.3)}
+  .pname{text-align:center;font-size:18px;font-weight:800}
+  .pph{text-align:center;color:var(--mut);font-size:13.5px;margin:3px 0 4px}
+  .kv{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #E8F0FA;font-size:14px}
+  .kv:last-child{border:0}.kv span{color:var(--mut)}.kv b{text-align:right}
+  input{width:100%;font-size:16px;padding:13px 14px;border:1.6px solid var(--line);border-radius:13px;outline:none;
+    margin-top:10px;background:#FAFCFF;color:var(--ink);transition:.15s}
+  input:focus{border-color:var(--g2);background:#fff;box-shadow:0 0 0 4px rgba(31,127,208,.12)}
+  .err{color:var(--red);font-size:13px;margin-top:7px;min-height:17px}
+
+  /* ---- yon menyu ---- */
+  #ov{position:fixed;inset:0;background:rgba(8,18,45,.5);opacity:0;pointer-events:none;transition:.22s;z-index:8;backdrop-filter:blur(2px)}
+  #ov.on{opacity:1;pointer-events:auto}
+  #dr{position:fixed;top:0;left:0;bottom:0;width:82%;max-width:310px;background:#fff;z-index:9;display:flex;flex-direction:column;
+    transform:translateX(-104%);transition:transform .27s cubic-bezier(.2,.8,.2,1)}
+  #dr.on{transform:none;box-shadow:10px 0 34px rgba(0,0,0,.18)}
+  .dh{padding:22px 18px 18px;color:#fff;background:linear-gradient(135deg,var(--g0),var(--g1) 60%,#1F4C94);position:relative}
+  .dh:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--gold)}
+  .dh .ava{margin:0 0 10px;width:54px;height:54px;font-size:20px;background:#fff;color:var(--g1);box-shadow:0 3px 10px rgba(0,0,0,.25)}
+  .dh b{display:block;font-size:16px;font-weight:800}
+  .dh span{font-size:12.5px;opacity:.85}
+  .dm{padding:10px 10px;flex:1;overflow:auto}
+  .pl{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#1F7FD0,#29B6F0);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+  .mi{display:flex;gap:13px;align-items:center;width:100%;border:0;background:transparent;border-radius:14px;
+    padding:14px 12px;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;margin-bottom:3px;text-align:left;transition:.12s}
+  .mi svg{width:22px;height:22px;flex:none;stroke:var(--mut);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .mi.on{background:var(--soft);color:var(--g1)}
+  .mi.on svg{stroke:var(--g2)}
+  .mi:active{background:var(--soft)}
+  .df{padding:12px 14px 18px;border-top:1px solid var(--line)}
+  .ch{display:flex;gap:11px;align-items:center;width:100%;border:0;border-radius:14px;padding:12px;background:var(--soft);cursor:pointer;text-align:left}
+  .ch .lg{flex:none;width:38px;height:38px;border-radius:12px;background:var(--g1);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px}
+  .ch b{display:block;font-size:13.5px;color:var(--g1);line-height:1.2}
+  .ch span{font-size:12px;color:var(--mut)}
+
+  /* ---- natija, reyting, grafik ---- */
+  .bar{height:9px;border-radius:9px;background:#E1EBF6;overflow:hidden;margin-top:8px}
+  .bar i{display:block;height:100%;border-radius:9px;background:var(--g2)}
+  .bar i.m{background:#E0A100}.bar i.l{background:var(--red)}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 13px;box-shadow:var(--sh)}
+  .tile small{display:block;color:var(--mut);font-size:12px}
+  .tile b{display:block;font-size:24px;font-weight:800;margin-top:2px;color:var(--g1)}
+  .tip{background:#E3EEFA;border-left:5px solid #29B6F0;border-radius:12px;padding:12px 13px;font-size:13.8px;line-height:1.45;margin-bottom:12px;color:#172B5B}
+  .tip.ok{background:#E6F0FB;border-left-color:var(--g2);color:#172B5B}
+  .rowb{margin-top:11px}.rowb .top{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700}
+  .rowb .top span{color:var(--mut);font-weight:700}
+  .chips{display:flex;gap:7px;margin:4px 0 12px;flex-wrap:wrap}
+  .cp{border:1.6px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px;font-size:13px;font-weight:800;color:var(--mut);cursor:pointer}
+  .cp.on{background:var(--g1);border-color:var(--g1);color:#fff}
+  .grid{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+  .qs{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:800;background:#DDF3E8;color:#0A6B4C}
+  .qs.x{background:#FDE4E1;color:#C0392B}
+  .qr{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #E8F0FA;font-size:14px}
+  .qr:last-child{border:0}
+  .qr .n{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:12.5px;background:#DDF3E8;color:#0A6B4C}
+  .qr.x .n{background:#FDE4E1;color:#C0392B}
+  .qr .a{flex:1;line-height:1.35}.qr .a span{color:var(--mut);font-size:12.5px}
+  .back{border:0;background:transparent;color:var(--g2);font-weight:800;font-size:14px;padding:4px 2px 10px;cursor:pointer}
+  .rk{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:8px}
+  .rk .no{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:var(--soft);color:var(--g1)}
+  .rk.g1 .no{background:#FFE9A8}.rk.g2 .no{background:#E6EAEE}.rk.g3 .no{background:#F6D5B4}
+  .rk .nm{flex:1;font-weight:700;font-size:14.5px;line-height:1.25}.rk .nm span{display:block;color:var(--mut);font-size:12px;font-weight:600}
+  .rk b{font-size:17px;color:var(--g1)}
+  .me{position:sticky;bottom:10px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-radius:16px;padding:13px 15px;
+    display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 22px rgba(4,100,80,.35);margin-top:12px;font-weight:700;font-size:14px}
+  .me b{font-size:20px}
+  .cd{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:800;color:#0A6B4C;background:#E6F0FB;padding:3px 9px;border-radius:99px}
+  .cd.w{color:#0E4F8F;background:#DDEEFC}
+  .done{display:block;margin-top:12px;text-align:center;font-weight:800;color:var(--g2);font-size:14px}
+  .lnk{display:block;width:100%;border:0;background:transparent;color:var(--g2);font-weight:800;font-size:13.5px;padding:12px 0 2px;cursor:pointer}
+  svg.sp{width:100%;height:96px;display:block;margin-top:6px}
+
+
+  .tg{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--g1)}
+  .tg.p{background:var(--gold2);color:#0E4F8F}
+  .cc{display:flex;gap:12px;align-items:center}
+  .ring{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:16px;color:var(--g1);border:5px solid var(--g2);background:#fff}
+  .ring small{display:block;font-size:9px;font-weight:700;color:var(--mut);margin-top:-2px;text-align:center}
+  .two{display:flex;gap:8px;margin-top:11px}.two .btn{margin-top:0;padding:11px 8px;font-size:13.5px}
+  .code{display:flex;gap:8px}.code input{margin-top:0;letter-spacing:3px;font-weight:800;text-align:center}.code .btn{width:auto;margin-top:0;padding:0 18px;flex:none}
+  .pl2{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #E8F0FA;font-size:14px}.pl2:last-child{border:0}.pl2 b{color:var(--g1)}
+  .rk{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:8px}
+  .rk .nm{flex:1;font-weight:700;font-size:14.5px;line-height:1.25}.rk .nm span{display:block;color:var(--mut);font-size:12px;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <button id="burger" aria-label="Menyu"><i></i><i></i><i></i></button>
+    <div class="logo"><img src="sari_logo.png" alt="A+" onerror="this.replaceWith('A+')"></div>
+    <div class="ttl"><b>Sertifikat sari</b><span>Rash test boti</span></div>
+    <button class="hme" id="hme" aria-label="Profil"><div class="hn"><span id="hn1"></span><span id="hn2"></span></div><div class="hav" id="hav"></div></button>
+  </div>
+</header>
+<div id="ov"></div>
+<nav id="dr">
+  <div class="dh"><div class="ava" id="dAva">S</div><b id="dName">—</b><span id="dPhone"></span></div>
+  <div class="dm">
+    <button class="mi" data-v="test"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg>Test topshirish</button>
+    <button class="mi" data-v="natija"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-3 5 3-1.5-7"/></svg>Natija va sertifikatlar</button>
+    <button class="mi" data-v="tolov"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg>Balans va to‘lov</button>
+    <button class="mi" data-v="taklif"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.3-5 6.5-5s5.700 1.600 6.500 5M17 5v6M14 8h6"/></svg>Do‘st taklif qilish</button>
+    <button class="mi" data-v="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg>Profilim</button>
+    <button class="mi" data-v="savol"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h6"/></svg>Savol berish</button>
+  </div>
+  <div class="df"><button class="ch" id="chBtn"><div class="lg">A+</div><div><b>Sertifikat sari</b><span id="chLink">@Sertifikat_Sariuz</span></div></button></div>
+</nav>
+<main id="app"></main>
+<script>
+(function(){
+  var tg = window.Telegram && window.Telegram.WebApp;
+  if (tg){ tg.ready(); tg.expand(); try{ tg.setHeaderColor("#0E1B3D"); tg.setBackgroundColor("#EDF4FC"); }catch(e){} }
+  var P = new URLSearchParams(location.search);
+  var app = document.getElementById("app"), dr = document.getElementById("dr"), ov = document.getElementById("ov"), bg = document.getElementById("burger");
+  function list(key){ var v = P.get(key) || ""; return v ? v.split("|").map(function(x){ return x.split("~"); }) : []; }
+  var NAME = P.get("n") || "", PHONE = P.get("p") || "", CR = parseInt(P.get("cr") || "0", 10) || 0, SU = P.get("su") || "", FR = P.get("fr") === "1";
+  var PT = +P.get("pt") || 0, PK = +P.get("pk") || 0, PY = +P.get("py") || 0;
+  var KT = P.get("kt") || "", KE = P.get("ke") || "", KA = P.get("ka") || "", RP = P.get("rp") === "1";
+  var RH = (P.get("rh") || "").split("|").filter(Boolean).map(function(x){ return x.split("~"); });
+  var TESTS = list("t"), CERTS = list("c"), RN = +P.get("rn") || 0, RB = +P.get("rb") || 3, RL = P.get("rl") || "", KL = P.get("kl") || "@Sertifikat_Sariuz";
+  document.getElementById("chLink").textContent = KL;
+
+  /* ---- yangi o'zbek alifbosi ---- */
+  var EXC = {rash:1, rasch:1, mock:1, channel:1, chrome:1, share:1};
+  function ylw(w){
+    var b = w.replace(/[‘'’ʻʼ`]/g, "").toLowerCase();
+    if (EXC[b] || /(sinh|cosh|tanh|coth|sech|csch)$/.test(b)) return w;
+    function cs(lo, up){ return function(m){ return m.charAt(0) === m.charAt(0).toUpperCase() && m.charAt(0).toLowerCase() !== m.charAt(0) ? up : lo; }; }
+    return w.replace(/[Gg][‘'’ʻʼ`]/g, cs("ğ","Ğ")).replace(/[Oo][‘'’ʻʼ`]/g, cs("ö","Ö")).replace(/[Ss][Hh]/g, cs("ş","Ş")).replace(/[Cc][Hh]/g, cs("ç","Ç"));
+  }
+  function Y(t){ return String(t).split(/(<[^<>]+>|https?:\/\/\S+|@\w+|&\w+;)/).map(function(p, i){ return i % 2 ? p : p.replace(/[A-Za-z‘'’ʻʼ`]+/g, ylw); }).join(""); }
+  function yTree(root){
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, l = [];
+    while ((n = w.nextNode())) l.push(n);
+    l.forEach(function(t){ var p = t.parentNode; if (p && !/^(SCRIPT|STYLE)$/.test(p.nodeName)) t.nodeValue = Y(t.nodeValue); });
+  }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function som(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so‘m"; }
+  function first(n){ var p = String(n || "").trim().split(/\s+/); return p[1] || p[0] || "ustoz"; }
+  function ini(n){ var p = String(n || "").trim().split(/\s+/); return ((p[0] || "?").charAt(0) + (p[1] ? p[1].charAt(0) : "")).toUpperCase(); }
+
+  function note(t){ t = Y(t); try{ if (tg && tg.showAlert) return tg.showAlert(t); }catch(e){} alert(t); }
+  function send(obj){
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.query_id){ note("Bu tugma ishlashi uchun ilovani botdagi pastki «📱 Sertifikat Sari ilovasi» tugmasi orqali oching."); return; }
+    if (tg && tg.sendData){ try{ tg.sendData(JSON.stringify(obj)); }catch(e){ note("Yuborib bo‘lmadi. Ilovani botdagi pastki tugma orqali qayta oching."); } }
+    else note("Bu ilovani botdagi «📱 Sertifikat Sari ilovasi» tugmasi orqali oching.");
+  }
+  function openUrl(u){
+    if (!u) return;
+    if (/^@/.test(u)) u = "https://t.me/" + u.slice(1);
+    if (tg && /^https:\/\/t\.me\//i.test(u) && tg.openTelegramLink) tg.openTelegramLink(u);
+    else if (tg && tg.openLink && /^https?:/i.test(u)) tg.openLink(u);
+    else window.open(u, "_blank");
+  }
+  document.addEventListener("click", function(e){
+    var c = e.target.closest && e.target.closest(".cp"); if (!c) return;
+    var v = c.getAttribute("data-cp");
+    function ok(){ note("Nusxa olindi: " + v); }
+    function fb(){ var t = document.createElement("textarea"); t.value = v; document.body.appendChild(t); t.select(); try{ document.execCommand("copy"); ok(); }catch(x){} t.remove(); }
+    try{ navigator.clipboard.writeText(v).then(ok, fb); }catch(x){ fb(); }
+  });
+  function menu(on){ dr.classList.toggle("on", on); ov.classList.toggle("on", on); bg.classList.toggle("on", on); }
+  bg.onclick = function(){ menu(!dr.classList.contains("on")); };
+  ov.onclick = function(){ menu(false); };
+  document.getElementById("chBtn").onclick = function(){ openUrl(KL); };
+  Array.prototype.forEach.call(dr.querySelectorAll(".mi"), function(b){ b.onclick = function(){ show(b.dataset.v); menu(false); }; });
+  function render(html){
+    var n = app.cloneNode(false); n.innerHTML = Y(html); app.parentNode.replaceChild(n, app); app = n; window.scrollTo(0, 0);
+  }
+  function show(v){
+    Array.prototype.forEach.call(dr.querySelectorAll(".mi"), function(b){ b.classList.toggle("on", b.dataset.v === v); });
+    ({test: test, natija: natija, tolov: tolov, taklif: taklif, profil: profil, savol: savol}[v] || test)();
+  }
+  function ask(title, body, yes, no, onYes){
+    var o = document.createElement("div");
+    o.style.cssText = "position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(8,18,45,.55);z-index:99;display:flex;align-items:center;justify-content:center;padding:20px";
+    o.innerHTML = Y('<div class="card" style="max-width:380px;width:100%;margin:0"><div class="t">' + title + '</div><div class="m" style="margin:8px 0 14px;line-height:1.6">' + body + '</div><button class="btn gold" id="ay">' + yes + '</button><button class="lnk" id="an">' + no + '</button></div>');
+    document.body.appendChild(o);
+    o.querySelector("#an").onclick = function(){ o.remove(); };
+    o.querySelector("#ay").onclick = function(){ o.remove(); onYes(); };
+  }
+
+  /* ---------------- Test topshirish ---------------- */
+  function left(end){
+    var s = Math.round(+end - Date.now() / 1000); if (s <= 0) return "⏰ Test yakunlandi";
+    var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    return "⏳ " + (d ? d + " kun " : "") + (h ? h + " soat " : "") + (!d ? m + " daqiqa " : "") + "qoldi";
+  }
+  function test(){
+    var h = '<div class="hero"><small>Xush kelibsiz 👋</small><h3>Salom, ' + esc(first(NAME)) + '!</h3>' +
+      '<div class="stats"><div class="st"><b>' + TESTS.length + '</b>faol test</div><div class="st"><b>' + CR + '</b>to‘langan test</div><div class="st"><b>' + CERTS.length + '</b>sertifikat</div></div></div>' +
+      '<h2>🔑 Test kodi</h2><p class="sub">Ustozingiz yoki kanaldan olgan test kodini yozing</p>' +
+      '<div class="card"><div class="code"><input id="ci" inputmode="numeric" maxlength="6" placeholder="4821"><button class="btn" id="cb">Boshlash</button></div></div>' +
+      '<h2>📝 Faol testlar</h2><p class="sub">Test vaqti tugamaguncha topshirishingiz mumkin</p>';
+    if (!TESTS.length) h += '<div class="card empty"><div>⏳</div>Hozircha faol test yo‘q.<br>Yangi test kanalda e’lon qilinadi.</div>';
+    TESTS.forEach(function(t, i){
+      var pull = t[6] === "paid";
+      h += '<div class="card acc' + (pull ? " paid" : "") + '"><div class="row"><div><div class="t">' + esc(t[1]) + '</div><div class="m">' + esc(t[2]) + ' · 📅 ' + esc(t[3]) + ' gacha</div><span class="cd" data-end="' + esc(t[4]) + '">' + left(t[4]) + '</span></div>' +
+           '<span class="tg' + (pull ? " p" : "") + '">' + (pull ? "💎 Pullik" : "🆓 Bepul") + '</span></div>' +
+           (t[5] === "1" ? '<span class="done">✅ Javobingiz qabul qilingan · natija test tugagach keladi</span>' :
+            t[7] === "1" ? '<button class="btn" data-go="' + i + '">📝 Testni boshlash</button>' :
+            '<div class="lock">🔒 Bu test <b>pullik</b>. Qatnashish uchun avval ariza bering: to‘lov qilib chekni yuborasiz, admin tasdiqlagach test ochiladi.</div><button class="btn gold" data-ar="1">💎 Ariza berish</button>') + '</div>';
+    });
+    h += '<button class="lnk" id="rf">🔄 Ro‘yxatni yangilash</button>';
+    render(h);
+    var cb = document.getElementById("cb"), ci = document.getElementById("ci");
+    cb.onclick = function(){ var c = ci.value.replace(/\D/g, ""); if (c.length < 4){ note("Test kodini to‘liq yozing (4–6 raqam)."); return; } send({ a: "take", c: c }); };
+    Array.prototype.forEach.call(app.querySelectorAll("[data-go]"), function(b){
+      b.onclick = function(){ var t = TESTS[+b.dataset.go]; if (+t[4] && Date.now() / 1000 > +t[4]){ note("Bu testning vaqti tugagan."); return; } send({ a: "take", c: t[0] }); };
+    });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-ar]"), function(b){ b.onclick = tolov; });
+    document.getElementById("rf").onclick = function(){ send({ a: "refresh" }); };
+  }
+
+  /* ---------------- Natija va sertifikatlar ---------------- */
+  function natija(){
+    var h = '<h2>🎓 Natija va sertifikatlar</h2><p class="sub">Rash modeli bo‘yicha natijalaringiz. Sertifikat va diagnostika botga yuboriladi.</p>';
+    if (!CERTS.length) h += '<div class="card empty"><div>🎓</div>Hali natijangiz yo‘q.<br>Test topshiring — yakunlangach natija va sertifikat shu yerda saqlanadi.</div>';
+    CERTS.forEach(function(c, i){
+      h += '<div class="card acc"><div class="cc"><div class="ring">' + esc(c[4]) + '<small>ball</small></div><div style="min-width:0"><div class="t">' + esc(c[1]) + (c[2] ? ' · ' + esc(c[2]) : '') + '</div>' +
+           '<div class="m">📅 ' + esc(c[3]) + ' · test ' + esc(c[10]) + '<br>Daraja: <b>' + esc(c[5]) + '</b> · o‘rin: <b>' + esc(c[6]) + ' / ' + esc(c[7]) + '</b>' + (+c[9] ? ' · to‘g‘ri: <b>' + esc(c[8]) + ' / ' + esc(c[9]) + '</b>' : '') + '</div></div></div>' +
+           '<div class="two"><button class="btn" data-c="' + i + '">📥 Sertifikat</button>' + (c[11] !== "fn" ? '<button class="btn ghost" data-d="' + i + '">📊 Diagnostika</button>' : '') + '</div></div>';
+    });
+    render(h);
+    Array.prototype.forEach.call(app.querySelectorAll("[data-c]"), function(b){ b.onclick = function(){ send({ a: "cert", id: CERTS[+b.dataset.c][0] }); }; });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-d]"), function(b){ b.onclick = function(){ send({ a: "diag", id: CERTS[+b.dataset.d][0] }); }; });
+  }
+
+  /* ---------------- Balans va to'lov ---------------- */
+  function tolov(){
+    Array.prototype.forEach.call(dr.querySelectorAll(".mi"), function(b){ b.classList.toggle("on", b.dataset.v === "tolov"); });
+    var st = { kutilmoqda: "⏳ Ko‘rib chiqilmoqda", ok: "✅ Tasdiqlangan", rad: "❌ Rad etilgan", bekor: "Bekor qilingan" };
+    var h = '<h2>💎 Balans va to‘lov</h2><p class="sub">Pullik test: Rash bali, daraja va sertifikat</p>' +
+      '<div class="hero"><small>Balansingiz</small><h3 style="font-size:34px;margin:2px 0 6px">' + CR + ' <span style="font-size:15px;font-weight:700">ta to‘langan test</span></h3>' +
+      '<small>' + (SU ? '⭐ Obuna ' + esc(SU) + ' gacha faol' : '1 ta = 1 ta pullik testda qatnashish') + '</small></div>';
+    if (FR) h += '<div class="tip">🆓 Hozir bot <b>hamma uchun bepul</b> — to‘lov shart emas.</div>';
+    var pr = ""; 
+    if (PT) pr += '<div class="pl2"><span>1 ta pullik test</span><b>' + som(PT) + '</b></div>';
+    if (PK) pr += '<div class="pl2"><span>Oylik obuna (ko‘rish)</span><b>' + som(PK) + '</b></div>';
+    if (PY) pr += '<div class="pl2"><span>Oylik obuna (yuklab olish)</span><b>' + som(PY) + '</b></div>';
+    if (pr) h += '<div class="card"><div class="t">Narxlar</div>' + pr + '</div>';
+    h += '<div class="card"><div class="t">Qanday to‘lanadi?</div><div class="m" style="line-height:1.7;margin-top:6px">' +
+      '1️⃣ Summani kartaga o‘tkazing' + (KT ? ':<br><b class="cp" data-cp="' + esc(KT) + '" style="font-size:15px;letter-spacing:.5px;cursor:pointer;background:#E3EEFA;padding:3px 9px;border-radius:8px;display:inline-block">' + esc(KT) + ' 📋</b>' + (KE ? '<br>' + esc(KE) : "") : "") + '<br>' +
+      '2️⃣ «Chekni yuborish» ni bosing — bot chatiga o‘tasiz<br>3️⃣ Chekni (rasm yoki PDF) botga yuboring<br>4️⃣ Admin tasdiqlagach balansingiz yangilanadi va sizga xabar keladi</div></div>' +
+      (RP ? '<div class="tip">⏳ Chekingiz ko‘rib chiqilmoqda. Tasdiqlangach xabar keladi.</div>' : '<button class="btn gold" id="ap">📤 Chekni yuborish</button>') +
+      (KA ? '<div class="m" style="margin-top:10px;text-align:center">Savol bo‘lsa yozing:<br><a href="' + esc(KA) + '" id="ka" style="color:#1F7FD0;font-weight:700">' + esc(KA.replace(/^https?:\/\/(t\.me\/)?/, "@")) + '</a></div>' : "");
+    if (RH.length){
+      h += '<h2>🕘 Arizalar tarixi</h2>';
+      RH.forEach(function(x){ h += '<div class="rk"><div class="nm">' + (st[x[0]] || esc(x[0])) + '<span>' + esc(x[2] || "") + '</span></div><b style="color:#1F7FD0">' + (+x[1] ? som(+x[1]) : "") + '</b></div>'; });
+    }
+    render(h);
+    var ap = document.getElementById("ap"); if (ap) ap.onclick = function(){ send({ a: "pay" }); };
+    var ka = document.getElementById("ka"); if (ka) ka.onclick = function(e){ e.preventDefault(); openUrl(KA); };
+  }
+
+  /* ---------------- Do'st taklif qilish ---------------- */
+  function taklif(){
+    var pr = Math.min(100, Math.round((RN % RB) / RB * 100));
+    var h = '<h2>👥 Do‘st taklif qilish</h2><p class="sub">Har ' + RB + ' ta do‘st = <b>1 ta bepul pullik mock</b></p>' +
+      '<div class="hero"><small>Taklif qilganlar</small><h3 style="font-size:34px;margin:2px 0 8px">' + RN + ' <span style="font-size:15px;font-weight:700">ta do‘st</span></h3>' +
+      '<div class="bar" style="background:rgba(255,255,255,.2)"><i style="width:' + pr + '%;background:#8FDAF7"></i></div><small style="display:block;margin-top:6px">Keyingi sovg‘agacha: ' + (RB - RN % RB) + ' ta</small></div>';
+    if (RL) h += '<div class="card"><div class="t">Sizning havolangiz</div><div class="m" style="margin-top:8px"><b class="cp" data-cp="' + esc(RL) + '" style="cursor:pointer;word-break:break-all;background:#E3EEFA;padding:6px 10px;border-radius:9px;display:inline-block">' + esc(RL) + ' 📋</b></div>' +
+         '<button class="btn" id="sh">📤 Do‘stlarga yuborish</button></div>';
+    else h += '<div class="card empty">Havola hozir mavjud emas. Botga /start yuboring va qayta oching.</div>';
+    render(h);
+    var sh = document.getElementById("sh");
+    if (sh) sh.onclick = function(){ openUrl("https://t.me/share/url?url=" + encodeURIComponent(RL) + "&text=" + encodeURIComponent("Rash modeli bo‘yicha sinov testlari va sertifikat — Sertifikat sari")); };
+  }
+
+  /* ---------------- Profil, savol ---------------- */
+  function profil(){
+    var h = '<div class="card"><div class="ava">' + esc(ini(NAME)) + '</div><div class="pname">' + esc(NAME || "—") + '</div><div class="pph">' + esc(PHONE || "Telefon kiritilmagan") + '</div></div>' +
+      '<div class="card"><div class="t">Ismni o‘zgartirish</div><div class="m">Sertifikatda shu ism yoziladi (familiya va ism).</div><input id="ni" value="' + esc(NAME) + '" maxlength="60"><button class="btn" id="ns">Saqlash</button></div>';
+    render(h);
+    document.getElementById("ns").onclick = function(){ var v = document.getElementById("ni").value.trim(); if (v.length < 5){ note("Familiya va ismingizni to‘liq yozing."); return; } send({ a: "name", v: v }); };
+  }
+  function savol(){
+    render('<h2>✉️ Savol berish</h2><p class="sub">Savolingizni adminga yuboring — javob botga keladi.</p><div class="card"><div class="t">Qanday ishlaydi?</div><div class="m">1) Tugmani bosing<br>2) Botda savolingizni yozing (matn, rasm, ovoz)<br>3) Javob shu chatga keladi</div><button class="btn" id="ask">Savol yozish</button></div>');
+    document.getElementById("ask").onclick = function(){ send({ a: "ask" }); };
+  }
+
+  /* ---- sarlavha ---- */
+  document.getElementById("hn1").textContent = NAME || "";
+  document.getElementById("hn2").textContent = PHONE || "";
+  document.getElementById("hav").textContent = ini(NAME);
+  document.getElementById("dAva").textContent = ini(NAME);
+  document.getElementById("dName").textContent = NAME || "—";
+  document.getElementById("dPhone").textContent = PHONE || "";
+  document.getElementById("hme").onclick = function(){ show("profil"); };
+  yTree(document.querySelector("header")); yTree(dr);
+  show("test");
+})();
+</script>
+</body>
+</html>
