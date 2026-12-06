@@ -583,8 +583,6 @@
   function test(){
     var h = '<div class="hero"><small>Xush kelibsiz 👋</small><h3>Salom, ' + esc(first(NAME)) + '!</h3>' +
       '<div class="stats"><div class="st"><b>' + TESTS.length + '</b>faol test</div><div class="st"><b>' + CR + '</b>to‘langan test</div><div class="st"><b>' + CERTS.length + '</b>sertifikat</div></div></div>' +
-      '<h2>🔑 Test kodi</h2><p class="sub">Test kodini ustozingiz yoki kanal e’lonidan olasiz. Kod 4–6 ta raqam, kodsiz ham pastdagi ro‘yxatdan testni boshlashingiz mumkin.</p>' +
-      '<div class="card"><div class="code"><input id="ci" inputmode="numeric" maxlength="6" placeholder="Test kodini yozing"><button class="btn" id="cb">Boshlash</button></div></div>' +
       '<h2>📝 Faol testlar</h2><p class="sub">Test vaqti tugamaguncha topshirishingiz mumkin</p>';
     if (!TESTS.length) h += '<div class="card empty"><div>⏳</div>Hozircha faol test yo‘q.<br>Yangi test kanalda e’lon qilinadi.</div>';
     TESTS.forEach(function(t, i){
@@ -596,6 +594,8 @@
             '<div class="lock">🔒 Bu test <b>pullik</b>. Qatnashish uchun avval ariza bering: to‘lov qilib chekni yuborasiz, admin tasdiqlagach test ochiladi.</div><button class="btn gold" data-ar="1">💎 Ariza berish</button>') + '</div>';
     });
     h += '<button class="lnk" id="rf">🔄 Ro‘yxatni yangilash</button>';
+    if (ZA || ADM) h += '<h2>🔑 Guruh testi</h2><p class="sub">Ustozingiz guruh uchun bergan maxsus test kodini yozing (4–6 raqam). Bu bo‘lim faqat o‘quv markazi o‘quvchilariga ko‘rinadi.</p>' +
+      '<div class="card"><div class="code"><input id="ci" inputmode="numeric" maxlength="6" placeholder="Test kodini yozing"><button class="btn" id="cb">Boshlash</button></div></div>';
     h += '<h2>🎬 Mock test tahlillari</h2><p class="sub">Test tugagach video tahlilni ko‘ring — video shu yerning o‘zida ochiladi</p>';
     if (ADM) h += '<button class="btn" id="ta">➕ Tahlil videosi qo‘shish</button><div style="height:10px"></div>';
     if (!TAH.length) h += '<div class="card empty"><div>🎬</div>Tahlil videolari tez orada qo‘shiladi.</div>';
@@ -610,7 +610,7 @@
     });
     var ta = document.getElementById("ta"); if (ta) ta.onclick = function(){ send({ a: "th_add" }); };
     var cb = document.getElementById("cb"), ci = document.getElementById("ci");
-    cb.onclick = function(){ var c = ci.value.replace(/\D/g, ""); if (c.length < 4){ note("Test kodini to‘liq yozing (4–6 raqam)."); return; } send({ a: "take", c: c }); };
+    if (cb) cb.onclick = function(){ var c = ci.value.replace(/\D/g, ""); if (c.length < 4){ note("Test kodini to‘liq yozing (4–6 raqam)."); return; } send({ a: "take", c: c }); };
     Array.prototype.forEach.call(app.querySelectorAll("[data-go]"), function(b){
       b.onclick = function(){ var t = TESTS[+b.dataset.go]; if (+t[4] && Date.now() / 1000 > +t[4]){ note("Bu testning vaqti tugagan."); return; } send({ a: "take", c: t[0] }); };
     });
