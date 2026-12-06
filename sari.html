@@ -327,6 +327,14 @@
   html[data-th=dark] .zp button{background:var(--card)}html[data-th=dark] .zp .s-t{background:#123A2A}html[data-th=dark] .zp .s-c{background:#3A2F0F}html[data-th=dark] .zp .s-y{background:#3A1A16}html[data-th=dark] .zp .s-k{background:#25303B}
   html[data-th=dark] .tki.lk .tkb.lk{background:#25303B}html[data-th=dark] .seg button.on{background:#203747}
   body.zon #mb{opacity:0;pointer-events:none}
+  .tkadm{background:#FFF8E6;border:1.5px dashed #F5B301;border-radius:16px;padding:12px 14px;margin-bottom:12px;font-size:12.5px;color:#6B4E00;line-height:1.5}
+  .tkadm .btn{margin-top:9px;padding:10px}
+  .tke{display:flex;gap:6px;margin:-2px 4px 4px 6px;flex-wrap:nowrap}
+  .tke button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 11px;font:700 11.5px inherit;font-family:inherit;color:var(--g2);cursor:pointer}
+  .tke button.rd{color:var(--red)}
+  html[data-th=dark] .tkadm{background:#2A2512;color:#F2D58A}
+  .exc.exm{border-left-color:#F5B301}
+  .exr{display:flex;align-items:baseline;gap:10px;margin-top:10px;background:var(--soft);border-radius:12px;padding:9px 12px}.exr b{font-size:22px;color:var(--g1)}.exr span{font-size:12.5px;color:var(--mut);font-weight:700}
 </style>
 </head>
 <body>
@@ -613,7 +621,7 @@
   }
 
   /* ---------------- ZAMIN education (faqat markaz o'quvchilari va ustozlar) ---------------- */
-  var ZG = list("zg"), ZL = list("zl"), ZT = list("zt"), ZD = P.get("zd") || "", ZM = P.get("zm") === "1", ZX = P.get("zx") === "1";
+  var ZE = list("ze"), ZG = list("zg"), ZL = list("zl"), ZT = list("zt"), ZD = P.get("zd") || "", ZM = P.get("zm") === "1", ZX = P.get("zx") === "1";
   var ZR = {}; (P.get("zr") || "").split("|").forEach(function(g){ if (!g) return; var p = g.split("~"); ZR[p[0]] = p.slice(1).map(function(x){ var q = x.split("*"); var c = q[2] || "-000";
     return {u: q[0], n: q[1] || "", st: c.charAt(0) === "-" ? "" : c.charAt(0), k: c.charAt(1) === "1", f: c.charAt(2) === "1", m: c.charAt(3) === "1"}; }); });
   var TKC = {}; (P.get("tkc") || "").split(",").forEach(function(x){ var p = x.split(":"); if (p[1]) TKC[p[0]] = p[1]; });
@@ -627,6 +635,7 @@
     var t = [];
     if (ZG.length) t.push(["g", "👥 Guruhim"]);
     if (TK) t.push(["t", "📚 Takrorlash"]);
+    if (ZE.length || ADM) t.push(["e", "📝 Testlar"]);
     if (ZT.length || ZX) t.push(["u", "🧑‍🏫 Davomat"]);
     return t;
   }
@@ -639,7 +648,7 @@
     h += '<div id="zb"></div>';
     render(h);
     Array.prototype.forEach.call(app.querySelectorAll("[data-zt]"), function(b){ b.onclick = function(){ ZTAB = b.dataset.zt; zamin(); }; });
-    if (ZTAB === "g") zGroup(); else if (ZTAB === "t") zTakror(); else if (ZTAB === "u") zTeach(); else document.getElementById("zb").innerHTML = Y('<div class="card empty">Ma’lumot yo‘q.</div>');
+    if (ZTAB === "g") zGroup(); else if (ZTAB === "t") zTakror(); else if (ZTAB === "u") zTeach(); else if (ZTAB === "e") zExams(); else document.getElementById("zb").innerHTML = Y('<div class="card empty">Ma’lumot yo‘q.</div>');
   }
   function zb(html){ var b = document.getElementById("zb"); b.innerHTML = Y(html); return b; }
 
@@ -667,7 +676,7 @@
   function zTakror(){
     if (!TKCAT){
       zb('<div class="card empty"><div>⏳</div>Mavzular yuklanmoqda…</div>');
-      fetch("takror.json?v=" + (P.get("v") || "1")).then(function(r){ return r.json(); }).then(function(d){ TKCAT = d; if (CUR === "zamin" && ZTAB === "t") zTakror(); })
+      fetch("takror.json?v=" + (P.get("tv") || P.get("v") || "1")).then(function(r){ return r.json(); }).then(function(d){ TKCAT = d; if (CUR === "zamin" && ZTAB === "t") zTakror(); })
         .catch(function(){ zb('<div class="card empty"><div>⚠️</div>Mavzular ro‘yxatini yuklab bo‘lmadi. Internetni tekshirib, ilovani qayta oching.</div>'); });
       return;
     }
@@ -677,7 +686,8 @@
     var done = list.filter(function(t){ return TKD[t[0]]; }).length;
     var h = '<div class="seg sm">' + secs.map(function(x){ return '<button data-ts="' + x[0] + '" class="' + (x[0] === TKS ? "on" : "") + '">' + x[1] + '</button>'; }).join("") + '</div>' +
       '<div class="card"><div class="row"><div class="t">O‘zlashtirildi: ' + done + ' / ' + list.length + '</div><b style="color:var(--g2)">' + pc(done, list.length) + '%</b></div>' +
-      '<div class="bar"><i style="width:' + pc(done, list.length) + '%"></i></div><div class="m" style="margin-top:8px">Har bir mavzu — 30 ta savol. Mavzuni <b>100%</b> o‘zlashtirmaguncha keyingisi ochilmaydi 🔒</div></div><div class="tkl">';
+      '<div class="bar"><i style="width:' + pc(done, list.length) + '%"></i></div><div class="m" style="margin-top:8px">Har bir mavzu — 30 ta savol. Mavzuni <b>100%</b> o‘zlashtirmaguncha keyingisi ochilmaydi 🔒</div></div>' +
+      (ADM ? '<div class="tkadm"><b>🛠 Admin</b> — o‘quvchilarga qulflar doimgidek ko‘rinadi, siz uchun hammasi ochiq.<button class="btn" id="tkadd">➕ Yangi mavzu qo‘shish</button></div>' : '') + '<div class="tkl">';
     list.forEach(function(t, i){
       var isDone = TKD[t[0]], open = TKS === "m" || ADM || i <= ci, cur = i === ci && !isDone, sv = TKP[t[0]] || 0;
       var cls = isDone ? "dn" : !open ? "lk" : cur ? "cu" : "op";
@@ -685,11 +695,21 @@
         !t[5] ? '<span class="tkb wt">⏳</span>' : '<span class="tkb go">' + (sv ? sv + "/" + (t[7] || 30) : "▶") + '</span>';
       h += '<div class="tki ' + cls + '" data-tk="' + i + '"><div class="tkn">' + t[3] + '</div><div class="tkt"><b>' + esc(t[4]) + '</b>' +
         (cur ? '<small>📍 Hozirgi mavzu' + (sv ? ' · ' + sv + '/' + (t[7] || 30) + ' to‘g‘ri' : '') + '</small>' : isDone ? '<small>O‘zlashtirilgan</small>' : !open ? '<small>Yopiq</small>' : !t[5] ? '<small>Testi tayyorlanmoqda</small>' : '') +
-        (t[6] ? '<small>🎬 video bor</small>' : '') + '</div>' + right + '</div>';
+        (t[6] ? '<small>🎬 video bor</small>' : '') + '</div>' + right + '</div>' +
+        (ADM ? '<div class="tke"><button data-te="up" data-ti="' + i + '">📎 ' + (t[5] ? 'Testni almashtirish' : 'Test yuklash') + '</button>' +
+          (t[5] ? '<button data-te="dt" data-ti="' + i + '" class="rd">🗑 Testni o‘chirish</button>' : '') + '<button data-te="t" data-ti="' + i + '">⚙️</button></div>' : '');
     });
     h += '</div>';
     zb(h);
     Array.prototype.forEach.call(app.querySelectorAll("[data-ts]"), function(b){ b.onclick = function(){ TKS = b.dataset.ts; zTakror(); }; });
+    var ta = document.getElementById("tkadd"); if (ta) ta.onclick = function(){ send({ a: "tk_ed", op: "add" }); };
+    Array.prototype.forEach.call(app.querySelectorAll("[data-te]"), function(b){
+      b.onclick = function(ev){
+        ev.stopPropagation(); var t = list[+b.dataset.ti], op = b.dataset.te;
+        if (op === "dt") return ask("🗑 Testni o‘chirasizmi?", esc(t[4]) + "<br>Mavzu ro‘yxatda qoladi, o‘quvchilarning shu mavzudagi natijasi tozalanadi.", "🗑 O‘chirish", "Bekor qilish", function(){ send({ a: "tk_ed", op: "dt", id: t[0] }); });
+        send({ a: "tk_ed", op: op, id: t[0] });
+      };
+    });
     Array.prototype.forEach.call(app.querySelectorAll("[data-tk]"), function(el){
       el.onclick = function(){
         var i = +el.dataset.tk, t = list[i], open = TKS === "m" || ADM || i <= ci;
@@ -699,6 +719,42 @@
           function(){ send({ a: "tk_open", id: t[0] }); });
       };
     });
+  }
+
+  /* --- haftalik va oylik testlar --- */
+  function zExams(){
+    var now = Date.now() / 1000, h = "";
+    if (ADM) h += '<div class="tkadm"><b>🛠 Admin</b> — test yaratilgach o‘quvchilarga ko‘rinmaydi, «▶️ Boshlash» ni bosganingizda ochiladi va hammaga xabar ketadi.' +
+      '<div class="two" style="margin-top:9px"><button class="btn" id="exw" style="margin:0">➕ Haftalik test</button><button class="btn" id="exm" style="margin:0">➕ Oylik test</button></div></div>';
+    if (!ZE.length) h += '<div class="card empty"><div>📝</div>Hozircha test yo‘q. Yangi test ochilganda bot xabar beradi.</div>';
+    ZE.forEach(function(x, i){
+      var w = x[1] === "w", st = x[3], left = Math.max(0, Math.round((+x[6] - now) / 60)), mine = x[7] !== "";
+      var badge = st === "d" ? '<span class="tg">⏳ Ochilmagan</span>' : st === "o" ? '<span class="tg" style="background:#DDF3E8;color:#0A6B4C">🟢 Ochiq</span>' : '<span class="tg">🔒 Yopilgan</span>';
+      h += '<div class="card acc exc' + (w ? "" : " exm") + '"><div class="row"><div style="min-width:0"><div class="m" style="font-weight:800;color:' + (w ? "var(--g2)" : "#B07A00") + '">' + (w ? "🔁 HAFTALIK TAKRORLASH" : "🏆 OYLIK IMTIHON") + '</div>' +
+        '<div class="t">' + esc(x[2]) + '</div><div class="m">' + x[4] + ' ta savol · ' + x[5] + ' daqiqa' + (st === "o" ? ' · ⏳ ' + left + ' daqiqa qoldi' : '') + (ADM ? ' · javoblar: ' + x[9] : '') + '</div></div>' + badge + '</div>';
+      if (st === "o" && !mine && !ADM) h += '<button class="btn" data-eg="' + i + '">📝 Testni boshlash</button>';
+      else if (st === "o" && mine) h += '<span class="done">✅ Javobingiz qabul qilingan · natija test yopilgach keladi</span>';
+      else if (st === "c" && mine) h += '<div class="exr"><b>' + x[7] + ' / ' + x[4] + '</b><span>' + (x[8] ? x[8] + '-o‘rin · ' + x[9] + ' ishtirokchidan' : '') + '</span></div>';
+      else if (st === "c" && !ADM) h += '<div class="m" style="margin-top:8px">Siz bu testda qatnashmadingiz.</div>';
+      if (ADM) h += '<div class="tke" style="margin:10px 0 0">' +
+        (st === "d" ? '<button data-ea="ex_start" data-i="' + i + '">▶️ Boshlash</button>' : '') +
+        (st === "o" ? '<button data-ea="ex_close" data-i="' + i + '">⏹ Yopish</button>' : '') +
+        (st !== "d" ? '<button data-ea="ex_res" data-i="' + i + '">📊 Natijalar</button>' : '') +
+        '<button data-ea="ex_del" data-i="' + i + '" class="rd">🗑 O‘chirish</button></div>';
+      h += '</div>';
+    });
+    zb(h);
+    var ew = document.getElementById("exw"); if (ew) ew.onclick = function(){ send({ a: "ex_new", k: "w" }); };
+    var em = document.getElementById("exm"); if (em) em.onclick = function(){ send({ a: "ex_new", k: "m" }); };
+    Array.prototype.forEach.call(app.querySelectorAll("[data-eg]"), function(b){ b.onclick = function(){ var x = ZE[+b.dataset.eg];
+      ask("📝 " + esc(x[2]), "Bot sizga <b>PDF test</b> va <b>«📝 Javoblar varaqasi»</b> tugmasini yuboradi. Faqat <b>bitta urinish</b> bor, vaqt: " + x[5] + " daqiqa.", "📥 Boshlash", "Bekor qilish", function(){ send({ a: "ex_go", id: +x[0] }); }); }; });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-ea]"), function(b){ b.onclick = function(){
+      var x = ZE[+b.dataset.i], a = b.dataset.ea;
+      if (a === "ex_start") return ask("▶️ Testni boshlaysizmi?", esc(x[2]) + "<br>Test <b>hozir</b> ochiladi va " + x[5] + " daqiqadan keyin yopiladi. O‘quvchilarga xabar ketadi.", "▶️ Boshlash", "Bekor qilish", function(){ send({ a: a, id: +x[0] }); });
+      if (a === "ex_del") return ask("🗑 Testni o‘chirasizmi?", esc(x[2]) + "<br>Natijalari ham o‘chadi.", "🗑 O‘chirish", "Bekor qilish", function(){ send({ a: a, id: +x[0] }); });
+      if (a === "ex_close") return ask("⏹ Testni yopasizmi?", "Natijalar o‘quvchilarga yuboriladi.", "⏹ Yopish", "Bekor qilish", function(){ send({ a: a, id: +x[0] }); });
+      send({ a: a, id: +x[0] });
+    }; });
   }
 
   /* --- ustoz: guruhlar va davomat --- */
