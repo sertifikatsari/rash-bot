@@ -309,6 +309,10 @@
   #lkb{position:fixed;left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 80px);transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:6;
     border:0;border-radius:99px;padding:11px 20px;background:#E0245E;color:#fff;font-weight:800;font-size:14px;font-family:inherit;box-shadow:0 8px 22px rgba(224,36,94,.4);transition:.3s;white-space:nowrap}
   #lkb.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  #apisp{position:fixed;inset:0;z-index:120;background:rgba(14,27,61,.25);display:grid;place-items:center}
+  #apisp i{width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spn .8s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}
+  .toast{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:130;background:rgba(15,23,42,.94);color:#fff;border-radius:16px;padding:12px 15px;font-size:13.5px;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:opacity .4s,transform .4s}
+  .toast.out{opacity:0;transform:translateY(-20px)}
 </style>
 </head>
 <body>
@@ -483,10 +487,49 @@
     function fb(){ var t = document.createElement("textarea"); t.value = v; document.body.appendChild(t); t.select(); try{ document.execCommand("copy"); ok(); }catch(x){} t.remove(); }
   });
   function note(t){ t = Y(t); try{ if (tg && tg.showAlert) return tg.showAlert(t); }catch(e){} alert(t); }
-  function send(obj){
+  function sendRaw(obj){
     if (tg && tg.initDataUnsafe && tg.initDataUnsafe.query_id){ note("Bu tugma ishlashi uchun ilovani botdagi pastki «📱 Attestatsiya ilovasi» tugmasi orqali oching."); return; }
     if (tg && tg.sendData){ try{ tg.sendData(JSON.stringify(obj)); }catch(e){ note("Yuborib bo‘lmadi. Ilovani botdagi pastki «📱 Attestatsiya ilovasi» tugmasi orqali qayta oching."); } }
     else { note("Bu ilovani botdagi «📱 Attestatsiya ilovasi» tugmasi orqali oching."); }
+  }
+  /* ---------- API: server bo'lsa ilova yopilmasdan ishlaydi ---------- */
+  var API = (P.get("api") || "").replace(/\/$/, ""), INIT = (tg && tg.initData) || "";
+  var API_SAFE = {like: 1, fikr: 1, fikr_del: 1, name: 1, dars_del: 1, th_del: 1, kurs_del: 1};
+  function apiOn(){ return !!(API && INIT); }
+  function apiPost(path, data){
+    return fetch(API + path, {method: "POST", body: JSON.stringify(Object.assign({init: INIT}, data || {}))})
+      .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+  }
+  function spin(on){
+    var el = document.getElementById("apisp");
+    if (on && !el){ el = document.createElement("div"); el.id = "apisp"; el.innerHTML = '<i></i>'; document.body.appendChild(el); }
+    if (!on && el) el.remove();
+  }
+  function toast(t){
+    var el = document.createElement("div"); el.className = "toast"; el.innerHTML = Y(String(t).replace(/\n/g, "<br>"));
+    document.body.appendChild(el); setTimeout(function(){ el.classList.add("out"); }, 3600); setTimeout(function(){ el.remove(); }, 4100);
+  }
+  function reloadApp(){
+    spin(true);
+    apiPost("/api/state", {extra: {view: CUR}}).then(function(r){ location.replace(location.pathname + "?" + r.q + location.hash); })
+      .catch(function(){ spin(false); location.reload(); });
+  }
+  function send(obj){
+    if (apiOn()){
+      if (obj.a === "refresh") return reloadApp();
+      if (API_SAFE[obj.a]){
+        spin(true);
+        apiPost("/api/act", {d: obj}).then(function(r){
+          spin(false);
+          if (r.chat) return sendRaw(obj);
+          if (!r.ok){ note(r.err || "Xatolik yuz berdi."); return; }
+          var msg = (r.msg || []).join("\n\n"); try{ if (msg) sessionStorage.setItem("toast", msg); }catch(e){}
+          reloadApp();
+        }).catch(function(){ spin(false); sendRaw(obj); });
+        return;
+      }
+    }
+    sendRaw(obj);
   }
   function openUrl(u){
     if (!u) return;
@@ -643,7 +686,7 @@
   }
 
   /* ---------------- Fikrlar ---------------- */
-  var FR = 5;
+  var FSTAR = 5;
   function stars(n){ var o = ""; for (var i = 1; i <= 5; i++) o += i <= n ? "★" : "☆"; return o; }
   var LKP = {};                                   // saqlanmagan like'lar: id -> true (qo'shish) / false (olib tashlash)
   function liked(x){ return x[0] in LKP ? LKP[x[0]] : x[7] === "1"; }
@@ -657,7 +700,7 @@
     var h = '<h2>💬 Fikrlar</h2><p class="sub">Kanal, ustoz yoki ilova haqida fikringizni qoldiring — hamma ko‘radi</p>';
     if (FK.length) h += '<div class="hero" style="padding:14px 18px"><small>O‘rtacha baho</small><h3 style="font-size:30px;margin:2px 0 0">' + avg + ' <span style="font-size:18px;color:#FFD866">' + stars(Math.round(avg)) + '</span></h3><small>' + FK.length + ' ta fikr</small></div>';
     h += '<div class="card"><div class="t">✍️ Fikringizni yozing</div><div class="starp" id="sp">' +
-         [1, 2, 3, 4, 5].map(function(i){ return '<b data-s="' + i + '" class="' + (i <= FR ? "on" : "") + '">★</b>'; }).join("") + '</div>' +
+         [1, 2, 3, 4, 5].map(function(i){ return '<b data-s="' + i + '" class="' + (i <= FSTAR ? "on" : "") + '">★</b>'; }).join("") + '</div>' +
          '<textarea id="ft" maxlength="300" rows="3" placeholder="Masalan: ustozning darslari juda tushunarli, testlar foydali bo‘ldi…"></textarea>' +
          '<div class="m" id="fc" style="text-align:right">0 / 300</div><button class="btn" id="fs">📤 Yuborish</button></div>';
     if (!FK.length) h += '<div class="card empty"><div>💬</div>Hali fikr yo‘q. Birinchi bo‘lib yozing!</div>';
@@ -669,13 +712,15 @@
     });
     render(h);
     var sp = document.getElementById("sp"), ft = document.getElementById("ft");
-    Array.prototype.forEach.call(sp.children, function(b){ b.onclick = function(){ FR = +b.dataset.s; Array.prototype.forEach.call(sp.children, function(c){ c.classList.toggle("on", +c.dataset.s <= FR); }); }; });
+    Array.prototype.forEach.call(sp.children, function(b){ b.onclick = function(){ FSTAR = +b.dataset.s; Array.prototype.forEach.call(sp.children, function(c){ c.classList.toggle("on", +c.dataset.s <= FSTAR); }); }; });
     ft.oninput = function(){ document.getElementById("fc").textContent = ft.value.length + " / 300"; };
-    document.getElementById("fs").onclick = function(){ var v = ft.value.trim(); if (v.length < 5){ note("Fikringizni biroz batafsil yozing (kamida 5 ta belgi)."); return; } send({ a: "fikr", v: v, r: FR }); };
+    document.getElementById("fs").onclick = function(){ var v = ft.value.trim(); if (v.length < 5){ note("Fikringizni biroz batafsil yozing (kamida 5 ta belgi)."); return; } send({ a: "fikr", v: v, r: FSTAR }); };
     Array.prototype.forEach.call(app.querySelectorAll("[data-lk]"), function(b){
       b.onclick = function(){
         var x = FK[+b.dataset.lk], v = !liked(x);
-        if (v === (x[7] === "1")) delete LKP[x[0]]; else LKP[x[0]] = v;
+        if (apiOn()){ x[6] = String(Math.max(0, (+x[6] || 0) + (v ? 1 : -1))); x[7] = v ? "1" : ""; delete LKP[x[0]];
+          apiPost("/api/act", {d: v ? {a: "like", l: [+x[0]]} : {a: "like", u: [+x[0]]}}).catch(function(){}); }
+        else if (v === (x[7] === "1")) delete LKP[x[0]]; else LKP[x[0]] = v;
         b.classList.toggle("on", v); b.querySelector("span").textContent = v ? "♥" : "♡"; b.querySelector("b").textContent = lcount(x);
         b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); lkBar();
       };
@@ -1143,7 +1188,10 @@
   }
 
   yTree(document.querySelector("header")); yTree(dr); document.title = Y(document.title);
-  (function(){ var go = P.get("go"); if (go){ for (var i = 0; i < D.r.length; i++){ if (D.r[i].c === go && D.r[i].s && D.r[i].m){ show("natija"); detail(i); return; } } } show("mock"); })();
+  (function(){ var go = P.get("go"); if (go){ for (var i = 0; i < D.r.length; i++){ if (D.r[i].c === go && D.r[i].s && D.r[i].m){ show("natija"); detail(i); return; } } }
+    var vw = P.get("view"), bt = vw && dr.querySelector('.mi[data-v="' + vw + '"]'); show(bt && bt.style.display !== "none" ? vw : "mock");
+    try{ var t = sessionStorage.getItem("toast"); if (t){ sessionStorage.removeItem("toast"); setTimeout(function(){ toast(t); }, 300); } }catch(e){}
+  })();
 
   /* ---- kanal logosi: shu papkadagi logo.png ni almashtirsangiz, ilova logosi o'zgaradi (yo'q bo'lsa A+ qoladi) ---- */
   (function(){
