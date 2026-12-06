@@ -502,8 +502,8 @@
   .plc{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid #22C55E;background:transparent;color:#fff;font-weight:900;cursor:pointer}.plt.ok .plc{background:#22C55E}
   .g2tb{display:flex;gap:6px;margin:8px 0 6px}.g2tb button{flex:1;border:0;border-radius:10px;padding:7px 4px;font:inherit;font-size:12px;font-weight:800;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
   .g2tb button.on{background:#FDE68A;color:#78350F}
-  #scv{width:100%;height:46px;border-radius:12px;border:1.5px solid rgba(100,116,139,.35);padding:0 10px;font:inherit;margin-top:10px;background:var(--card,#fff);color:inherit}
-  html[data-th=dark] #scv{background:#131D33}
+  #scv,#sctS,#scm{width:100%;height:46px;border-radius:12px;border:1.5px solid rgba(100,116,139,.35);padding:0 10px;font:inherit;margin-top:10px;background:var(--card,#fff);color:inherit}
+  html[data-th=dark] #scv,html[data-th=dark] #sctS,html[data-th=dark] #scm{background:#131D33}
 </style>
 </head>
 <body>
@@ -809,7 +809,8 @@
     ask("🆓 Bepul ishtirok", "Bepul ishtirokda faqat <b>to‘g‘ri javoblar soni</b> chiqadi. Ball, daraja, xatolar tahlili, tashxis, sertifikat va qo‘shimcha ball berilmaydi.", "Davom etish", "Orqaga", function(){ startTest(t, "f"); });
   }
   function mock(){
-    var h = '<div class="hero"><small>Xush kelibsiz 👋</small><h3>Salom, ' + esc(first(NAME)) + '!</h3>' +
+    var h = (!P.has("n") && !apiOn() ? '<div class="tip" style="margin-bottom:12px">ℹ️ Ilova «Ochish» tugmasi orqali ochildi: o‘yin, imtihon simulyatori, tayyorgarlik rejasi va yangiliklar to‘liq ishlaydi. <b>Mock testlar, balans va natijalaringiz</b> ko‘rinishi uchun ilovani botdagi pastki <b>«📱 Attestatsiya ilovasi»</b> tugmasidan oching.<button class="btn ghost" id="tgBack" style="margin-top:10px">💬 Botga o‘tish</button></div>' : '') +
+            '<div class="hero"><small>Xush kelibsiz 👋</small><h3>Salom, ' + esc(first(NAME)) + '!</h3>' +
             '<div class="stats"><div class="st"><b>' + TESTS.length + '</b>faol test</div>' +
             '<div class="st"><b>' + CR + '</b>pullik ruxsat</div></div></div>' +
             '<div class="card" style="display:flex;align-items:center;gap:10px"><div style="flex:1"><div class="t">💎 Balans: ' + CR + ' ta</div><div class="m">' + (RP ? "⏳ Arizangiz ko‘rib chiqilmoqda" : "Pullik ishtirok uchun ruxsat") + '</div></div><button class="btn gold" id="ar" style="width:auto;padding:10px 14px">➕ Ariza</button></div>' +
@@ -829,6 +830,7 @@
     h += '<button class="lnk" id="rf">🔄 Ro‘yxatni yangilash</button>';
     render(h);
     nwStrip(); prepBind();
+    var tgb = document.getElementById("tgBack"); if (tgb) tgb.onclick = function(){ try{ if (tg && tg.close) return tg.close(); }catch(e){} history.back(); };
     var thl = document.getElementById("thl"); if (thl) thl.onclick = function(){ show("tahlil"); };
     var arb = document.getElementById("ar"); if (arb) arb.onclick = ariza;
     Array.prototype.forEach.call(app.querySelectorAll("button[data-pp]"), function(b){ b.onclick = function(){ pickPaid(TESTS[+b.dataset.pp]); }; });
@@ -973,7 +975,8 @@
   }
   function loadNews(cb){
     fetch("news.json?t=" + Math.floor(Date.now() / 300000), { cache: "no-store" }).then(function(r){ return r.json(); })
-      .then(function(d){ NEWS = { v: +d.v || 0, items: (d.items || []).filter(function(x){ return x && x.t && /^https?:/i.test(x.u || ""); }) }; })
+      .then(function(d){ NEWS = { v: +d.v || 0, items: (d.items || []).filter(function(x){ return x && x.t && /^https?:/i.test(x.u || ""); }) };
+        if (d.api && !API && /^https:\/\//.test(d.api)){ API = String(d.api).replace(/\/$/, ""); if (!P.has("n") && apiOn()) reloadApp(); } })
       .catch(function(){ NEWS = NEWS || { v: 0, items: [] }; })
       .then(function(){ nwBadge(); nwStrip(); if (cb) cb(); });
   }
@@ -1322,8 +1325,17 @@
       if (u.length >= 3 && u.length < 4) u = nopts(q.a, u.filter(function(v){ return v !== q.a; })); q.o = shuffle(u.slice(0, 4)); if (q.o.indexOf(q.a) < 0) q.o[0] = q.a; }
     else if (q.kp && !noKp && RNG() < .15 + .5 * k){ q.mode = "kp"; q.e += 2; }
     else { q.mode = "mc"; q.o = nopts(q.a, q.c || []); }
+    var ts = TSEC[q.gen];
+    if (q.ped){ var len = q.t.length + (q.o || []).join("").length; ts = q.multi || q.match || q.order ? Math.min(90, 30 + len / 9) : Math.min(50, 14 + len / 11); }
+    if (q.tf && q.ped) ts = Math.min(40, 10 + q.t.length / 10);
+    if (ts){ q.tsec = ts + (q.mode === "kp" ? 6 : 0); }
     return q;
   }
+  /* og'ir mavzular uchun bazaviy vaqt (soniya) — shaxsiy tezlik koeffitsienti bilan moslashadi */
+  var TSEC = {gcdq: 20, frac: 25, bez: 32, fac: 22, ineq: 26, sys: 30, gp: 32, gpinf: 30, logq: 22, expq: 22,
+              trig: 14, trigeq: 24, lim: 22, der: 38, tan: 28, ext: 32, intg: 36, prim: 22, binom: 26, bern: 32,
+              cosT: 30, sinT: 22, quad: 22, regp: 18, vdot: 32, vlen: 22, vperp: 36, prism: 24, pyr: 24, cyl: 24, cone: 28,
+              vieta: 16, seq: 20, pyth: 18, poly: 18, area: 18, vol: 16, comb: 20, prob: 20, mean: 20, ap: 20, pchg: 20, lin3: 18, dist: 22};
   var OPS = ["+", "−", "×", ":"];
   function calc(a, op, b){ return op === "+" ? a + b : op === "−" ? a - b : op === "×" ? a * b : (b && a % b === 0 ? a / b : NaN); }
 
@@ -2100,7 +2112,7 @@
     o.querySelector("#dno").onclick = function(){ o.remove(); };
     o.querySelector("#dgo").onclick = function(){
       var p1 = o.querySelector("#dp1").value.trim() || "1-o‘yinchi", p2 = o.querySelector("#dp2").value.trim() || "2-o‘yinchi"; o.remove();
-      RNG = seeded("duel" + Date.now()); var qs = []; for (var i = 0; i < 10; i++){ var L = GW[dw].L[R(0, 3)]; qs.push(fin(G[pick(L.g)](.35 + .4 * i / 10), .4, true)); } RNG = Math.random;
+      RNG = seeded("duel" + Date.now()); var qs = []; for (var i = 0; i < 10; i++){ var L = GW[dw].L[R(0, 3)]; var dg = pick(L.g), dq = G[dg](.35 + .4 * i / 10); dq.gen = dg; qs.push(fin(dq, .4, true)); } RNG = Math.random;
       var res = [];
       function turn(k){
         splash("⚔️ Navbat: " + (k ? p2 : p1), "Telefonni <b>" + esc(k ? p2 : p1) + "</b> ga bering", function(){
@@ -2146,7 +2158,7 @@
       if (cfg.boss && hp <= 0) return finish(true);
       if (i >= cfg.n || lives <= 0) return finish(false);
       cur = cfg.list[i]; locked = false; kp = ""; bonusT = 0; tick = 0;
-      T = Math.max(5, Math.min(45, Math.round(2 + cur.e * cfg.f * GS.af))); qT = performance.now();
+      T = cur.tsec ? Math.max(8, Math.min(120, Math.round(cur.tsec * cfg.f / 1.4 * GS.af))) : Math.max(5, Math.min(45, Math.round(2 + cur.e * cfg.f * GS.af))); qT = performance.now();
       var C = 2 * Math.PI * 27, body = '<div class="gqc' + (cfg.boss ? " bo" : "") + '">' + (cfg.boss ? '<div class="gboss" id="gbo">' + cfg.boss.e + '</div>' : '') +
         '<div class="gtr"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" class="t"/><circle cx="32" cy="32" r="27" class="p" id="gtp" style="stroke-dasharray:' + C.toFixed(1) + '"/></svg><b id="gts">' + T + '</b></div>' +
         (cur.tag ? '<div class="gtag">' + esc(cur.tag) + '</div>' : '') +
@@ -2575,6 +2587,7 @@
     document.getElementById("ask").onclick = function(){ send({ a: "ask" }); };
   }
 
+  var TUM = {"Toshkent shahri": ["Bektemir", "Chilonzor", "Mirobod", "Mirzo Ulug‘bek", "Olmazor", "Sergeli", "Shayxontohur", "Uchtepa", "Yakkasaroy", "Yangihayot", "Yashnobod", "Yunusobod"], "Toshkent viloyati": ["Bekobod tumani", "Bo‘ka", "Bo‘stonliq", "Chinoz", "Ohangaron tumani", "Oqqo‘rg‘on", "O‘rtachirchiq", "Parkent", "Piskent", "Qibray", "Quyichirchiq", "Toshkent tumani", "Yangiyo‘l tumani", "Yuqorichirchiq", "Zangiota", "Angren shahri", "Bekobod shahri", "Chirchiq shahri", "Nurafshon shahri", "Ohangaron shahri", "Olmaliq shahri", "Yangiyo‘l shahri"], "Andijon": ["Andijon tumani", "Asaka", "Baliqchi", "Bo‘ston", "Buloqboshi", "Izboskan", "Jalaquduq", "Marhamat", "Oltinko‘l", "Paxtaobod", "Qo‘rg‘ontepa", "Shahrixon", "Ulug‘nor", "Xo‘jaobod", "Andijon shahri", "Xonobod shahri"], "Buxoro": ["Buxoro tumani", "G‘ijduvon", "Jondor", "Kogon tumani", "Olot", "Peshku", "Qorako‘l", "Qorovulbozor", "Romitan", "Shofirkon", "Vobkent", "Buxoro shahri", "Kogon shahri"], "Farg‘ona": ["Bag‘dod", "Beshariq", "Buvayda", "Dang‘ara", "Farg‘ona tumani", "Furqat", "Oltiariq", "O‘zbekiston", "Qo‘shtepa", "Quva", "Rishton", "So‘x", "Toshloq", "Uchko‘prik", "Yozyovon", "Farg‘ona shahri", "Marg‘ilon shahri", "Qo‘qon shahri", "Quvasoy shahri"], "Jizzax": ["Arnasoy", "Baxmal", "Do‘stlik", "Forish", "G‘allaorol", "Mirzacho‘l", "Paxtakor", "Sharof Rashidov", "Yangiobod", "Zafarobod", "Zarbdor", "Zomin", "Jizzax shahri"], "Xorazm": ["Bog‘ot", "Gurlan", "Hazorasp", "Qo‘shko‘pir", "Shovot", "Tuproqqal’a", "Urganch tumani", "Xiva tumani", "Xonqa", "Yangiariq", "Yangibozor", "Urganch shahri", "Xiva shahri"], "Namangan": ["Chortoq", "Chust", "Davlatobod", "Kosonsoy", "Mingbuloq", "Namangan tumani", "Norin", "Pop", "To‘raqo‘rg‘on", "Uchqo‘rg‘on", "Uychi", "Yangi Namangan", "Yangiqo‘rg‘on", "Namangan shahri"], "Navoiy": ["Karmana", "Konimex", "Navbahor", "Nurota", "Qiziltepa", "Tomdi", "Uchquduq", "Xatirchi", "Navoiy shahri", "Zarafshon shahri", "G‘ozg‘on shahri"], "Qashqadaryo": ["Chiroqchi", "Dehqonobod", "G‘uzor", "Kasbi", "Kitob", "Koson", "Ko‘kdala", "Mirishkor", "Muborak", "Nishon", "Qamashi", "Qarshi tumani", "Shahrisabz tumani", "Yakkabog‘", "Qarshi shahri", "Shahrisabz shahri"], "Qoraqalpog‘iston": ["Amudaryo", "Beruniy", "Bo‘zatov", "Chimboy", "Ellikqal’a", "Kegeyli", "Mo‘ynoq", "Nukus tumani", "Qanliko‘l", "Qo‘ng‘irot", "Qorao‘zak", "Shumanay", "Taxiatosh", "Taxtako‘pir", "To‘rtko‘l", "Xo‘jayli", "Nukus shahri"], "Samarqand": ["Bulung‘ur", "Ishtixon", "Jomboy", "Kattaqo‘rg‘on tumani", "Narpay", "Nurobod", "Oqdaryo", "Pastdarg‘om", "Paxtachi", "Payariq", "Qo‘shrabot", "Samarqand tumani", "Toyloq", "Urgut", "Kattaqo‘rg‘on shahri", "Samarqand shahri"], "Sirdaryo": ["Boyovut", "Guliston tumani", "Mirzaobod", "Oqoltin", "Sardoba", "Sayxunobod", "Sirdaryo tumani", "Xovos", "Guliston shahri", "Shirin shahri", "Yangiyer shahri"], "Surxondaryo": ["Angor", "Bandixon", "Boysun", "Denov", "Jarqo‘rg‘on", "Muzrabot", "Oltinsoy", "Qiziriq", "Qumqo‘rg‘on", "Sariosiyo", "Sherobod", "Sho‘rchi", "Termiz tumani", "Uzun", "Termiz shahri"]};
   function profil(){
     var done = D.r.filter(function(r){ return r.s && r.m; });
     var h = '<div class="card"><div class="ava" id="pAva">' + esc(ini(NAME)) + '</div><div class="pname">' + esc(NAME || "—") + '</div>' +
@@ -2614,17 +2627,22 @@
         return '<div class="rowb"><div class="top" style="gap:10px"><span style="color:#14213F;flex:1">' + esc(x[0]) + '</span><span>' + x[1] + ' / ' + x[2] + '</span></div><div class="bar"><i class="' + cls(q) + '" style="width:' + q + '%"></i></div></div>'; }).join("") + '</div>';
     } else h += '<div class="card empty"><div>📊</div>Statistika birinchi test natijasidan keyin chiqadi.</div>';
     h += '<div class="card"><div class="t">🏫 Maktabim</div><div class="m">Tumanlar va maktablar o‘rtasidagi bellashuvda (o‘yin reytingi) hisobga olinasiz.</div>' +
-      '<select id="scv"><option value="">Viloyatni tanlang</option>' + ["Toshkent shahri", "Toshkent viloyati", "Andijon", "Buxoro", "Farg‘ona", "Jizzax", "Xorazm", "Namangan", "Navoiy", "Qashqadaryo", "Qoraqalpog‘iston", "Samarqand", "Sirdaryo", "Surxondaryo"].map(function(v){ return '<option' + (SC[0] === v ? " selected" : "") + '>' + v + '</option>'; }).join("") + '</select>' +
-      '<input id="sct" type="text" maxlength="40" placeholder="Tuman yoki shahar (masalan: Gurlan)" value="' + esc(SC[1] || "") + '">' +
-      '<input id="scm" type="text" inputmode="numeric" maxlength="4" placeholder="Maktab raqami (masalan: 12)" value="' + esc(SC[2] || "") + '">' +
+      '<select id="scv"><option value="">Viloyatni tanlang</option>' + Object.keys(TUM).map(function(v){ return '<option value="' + v + '"' + (SC[0] === v ? " selected" : "") + '>' + v + '</option>'; }).join("") + '</select>' +
+      '<select id="sctS"></select><input id="sct" type="text" maxlength="40" placeholder="Tuman yoki shahar nomini yozing" style="display:none">' +
+      '<select id="scm">' + (function(){ var o = '<option value="">Maktab raqamini tanlang</option>'; for (var i = 1; i <= 160; i++) o += '<option value="' + i + '"' + (+SC[2] === i ? " selected" : "") + '>' + i + '-maktab</option>'; return o; })() + '</select>' +
       '<button class="btn" id="scs">Saqlash</button></div>';
     h += '<div class="card"><div class="t">✏️ Ismni tahrirlash</div>' +
       '<div class="m">Familiya va ismingizni to‘liq, xatosiz yozing. Sertifikatga aynan shunday yoziladi.</div>' +
       '<input id="nn" type="text" autocomplete="name" placeholder="Masalan: Karimov Aziz" value="' + esc(NAME) + '">' +
       '<div class="err" id="er"></div><button class="btn" id="sv">Saqlash</button></div>';
     render(h);
-    var scs = document.getElementById("scs"); if (scs) scs.onclick = function(){ var v = document.getElementById("scv").value, t = document.getElementById("sct").value.trim(), m = document.getElementById("scm").value.replace(/\D/g, "");
-      if (!v || t.length < 3 || !m) return note("Viloyat, tuman (shahar) va maktab raqamini to‘liq kiriting."); SC = [v, t, m]; send({ a: "school", v: v, t: t, m: m }); };
+    var scvE = document.getElementById("scv"), sctS = document.getElementById("sctS"), sctI = document.getElementById("sct");
+    function fillT(){ if (!scvE) return; var v = scvE.value, L = TUM[v] || [], cur = SC[0] === v ? SC[1] : "", inL = L.indexOf(cur) >= 0;
+      sctS.innerHTML = Y('<option value="">' + (v ? "Tuman yoki shaharni tanlang" : "Avval viloyatni tanlang") + '</option>' + L.map(function(t){ return '<option value="' + t + '"' + (t === cur ? " selected" : "") + '>' + t + '</option>'; }).join("") + (v ? '<option value="__">✏️ Ro‘yxatda yo‘q — o‘zim yozaman</option>' : ""));
+      sctS.disabled = !v; if (cur && !inL){ sctS.value = "__"; sctI.value = cur; } sctI.style.display = sctS.value === "__" ? "" : "none"; }
+    if (scvE){ scvE.onchange = function(){ fillT(); }; sctS.onchange = function(){ sctI.style.display = sctS.value === "__" ? "" : "none"; if (sctS.value === "__") sctI.focus(); }; fillT(); }
+    var scs = document.getElementById("scs"); if (scs) scs.onclick = function(){ var v = scvE.value, t = sctS.value === "__" ? sctI.value.trim() : sctS.value, m = document.getElementById("scm").value.replace(/\D/g, "");
+      if (!v || t.length < 3 || !m) return note("Viloyat, tuman (shahar) va maktab raqamini tanlang."); SC = [v, t, m]; send({ a: "school", v: v, t: t, m: m }); };
     document.getElementById("tfb").onclick = function(){ send({ a: "toifa" }); };
     var pb = document.getElementById("phb"); if (pb) pb.onclick = function(){ send({ a: "photo" }); };
     var pa = document.getElementById("pAva"); if (pa) setAva(pa);
@@ -2640,6 +2658,7 @@
   yTree(document.querySelector("header")); yTree(dr); document.title = Y(document.title);
   (function(){ var go = P.get("go"); if (go){ for (var i = 0; i < D.r.length; i++){ if (D.r[i].c === go && D.r[i].s && D.r[i].m){ show("natija"); detail(i); return; } } }
     loadNews();
+    if (!P.has("n") && apiOn()){ reloadApp(); return; }
     var vw = P.get("view"), bt = vw && dr.querySelector('.mi[data-v="' + vw + '"]'); show(bt && bt.style.display !== "none" ? vw : "mock");
     try{ var t = sessionStorage.getItem("toast"); if (t){ sessionStorage.removeItem("toast"); setTimeout(function(){ toast(t); }, 300); } }catch(e){}
   })();
