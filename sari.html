@@ -17,6 +17,7 @@
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
   button{font-family:inherit}
 
+  if (TK) document.getElementById("mtk").style.display = "";
   /* ---- sarlavha ---- */
   header{position:sticky;top:0;z-index:6;color:#fff;padding:12px 14px 12px;
     background:linear-gradient(135deg,var(--g0) 0%,var(--g1) 55%,#1F4C94 100%);
@@ -168,7 +169,7 @@
   .ring{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:16px;color:var(--g1);border:5px solid var(--g2);background:#fff}
   .ring small{display:block;font-size:9px;font-weight:700;color:var(--mut);margin-top:-2px;text-align:center}
   .two{display:flex;gap:8px;margin-top:11px}.two .btn{margin-top:0;padding:11px 8px;font-size:13.5px}
-  .code{display:flex;gap:8px}.code input{margin-top:0;letter-spacing:3px;font-weight:800;text-align:center}.code .btn{width:auto;margin-top:0;padding:0 18px;flex:none}
+  .code{display:flex;gap:8px}.code input{margin-top:0;letter-spacing:3px;font-weight:800;text-align:center}.code input::placeholder{letter-spacing:0;font-weight:600;font-size:13px;color:#8FA3AD}.code .btn{width:auto;margin-top:0;padding:0 18px;flex:none}
   .pl2{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #E1F1F4;font-size:14px}.pl2:last-child{border:0}.pl2 b{color:var(--g1)}
   .rk{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:8px}
   .rk .nm{flex:1;font-weight:700;font-size:14.5px;line-height:1.25}.rk .nm span{display:block;color:var(--mut);font-size:12px;font-weight:600}
@@ -218,6 +219,9 @@
   .ac.on:after{content:"✓";position:absolute;top:9px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--g2);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
   .ac .pg{display:block;margin-top:4px;font-size:11px;font-weight:800;color:#0891B2}
   .dr .t{font-size:14.5px}
+  #xb{position:fixed;top:78px;right:12px;z-index:5;width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:var(--g1);font-size:17px;font-weight:800;line-height:1;box-shadow:0 2px 10px rgba(6,30,48,.22);display:none;cursor:pointer}
+  #xb.on{display:block}
+  .pr{display:inline-block;background:#FFF4D6;color:#8A5A00;border-radius:9px;padding:2px 9px;font-size:12px;font-weight:800;margin-top:6px}
 </style>
 </head>
 <body>
@@ -236,6 +240,8 @@
     <button class="mi" data-v="test"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg>Test topshirish</button>
     <button class="mi" data-v="natija"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-3 5 3-1.5-7"/></svg>Natija va sertifikatlar</button>
     <button class="mi" data-v="yutuq"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.600 6.100.8-4.500 4.200 1.100 6.100L12 16.700 6.700 19.700l1.100-6.100L3.300 9.400l6.100-.8z"/></svg>Yutuqlarim</button>
+    <button class="mi" data-v="kurs"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.500V16c0 1.500 3 3 6 3s6-1.500 6-3v-4.500"/></svg>Kurslar</button>
+    <button class="mi" data-v="takror" id="mtk" style="display:none"><svg viewBox="0 0 24 24"><path d="M4 5h7a3 3 0 013 3v12a2 2 0 00-2-2H4zM20 5h-7a3 3 0 00-3 3"/><path d="M20 5v13h-6"/></svg>Mavzularni takrorlash</button>
     <button class="mi" data-v="tolov"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg>Balans va to‘lov</button>
     <button class="mi" data-v="taklif"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.3-5 6.5-5s5.700 1.600 6.500 5M17 5v6M14 8h6"/></svg>Do‘st taklif qilish</button>
     <button class="mi" data-v="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg>Profilim</button>
@@ -243,6 +249,7 @@
   </div>
   <div class="df"><button class="ch" id="chBtn"><div class="lg">A+</div><div><b>Sertifikat sari</b><span id="chLink">@Sertifikat_Sariuz</span></div></button></div>
 </nav>
+<button id="xb" aria-label="Yopish">✕</button>
 <main id="app"></main>
 <script>
 (function(){
@@ -255,7 +262,7 @@
   var PT = +P.get("pt") || 0, PK = +P.get("pk") || 0, PY = +P.get("py") || 0;
   var KT = P.get("kt") || "", KE = P.get("ke") || "", KA = P.get("ka") || "", RP = P.get("rp") === "1";
   var RH = (P.get("rh") || "").split("|").filter(Boolean).map(function(x){ return x.split("~"); });
-  var TESTS = list("t"), CERTS = list("c"), TAH = list("th"), ADM = P.get("ad") === "1", RN = +P.get("rn") || 0, RB = +P.get("rb") || 3, RL = P.get("rl") || "", KL = P.get("kl") || "@Sertifikat_Sariuz";
+  var TESTS = list("t"), CERTS = list("c"), TAH = list("th"), TK = P.get("tk") === "1", KURS = list("ks"), SA = P.get("sa") || "https://t.me/SertifikatSari_Admin", ADM = P.get("ad") === "1", RN = +P.get("rn") || 0, RB = +P.get("rb") || 3, RL = P.get("rl") || "", KL = P.get("kl") || "@Sertifikat_Sariuz";
   document.getElementById("chLink").textContent = KL;
 
   /* ---- yangi o'zbek alifbosi ---- */
@@ -302,12 +309,16 @@
   ov.onclick = function(){ menu(false); };
   document.getElementById("chBtn").onclick = function(){ openUrl(KL); };
   Array.prototype.forEach.call(dr.querySelectorAll(".mi"), function(b){ b.onclick = function(){ show(b.dataset.v); menu(false); }; });
+  var CUR = "test", xb = document.getElementById("xb");
+  xb.onclick = function(){ show("test"); };
   function render(html){
+    xb.classList.toggle("on", CUR !== "test");
     var n = app.cloneNode(false); n.innerHTML = Y(html); app.parentNode.replaceChild(n, app); app = n; window.scrollTo(0, 0);
   }
   function show(v){
+    CUR = v;
     Array.prototype.forEach.call(dr.querySelectorAll(".mi"), function(b){ b.classList.toggle("on", b.dataset.v === v); });
-    ({test: test, natija: natija, tolov: tolov, taklif: taklif, profil: profil, savol: savol, yutuq: yutuq}[v] || test)();
+    ({test: test, natija: natija, tolov: tolov, taklif: taklif, profil: profil, savol: savol, yutuq: yutuq, takror: takror, kurs: kurs}[v] || test)();
   }
   function ask(title, body, yes, no, onYes){
     var o = document.createElement("div");
@@ -327,8 +338,8 @@
   function test(){
     var h = '<div class="hero"><small>Xush kelibsiz 👋</small><h3>Salom, ' + esc(first(NAME)) + '!</h3>' +
       '<div class="stats"><div class="st"><b>' + TESTS.length + '</b>faol test</div><div class="st"><b>' + CR + '</b>to‘langan test</div><div class="st"><b>' + CERTS.length + '</b>sertifikat</div></div></div>' +
-      '<h2>🔑 Test kodi</h2><p class="sub">Ustozingiz yoki kanaldan olgan test kodini yozing</p>' +
-      '<div class="card"><div class="code"><input id="ci" inputmode="numeric" maxlength="6" placeholder="4821"><button class="btn" id="cb">Boshlash</button></div></div>' +
+      '<h2>🔑 Test kodi</h2><p class="sub">Test kodini ustozingiz yoki kanal e’lonidan olasiz. Kod 4–6 ta raqam, kodsiz ham pastdagi ro‘yxatdan testni boshlashingiz mumkin.</p>' +
+      '<div class="card"><div class="code"><input id="ci" inputmode="numeric" maxlength="6" placeholder="Test kodini yozing"><button class="btn" id="cb">Boshlash</button></div></div>' +
       '<h2>📝 Faol testlar</h2><p class="sub">Test vaqti tugamaguncha topshirishingiz mumkin</p>';
     if (!TESTS.length) h += '<div class="card empty"><div>⏳</div>Hozircha faol test yo‘q.<br>Yangi test kanalda e’lon qilinadi.</div>';
     TESTS.forEach(function(t, i){
@@ -374,6 +385,36 @@
     o.querySelector("#yt").onclick = function(){ openUrl("https://youtu.be/" + d[1]); };
   }
 
+
+  /* ---------------- Kurslar ---------------- */
+  function kurs(){
+    var h = '<h2>🎓 Kurslar</h2><p class="sub">Onlayn va offline kurslarimiz</p>';
+    if (ADM) h += '<button class="btn" id="ka2">➕ Kurs qo‘shish</button><div style="height:12px"></div>';
+    if (!KURS.length) h += '<div class="card empty"><div>📚</div>Kurslar tez orada qo‘shiladi.</div>';
+    KURS.forEach(function(k, i){
+      h += '<div class="card acc"><div class="t">' + esc(k[0] || "") + '</div>' + (k[1] ? '<div class="m" style="margin-top:5px;line-height:1.55">' + esc(k[1]) + '</div>' : "") +
+           (k[2] ? '<span class="pr">💰 ' + esc(k[2]) + '</span>' : "") +
+           (k[3] ? '<button class="btn ghost" data-u="' + i + '">Batafsil</button>' : "") +
+           (ADM ? '<div class="two"><button class="btn ghost" data-ke="' + i + '">✏️ Tahrirlash</button><button class="btn ghost" data-kx="' + i + '" style="color:var(--red);border-color:var(--red)">🗑 O‘chirish</button></div>' : "") + '</div>';
+    });
+    h += '<div class="m" style="margin-top:12px;text-align:center">Savol bo‘lsa yozing:<br><a href="' + esc(SA) + '" id="ksa" style="color:#0891B2;font-weight:700">' + esc(SA.replace(/^https?:\/\/(t\.me\/)?/, "@")) + '</a></div>';
+    render(h);
+    Array.prototype.forEach.call(app.querySelectorAll("[data-u]"), function(b){ b.onclick = function(){ openUrl(KURS[+b.dataset.u][3]); }; });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-ke]"), function(b){ b.onclick = function(){ send({ a: "kurs_edit", i: +b.dataset.ke }); }; });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-kx]"), function(b){
+      b.onclick = function(){ var i = +b.dataset.kx; ask("🗑 Kursni o‘chirasizmi?", esc(KURS[i][0]), "O‘chirish", "Bekor qilish", function(){ send({ a: "kurs_del", i: i }); }); };
+    });
+    var ka = document.getElementById("ka2"); if (ka) ka.onclick = function(){ send({ a: "kurs_add" }); };
+    document.getElementById("ksa").onclick = function(e){ e.preventDefault(); openUrl(SA); };
+  }
+
+  /* ---------------- Mavzularni takrorlash (faqat offline o'quvchilar) ---------------- */
+  function takror(){
+    if (!TK){ test(); return; }
+    render('<h2>📚 Mavzularni takrorlash</h2><p class="sub">O‘quv markazi o‘quvchilari uchun</p><div class="card"><div class="t">Qanday ishlaydi?</div><div class="m" style="line-height:1.7;margin-top:6px">' +
+      '1️⃣ Mavzu — 30 ta savol (PDF)<br>2️⃣ Javoblarni yuborasiz, xatolaringiz izohi keladi<br>3️⃣ Mavzu 100% o‘zlashtirilgach keyingisi ochiladi</div><button class="btn" id="tkb">📚 Mavzularni ochish</button></div>');
+    document.getElementById("tkb").onclick = function(){ send({ a: "takror" }); };
+  }
 
   /* ---------------- Yutuqlarim ---------------- */
   var MG = {m: ["#8FD3E0", "#2E8BA3"], b: ["#E7B28A", "#9A5B34"], s: ["#DDE3E8", "#8D9AA3"], g: ["#FFE08A", "#E0A100"]};
@@ -455,7 +496,7 @@
 
   /* ---------------- Balans va to'lov ---------------- */
   function tolov(){
-    Array.prototype.forEach.call(dr.querySelectorAll(".mi"), function(b){ b.classList.toggle("on", b.dataset.v === "tolov"); });
+    CUR = "tolov"; Array.prototype.forEach.call(dr.querySelectorAll(".mi"), function(b){ b.classList.toggle("on", b.dataset.v === "tolov"); });
     var st = { kutilmoqda: "⏳ Ko‘rib chiqilmoqda", ok: "✅ Tasdiqlangan", rad: "❌ Rad etilgan", bekor: "Bekor qilingan" };
     var h = '<h2>💎 Balans va to‘lov</h2><p class="sub">Pullik test: Rash bali, daraja va sertifikat</p>' +
       '<div class="hero"><small>Balansingiz</small><h3 style="font-size:34px;margin:2px 0 6px">' + CR + ' <span style="font-size:15px;font-weight:700">ta to‘langan test</span></h3>' +
@@ -502,7 +543,7 @@
     document.getElementById("ns").onclick = function(){ var v = document.getElementById("ni").value.trim(); if (v.length < 5){ note("Familiya va ismingizni to‘liq yozing."); return; } send({ a: "name", v: v }); };
   }
   function savol(){
-    render('<h2>✉️ Savol berish</h2><p class="sub">Savolingizni adminga yuboring — javob botga keladi.</p><div class="card"><div class="t">Qanday ishlaydi?</div><div class="m">1) Tugmani bosing<br>2) Botda savolingizni yozing (matn, rasm, ovoz)<br>3) Javob shu chatga keladi</div><button class="btn" id="ask">Savol yozish</button></div>');
+    render('<h2>✉️ Savol berish</h2><p class="sub">Savolingizni adminga yuboring — javob botga keladi. Yoki to‘g‘ridan-to‘g‘ri: ' + SA.replace(/^https?:\/\/(t\.me\/)?/, '@') + '</p><div class="card"><div class="t">Qanday ishlaydi?</div><div class="m">1) Tugmani bosing<br>2) Botda savolingizni yozing (matn, rasm, ovoz)<br>3) Javob shu chatga keladi</div><button class="btn" id="ask">Savol yozish</button></div>');
     document.getElementById("ask").onclick = function(){ send({ a: "ask" }); };
   }
 
