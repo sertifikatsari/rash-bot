@@ -250,6 +250,58 @@
   .tp .a span{display:block;font-size:11.5px;color:var(--mut)}.tp .a b{display:block;font-size:13.5px;line-height:1.3;margin-top:1px}
   .tp .a em{display:block;font-style:normal;font-size:12px;color:#8A5A00;margin-top:4px}.tp .a em i{font-style:normal;font-weight:800;color:#14213F}
   .acc2 .tp:last-child{margin-bottom:12px}
+  #tb{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:5;display:flex;border-radius:26px;padding:6px;
+    background:rgba(255,255,255,.52);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);
+    border:1px solid rgba(255,255,255,.65);box-shadow:0 10px 32px rgba(14,27,61,.25),inset 0 1px 0 rgba(255,255,255,.8);animation:tbin .55s cubic-bezier(.2,.9,.3,1.2) both}
+  @keyframes tbin{from{transform:translateY(90px);opacity:0}to{transform:none;opacity:1}}
+  #tb i{position:absolute;top:6px;bottom:6px;left:6px;border-radius:20px;background:rgba(255,255,255,.85);box-shadow:0 2px 10px rgba(31,127,208,.28);
+    transition:transform .38s cubic-bezier(.3,1.35,.5,1),width .38s;z-index:0}
+  #tb button{position:relative;z-index:1;flex:1;border:0;background:none;padding:7px 2px 6px;color:#4B6470;font:700 10.5px/1.1 inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;transition:color .25s}
+  #tb button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+  #tb button.on{color:var(--g2)}#tb button.on svg{transform:translateY(-2px) scale(1.14)}
+  #tb button:active svg{transform:scale(.82)}
+  #mus{display:flex;align-items:center;gap:10px;width:calc(100% - 20px);margin:6px 10px 0;border:0;background:var(--soft);border-radius:13px;padding:11px 14px;font:700 13.5px inherit;font-family:inherit;color:var(--g1);cursor:pointer}
+  main{padding-bottom:92px!important}
+  #xb{position:fixed;top:78px;right:12px;z-index:5;width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:var(--g1);font-size:17px;font-weight:800;line-height:1;box-shadow:0 2px 10px rgba(14,27,61,.22);display:none;cursor:pointer}
+  #xb.on{display:block}
+  .starp{display:flex;gap:6px;margin:8px 0 4px}.starp b{font-size:30px;color:#CBD9DE;cursor:pointer;transition:transform .2s,color .2s}.starp b.on{color:#F5B301}.starp b:active{transform:scale(1.3)}
+  textarea{width:100%;margin-top:6px;border:1.6px solid var(--line);border-radius:13px;padding:11px 13px;font:500 14.5px inherit;font-family:inherit;background:#F8FBFF;color:var(--ink);resize:none;outline:none}
+  textarea:focus{border-color:var(--g2)}
+  .two{display:flex;gap:8px;margin-top:11px}.two .btn{margin-top:0;padding:11px 8px;font-size:13.5px}
+  #mb{position:fixed;right:14px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 78px);z-index:5;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.7);
+    background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:var(--g2);font-size:22px;font-weight:800;line-height:1;cursor:pointer;
+    box-shadow:0 6px 18px rgba(6,30,48,.22);display:grid;place-items:center;padding:0}
+  #mb s{text-decoration:none;position:relative;opacity:.55}#mb s:after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:2.5px;background:#B42318;border-radius:2px;transform:rotate(-40deg)}
+  #mb.on{animation:mbp 2.6s ease-in-out infinite}
+  @keyframes mbp{0%,100%{box-shadow:0 6px 18px rgba(6,30,48,.22),0 0 0 0 rgba(31,127,208,.35)}50%{box-shadow:0 6px 18px rgba(6,30,48,.22),0 0 0 9px rgba(31,127,208,0)}}
+
+  /* ---- tungi rejim ---- */
+  html[data-th=dark]{--bg:#0B1220;--card:#131F31;--line:#203249;--soft:#17263B;--ink:#E8F1F6;--mut:#93A9B7;--gold2:#17263B;--sh:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);color-scheme:dark}
+  html[data-th=dark] body{background:var(--bg)}
+  html[data-th=dark] input,html[data-th=dark] textarea,html[data-th=dark] select{background:#17263B;color:#E8F1F6;border-color:#203249}
+  html[data-th=dark] #tb{background:rgba(22,34,46,.62);border-color:rgba(255,255,255,.1)}
+  html[data-th=dark] #tb i{background:rgba(255,255,255,.14);box-shadow:none}
+  html[data-th=dark] #tb button{color:#93A9B7}html[data-th=dark] #tb button.on{color:#6FD3F0}
+  html[data-th=dark] #mb,html[data-th=dark] #xb{background:rgba(22,34,46,.7);border-color:rgba(255,255,255,.12);color:#6FD3F0}
+  html[data-th=dark] #dr{background:#131F31}
+  html[data-th=dark] .mi{color:#DCE9F0}html[data-th=dark] .mi.on{background:#17263B;color:#6FD3F0}
+  html[data-th=dark] .btn.ghost{background:transparent;color:#6FD3F0;border-color:#3A9BE0}
+  html[data-th=dark] .card.empty,html[data-th=dark] .tip{background:#17263B;color:#C5D8E2}
+  html[data-th=dark] .tile b,html[data-th=dark] .t,html[data-th=dark] h2,html[data-th=dark] .pname{color:#F1F7FA}
+  html[data-th=dark] .m,html[data-th=dark] .sub{color:#93A9B7}
+  html[data-th=dark] .ac{background:var(--card)}html[data-th=dark] .ac.on{background:linear-gradient(180deg,#2A2512,var(--card));border-color:#6B5A1E}
+  html[data-th=dark] .ac b,html[data-th=dark] .nd b{color:#E8F1F6}
+  html[data-th=dark] .bar,html[data-th=dark] .ln{background:#1E3342}
+  html[data-th=dark] .cp,html[data-th=dark] .phb,html[data-th=dark] .chip{background:#17263B!important;color:#9ADFF4}
+  html[data-th=dark] .pl2,html[data-th=dark] .kv,html[data-th=dark] .rk{border-color:#203249}
+  html[data-th=dark] .lock{background:#17263B;border-color:#3A9BE0}
+  html[data-th=dark] .code input{background:#17263B}
+  html[data-th=dark] .cd{background:#10301F;color:#8FE3B4}
+  html[data-th=dark] .tg{background:#17263B;color:#9ADFF4}html[data-th=dark] .tg.p{background:#3A2F0F;color:#FFD866}
+  html[data-th=dark] a{color:#6FD3F0}
+  #tm{display:flex;align-items:center;gap:10px;width:calc(100% - 20px);margin:6px 10px 0;border:0;background:var(--soft);border-radius:13px;padding:11px 14px;font:700 13.5px inherit;font-family:inherit;color:var(--g1);cursor:pointer}
+  html[data-th=dark] #tm,html[data-th=dark] #mus{color:#9ADFF4}
+  html[data-th=dark] .ch b,html[data-th=dark] .dh b{color:#E8F1F6}html[data-th=dark] .ch span{color:#93A9B7}
 </style>
 </head>
 <body>
@@ -272,13 +324,19 @@
     <button class="mi" data-v="ball"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Ballarim</button>
     <button class="mi" data-v="toifa"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/></svg>Yutuqlarim</button>
     <button class="mi" data-v="ariza"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg>Balans va ariza</button>
+    <button class="mi" data-v="fikr"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.500h8M8 12.500h5"/></svg>Fikrlar</button>
     <button class="mi" data-v="dars"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>Bepul darslar</button>
     <button class="mi" data-v="kurs"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg>Kurslar</button>
     <button class="mi" data-v="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/></svg>Profilim</button>
     <button class="mi" data-v="savol"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h6"/></svg>Savol berish</button>
   </div>
+  <button id="mus"></button>
+  <button id="tm" class="mus2"></button>
   <div class="df"><button class="ch" id="chBtn"><div class="lg">A+</div><div><b id="chName">Attestatsiya Pro | Matematika</b><span id="chLink">@Attestatsiyakanali</span></div></button></div>
 </nav>
+<nav id="tb"><i></i></nav>
+<button id="mb" aria-label="Musiqa">♪</button>
+<button id="xb" aria-label="Yopish">✕</button>
 <main id="app"></main>
 
 <script>
@@ -312,7 +370,7 @@
   }
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function list(key){ var v = P.get(key) || ""; return v ? v.split("|").map(function(x){ return x.split("~"); }) : []; }
-  var TESTS = list("t"), KURS = list("k"), DARS = list("ds"), TAH = list("th"), ADM = P.get("ad") === "1";
+  var TESTS = list("t"), KURS = list("ks"), SA = P.get("sa") || "https://t.me/ATTpro_Admin", DARS = list("ds"), TAH = list("th"), ADM = P.get("ad") === "1", FK = list("fk");
   var D = {r: [], top: [], me: null, tp: [], pt: {t: 0, p: 0, h: []}, bl: null};
   try {
     var b64 = (P.get("d") || "").replace(/-/g, "+").replace(/_/g, "/");
@@ -361,6 +419,76 @@
   (function(){ var w = (NAME || "").trim().split(/\s+/); document.getElementById("hn1").textContent = w[0] || "Ustoz";
                document.getElementById("hn2").textContent = w.slice(1).join(" "); })();
   document.getElementById("hme").onclick = function(){ var b = document.querySelector('.mi[data-v="profil"]'); if (b) b.click(); };
+  /* ---------------- Fon musiqasi (past ovozda, o'zimiz hosil qiladigan sokin sado) ---------------- */
+  var MUS = (function(){
+    var ac = null, master = null, on = false, timer = null, step = 0, saved = "1";
+    try{ saved = localStorage.getItem("sari_mus") || "1"; }catch(e){}
+    var CH = [[261.63, 329.63, 392.0, 523.25], [220.0, 261.63, 329.63, 440.0], [174.61, 220.0, 261.63, 349.23], [196.0, 246.94, 293.66, 392.0]];
+    function chord(){
+      var t = ac.currentTime, c = CH[step++ % CH.length];
+      c.forEach(function(f, i){
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = i % 2 ? "sine" : "triangle"; o.frequency.value = f; o.detune.value = (i - 1.5) * 4;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.22, t + 2.5); g.gain.linearRampToValueAtTime(0, t + 9);
+        o.connect(g); g.connect(master); o.start(t); o.stop(t + 9.2);
+      });
+      var PN = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];            // sokin pentatonika — yumshoq qo'ng'iroqchalar
+      for (var k = 0; k < 3; k++){
+        var o2 = ac.createOscillator(), g2 = ac.createGain(), tt = t + 1 + k * 2 + Math.random() * 1.2;
+        o2.type = "sine"; o2.frequency.value = PN[Math.floor(Math.random() * PN.length)];
+        g2.gain.setValueAtTime(0.0001, tt); g2.gain.exponentialRampToValueAtTime(0.35, tt + 0.04); g2.gain.exponentialRampToValueAtTime(0.0001, tt + 3.2);
+        o2.connect(g2); g2.connect(master); o2.start(tt); o2.stop(tt + 3.4);
+      }
+    }
+    function sStart(){
+      if (on) return;
+      try{
+        if (!ac){ ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = 0.045;
+          var lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; master.connect(lp); lp.connect(ac.destination); }
+        if (ac.state === "suspended") ac.resume();
+        on = true; chord(); timer = setInterval(chord, 6500);
+      }catch(e){}
+      ui();
+    }
+    function sStop(){ on = false; clearInterval(timer); try{ if (master) master.gain.setTargetAtTime(0, ac.currentTime, .3); setTimeout(function(){ if (!on && ac) ac.suspend(); }, 800); }catch(e){} ui(); }
+
+    /* haqiqiy musiqa fayli (musiqa.mp3); topilmasa — o'zimiz hosil qilgan sado */
+    var au = null, fileOK = true;
+    try{ au = new Audio("musiqa.mp3"); au.loop = true; au.volume = 0.3; au.preload = "auto"; au.addEventListener("error", function(){ fileOK = false; if (fOn){ fOn = false; sStart(); } }); }catch(e){ fileOK = false; }
+    var fOn = false;
+    function start(){
+      if (!fileOK || !au){ return sStart(); }
+      fOn = true; on = true;
+      var pr = au.play(); if (pr && pr.catch) pr.catch(function(){ fileOK = false; fOn = false; on = false; sStart(); });
+      ui();
+    }
+    function stop(){ if (fOn){ fOn = false; on = false; try{ au.pause(); }catch(e){} ui(); } else sStop(); }
+    function ui(){
+      var b = document.getElementById("mus"); if (b) b.innerHTML = Y((on ? "🔊 Musiqa: yoqilgan" : "🔇 Musiqa: o‘chirilgan"));
+      var m = document.getElementById("mb"); if (m){ m.classList.toggle("on", on); m.innerHTML = on ? "♪" : '<s>♪</s>'; m.title = on ? "Musiqani o‘chirish" : "Musiqani yoqish"; }
+    }
+    function toggle(){ if (on){ saved = "0"; stop(); } else { saved = "1"; try{ if (master) master.gain.setTargetAtTime(0.045, ac.currentTime, .3); }catch(e){} start(); } try{ localStorage.setItem("sari_mus", saved); }catch(e){} }
+    document.getElementById("mus").onclick = toggle;
+    document.getElementById("mb").onclick = function(e){ e.stopPropagation(); toggle(); };
+    function first(){ document.removeEventListener("pointerdown", first); if (saved === "1") start(); }
+    document.addEventListener("pointerdown", first);
+    document.addEventListener("visibilitychange", function(){ if (fOn && au){ if (document.hidden) au.pause(); else au.play().catch(function(){}); return; } if (!ac) return; if (document.hidden) ac.suspend(); else if (on) ac.resume(); });
+    ui();
+    return {toggle: toggle};
+  })();
+  /* ---------------- Kunduzgi / tungi rejim ---------------- */
+  (function(){
+    var h = document.documentElement, mode = "";
+    try{ mode = localStorage.getItem("app_theme") || ""; }catch(e){}
+    if (!mode){ try{ mode = (tg && tg.colorScheme === "dark") ? "dark" : "light"; }catch(e){ mode = "light"; } }
+    function apply(){
+      h.setAttribute("data-th", mode);
+      var b = document.getElementById("tm"); if (b) b.textContent = Y(mode === "dark" ? "☀️ Kunduzgi rejimga o‘tish" : "🌙 Tungi rejimga o‘tish");
+      try{ if (tg){ tg.setBackgroundColor(mode === "dark" ? "#0B1220" : "#EDF4FC"); tg.setHeaderColor(mode === "dark" ? "#0B1620" : "#0E1B3D"); } }catch(e){}
+    }
+    document.getElementById("tm").onclick = function(){ mode = mode === "dark" ? "light" : "dark"; try{ localStorage.setItem("app_theme", mode); }catch(e){} apply(); };
+    apply();
+  })();
   document.getElementById("chName").textContent = KN;
   document.getElementById("chLink").textContent = KL;
   document.getElementById("hsub").textContent = "Matematika · ustozlar uchun";
@@ -395,8 +523,26 @@
     var n = app.cloneNode(false); n.innerHTML = Y(html); app.parentNode.replaceChild(n, app); app = n;
     window.scrollTo(0, 0);
   }
+  var CUR = "mock", xb = document.getElementById("xb"), tb = document.getElementById("tb");
+  var TABS = [["mock", "Mock"], ["natija", "Natija"], ["toifa", "Yutuq"], ["fikr", "Fikrlar"], ["profil", "Profil"]];
+  TABS.forEach(function(t){
+    var src = dr.querySelector('.mi[data-v="' + t[0] + '"]'), b = document.createElement("button");
+    b.dataset.v = t[0]; b.innerHTML = (src ? src.querySelector("svg").outerHTML : "") + "<span>" + t[1] + "</span>";
+    b.onclick = function(){ show(t[0]); }; tb.appendChild(b);
+  });
+  function moveInd(v){
+    var ind = tb.querySelector("i"), el = tb.querySelector('button[data-v="' + v + '"]');
+    if (!el){ ind.style.opacity = 0; return; }
+    ind.style.opacity = 1; ind.style.width = el.offsetWidth + "px"; ind.style.transform = "translateX(" + (el.offsetLeft - 6) + "px)";
+  }
+  window.addEventListener("resize", function(){ moveInd(CUR); });
+  xb.onclick = function(){ show("mock"); };
   function show(v){
+    CUR = v; xb.classList.toggle("on", v !== "mock");
+    Array.prototype.forEach.call(tb.querySelectorAll("button"), function(b){ b.classList.toggle("on", b.dataset.v === v); });
+    moveInd(v);
     Array.prototype.forEach.call(dr.querySelectorAll(".mi"), function(b){ b.classList.toggle("on", b.dataset.v === v); });
+    if (v === "fikr") return fikr();
     if (v === "profil") return profil();
     if (v === "kurs") return kurs();
     if (v === "dars") return dars();
@@ -513,19 +659,54 @@
     o.querySelector("#yt").onclick = function(){ openUrl("https://youtu.be/" + d[1]); };
   }
 
-  function kurs(){
-    var h = '<h2>🎓 Kurslar</h2><p class="sub">Attestatsiyaga tayyorlov kurslari</p>';
-    if (!KURS.length) h += '<div class="card empty"><div>📚</div>Kurslar tez orada qo‘shiladi.</div>';
-    KURS.forEach(function(k, i){
-      h += '<div class="card acc"><div class="t">' + esc(k[0] || "") + '</div>' +
-           (k[1] ? '<div class="m">' + esc(k[1]) + '</div>' : "") +
-           (k[2] ? '<button class="btn ghost" data-u="' + i + '">Batafsil</button>' : "") + '</div>';
+  /* ---------------- Fikrlar ---------------- */
+  var FR = 5;
+  function stars(n){ var o = ""; for (var i = 1; i <= 5; i++) o += i <= n ? "★" : "☆"; return o; }
+  function fikr(){
+    var avg = FK.length ? Math.round(FK.reduce(function(a, x){ return a + (+x[2] || 0); }, 0) / FK.length * 10) / 10 : 0;
+    var h = '<h2>💬 Fikrlar</h2><p class="sub">Kanal, ustoz yoki ilova haqida fikringizni qoldiring — hamma ko‘radi</p>';
+    if (FK.length) h += '<div class="hero" style="padding:14px 18px"><small>O‘rtacha baho</small><h3 style="font-size:30px;margin:2px 0 0">' + avg + ' <span style="font-size:18px;color:#FFD866">' + stars(Math.round(avg)) + '</span></h3><small>' + FK.length + ' ta fikr</small></div>';
+    h += '<div class="card"><div class="t">✍️ Fikringizni yozing</div><div class="starp" id="sp">' +
+         [1, 2, 3, 4, 5].map(function(i){ return '<b data-s="' + i + '" class="' + (i <= FR ? "on" : "") + '">★</b>'; }).join("") + '</div>' +
+         '<textarea id="ft" maxlength="300" rows="3" placeholder="Masalan: ustozning darslari juda tushunarli, testlar foydali bo‘ldi…"></textarea>' +
+         '<div class="m" id="fc" style="text-align:right">0 / 300</div><button class="btn" id="fs">📤 Yuborish</button></div>';
+    if (!FK.length) h += '<div class="card empty"><div>💬</div>Hali fikr yo‘q. Birinchi bo‘lib yozing!</div>';
+    FK.forEach(function(x, i){
+      h += '<div class="card acc"><div class="row"><div class="t">' + esc(x[1]) + '</div><span style="color:#E0A100;font-size:15px;letter-spacing:1px">' + stars(+x[2]) + '</span></div>' +
+           '<div class="m" style="margin:6px 0 4px;line-height:1.55;color:var(--ink)">' + esc(x[4]) + '</div><div class="m">' + esc(x[3]) + '</div>' +
+           ((x[5] === "1" || ADM) ? '<button class="lnk" data-fx="' + i + '" style="color:var(--red);margin:4px 0 0;padding:4px 0;width:auto">🗑 O‘chirish</button>' : '') + '</div>';
     });
     render(h);
-    Array.prototype.forEach.call(app.querySelectorAll("button[data-u]"), function(b){
-      b.onclick = function(){ openUrl(KURS[+b.dataset.u][2]); };
+    var sp = document.getElementById("sp"), ft = document.getElementById("ft");
+    Array.prototype.forEach.call(sp.children, function(b){ b.onclick = function(){ FR = +b.dataset.s; Array.prototype.forEach.call(sp.children, function(c){ c.classList.toggle("on", +c.dataset.s <= FR); }); }; });
+    ft.oninput = function(){ document.getElementById("fc").textContent = ft.value.length + " / 300"; };
+    document.getElementById("fs").onclick = function(){ var v = ft.value.trim(); if (v.length < 5){ note("Fikringizni biroz batafsil yozing (kamida 5 ta belgi)."); return; } send({ a: "fikr", v: v, r: FR }); };
+    Array.prototype.forEach.call(app.querySelectorAll("[data-fx]"), function(b){
+      b.onclick = function(){ var x = FK[+b.dataset.fx]; ask("🗑 Fikrni o‘chirasizmi?", esc(x[4].slice(0, 80)), "O‘chirish", "Bekor qilish", function(){ send({ a: "fikr_del", id: +x[0] }); }); };
     });
   }
+
+  function kurs(){
+    var h = '<h2>🎓 Kurslar</h2><p class="sub">Onlayn va offline kurslarimiz</p>';
+    if (ADM) h += '<button class="btn" id="ka2">➕ Kurs qo‘shish</button><div style="height:12px"></div>';
+    if (!KURS.length) h += '<div class="card empty"><div>📚</div>Kurslar tez orada qo‘shiladi.</div>';
+    KURS.forEach(function(k, i){
+      h += '<div class="card acc"><div class="t">' + esc(k[0] || "") + '</div>' + (k[1] ? '<div class="m" style="margin-top:5px;line-height:1.55">' + esc(k[1]) + '</div>' : "") +
+           (k[2] ? '<span class="pr">💰 ' + esc(k[2]) + '</span>' : "") +
+           (k[3] ? '<button class="btn ghost" data-u="' + i + '">Batafsil</button>' : "") +
+           (ADM ? '<div class="two"><button class="btn ghost" data-ke="' + i + '">✏️ Tahrirlash</button><button class="btn ghost" data-kx="' + i + '" style="color:var(--red);border-color:var(--red)">🗑 O‘chirish</button></div>' : "") + '</div>';
+    });
+    h += '<div class="m" style="margin-top:12px;text-align:center">Savol bo‘lsa yozing:<br><a href="' + esc(SA) + '" id="ksa" style="color:#1F7FD0;font-weight:700">' + esc(SA.replace(/^https?:\/\/(t\.me\/)?/, "@")) + '</a></div>';
+    render(h);
+    Array.prototype.forEach.call(app.querySelectorAll("[data-u]"), function(b){ b.onclick = function(){ openUrl(KURS[+b.dataset.u][3]); }; });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-ke]"), function(b){ b.onclick = function(){ send({ a: "kurs_edit", i: +b.dataset.ke }); }; });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-kx]"), function(b){
+      b.onclick = function(){ var i = +b.dataset.kx; ask("🗑 Kursni o‘chirasizmi?", esc(KURS[i][0]), "O‘chirish", "Bekor qilish", function(){ send({ a: "kurs_del", i: i }); }); };
+    });
+    var ka = document.getElementById("ka2"); if (ka) ka.onclick = function(){ send({ a: "kurs_add" }); };
+    document.getElementById("ksa").onclick = function(e){ e.preventDefault(); openUrl(SA); };
+  }
+
 
 
   /* ---------------- Natijalarim ---------------- */
