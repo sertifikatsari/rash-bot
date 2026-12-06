@@ -266,6 +266,7 @@
   <div class="dh"><div class="ava" id="dAva">A</div><b id="dName">—</b><span id="dPhone"></span></div>
   <div class="dm">
     <button class="mi" data-v="mock"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg>Mock testlar</button>
+    <button class="mi" data-v="tahlil"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>Mock tahlillari</button>
     <button class="mi" data-v="natija"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Natijalarim</button>
     <button class="mi" data-v="rating"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 21h8M10 17h4"/></svg>Reyting</button>
     <button class="mi" data-v="ball"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Ballarim</button>
@@ -364,6 +365,13 @@
   document.getElementById("chLink").textContent = KL;
   document.getElementById("hsub").textContent = "Matematika · ustozlar uchun";
 
+  document.addEventListener("click", function(e){
+    var c = e.target.closest && e.target.closest(".cp"); if (!c) return;
+    var v = c.getAttribute("data-cp");
+    function ok(){ note("Nusxa olindi: " + v); }
+    try{ navigator.clipboard.writeText(v).then(ok, fb); }catch(x){ fb(); }
+    function fb(){ var t = document.createElement("textarea"); t.value = v; document.body.appendChild(t); t.select(); try{ document.execCommand("copy"); ok(); }catch(x){} t.remove(); }
+  });
   function note(t){ t = Y(t); try{ if (tg && tg.showAlert) return tg.showAlert(t); }catch(e){} alert(t); }
   function send(obj){
     if (tg && tg.initDataUnsafe && tg.initDataUnsafe.query_id){ note("Bu tugma ishlashi uchun ilovani botdagi pastki «📱 Attestatsiya ilovasi» tugmasi orqali oching."); return; }
@@ -392,6 +400,7 @@
     if (v === "profil") return profil();
     if (v === "kurs") return kurs();
     if (v === "dars") return dars();
+    if (v === "tahlil") return tahlil();
     if (v === "natija") return natija();
     if (v === "rating") return rating();
     if (v === "savol") return savol();
@@ -445,21 +454,10 @@
               '<div style="display:flex;gap:8px;margin-top:6px"><button class="btn gold" data-pp="' + i + '" style="flex:1">💎 Pullik ishtirok</button>' +
               '<button class="btn" data-pf="' + i + '" style="flex:1">🆓 Bepul ishtirok</button></div>') + '</div>';
     });
-    if (TAH.length || ADM){
-      h += '<h2>🎬 Mock test tahlillari</h2><p class="sub">Test tugagach video tahlilni ko‘ring</p>';
-      TAH.forEach(function(d, i){
-        h += '<div class="card acc dr" data-th="' + i + '" style="cursor:pointer;padding:11px 14px"><div class="row"><div style="display:flex;gap:11px;align-items:center;min-width:0"><div class="pl">▶</div><div class="t" style="min-width:0">' + esc(d[0] || "") + '</div></div>' +
-             (ADM ? '<button class="lnk" data-tx="' + i + '" style="width:auto;padding:4px 8px;margin:0;color:var(--red)">🗑</button>' : '') + '</div></div>';
-      });
-      if (ADM) h += '<button class="btn ghost" id="ta">➕ Tahlil videosi qo‘shish</button>';
-    }
+    if (TAH.length || ADM) h += '<div class="card acc" id="thl" style="cursor:pointer;display:flex;align-items:center;gap:11px;padding:12px 14px"><div class="pl">▶</div><div style="flex:1"><div class="t">🎬 Mock test tahlillari</div><div class="m">' + (TAH.length ? TAH.length + ' ta video tahlil' : 'Tez orada qo‘shiladi') + '</div></div><div style="color:#1F7FD0;font-size:20px">›</div></div>';
     h += '<button class="lnk" id="rf">🔄 Ro‘yxatni yangilash</button>';
     render(h);
-    Array.prototype.forEach.call(app.querySelectorAll("[data-th]"), function(c){ c.onclick = function(){ player(TAH[+c.dataset.th]); }; });
-    Array.prototype.forEach.call(app.querySelectorAll("[data-tx]"), function(b){
-      b.onclick = function(e){ e.stopPropagation(); var i = +b.dataset.tx; ask("🗑 Tahlilni o‘chirasizmi?", esc(TAH[i][0]), "O‘chirish", "Bekor qilish", function(){ send({ a: "th_del", i: i }); }); };
-    });
-    var ta = document.getElementById("ta"); if (ta) ta.onclick = function(){ send({ a: "th_add" }); };
+    var thl = document.getElementById("thl"); if (thl) thl.onclick = function(){ show("tahlil"); };
     var arb = document.getElementById("ar"); if (arb) arb.onclick = ariza;
     Array.prototype.forEach.call(app.querySelectorAll("button[data-pp]"), function(b){ b.onclick = function(){ pickPaid(TESTS[+b.dataset.pp]); }; });
     Array.prototype.forEach.call(app.querySelectorAll("button[data-up]"), function(b){ b.onclick = function(){
@@ -472,6 +470,21 @@
     tickAll();
   }
 
+  function tahlil(){
+    var h = '<h2>🎬 Mock test tahlillari</h2><p class="sub">Test tugagach video tahlilni ko‘ring — video shu yerning o‘zida ochiladi</p>';
+    if (ADM) h += '<button class="btn" id="ta">➕ Tahlil videosi qo‘shish</button><div style="height:12px"></div>';
+    if (!TAH.length) h += '<div class="card empty"><div>🎬</div>Tahlil videolari tez orada qo‘shiladi.</div>';
+    TAH.forEach(function(d, i){
+      h += '<div class="card acc dr" data-th="' + i + '" style="cursor:pointer;padding:11px 14px"><div class="row"><div style="display:flex;gap:11px;align-items:center;min-width:0"><div class="pl">▶</div><div class="t" style="min-width:0">' + esc(d[0] || "") + '</div></div>' +
+           (ADM ? '<button class="lnk" data-tx="' + i + '" style="width:auto;padding:4px 8px;margin:0;color:var(--red)">🗑</button>' : '') + '</div></div>';
+    });
+    render(h);
+    Array.prototype.forEach.call(app.querySelectorAll("[data-th]"), function(c){ c.onclick = function(){ player(TAH[+c.dataset.th]); }; });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-tx]"), function(b){
+      b.onclick = function(e){ e.stopPropagation(); var i = +b.dataset.tx; ask("🗑 Tahlilni o‘chirasizmi?", esc(TAH[i][0]), "O‘chirish", "Bekor qilish", function(){ send({ a: "th_del", i: i }); }); };
+    });
+    var ta = document.getElementById("ta"); if (ta) ta.onclick = function(){ send({ a: "th_add" }); };
+  }
   function dars(){
     var h = '<h2>🎬 Bepul darslar</h2><p class="sub">Mavzuni tanlang — video dars shu yerning o‘zida ochiladi</p>';
     if (ADM) h += '<button class="btn" id="da">➕ Dars qo‘shish</button><div style="height:12px"></div>';
@@ -522,7 +535,7 @@
     var h = '<h2>💎 Balans va ariza</h2><p class="sub">Pullik ishtirok uchun ruxsat (kredit)</p>' +
       '<div class="hero"><small>Balansingiz</small><h3 style="font-size:34px;margin:2px 0 6px">' + CR + ' <span style="font-size:15px;font-weight:700">ta ruxsat</span></h3><small>1 ruxsat = 1 ta testda pullik ishtirok</small></div>' +
       '<div class="card"><div class="t">Qanday ariza beriladi?</div><div class="m" style="line-height:1.7;margin-top:6px">' +
-      '1️⃣ ' + (PRICE ? '<b>' + som(PRICE) + '</b> ni' : 'To‘lov summasini') + ' kartaga o‘tkazing' + (KT ? ':<br><b style="font-size:15px;letter-spacing:.5px">' + esc(KT) + '</b>' + (KE ? '<br>' + esc(KE) : "") : "") + '<br>' +
+      '1️⃣ ' + (PRICE ? '<b>' + som(PRICE) + '</b> ni' : 'To‘lov summasini') + ' kartaga o‘tkazing' + (KT ? ':<br><b class="cp" data-cp="' + esc(KT) + '" style="font-size:15px;letter-spacing:.5px;cursor:pointer;background:#E3EEFA;padding:3px 9px;border-radius:8px;display:inline-block">' + esc(KT) + ' 📋</b>' + (KE ? '<br>' + esc(KE) : "") : "") + '<br>' +
       '2️⃣ «Chekni yuborish» tugmasini bosing — bot chatiga o‘tasiz, to‘lov izohiga yoziladigan kod beriladi<br>' +
       '3️⃣ Chekni (skrinshot yoki PDF) botga yuboring<br>' +
       '4️⃣ Admin tekshirib tasdiqlagach balansingizga <b>1 ruxsat</b> yoziladi va sizga xabar keladi</div></div>' +
