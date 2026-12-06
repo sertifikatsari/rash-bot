@@ -132,6 +132,12 @@
   .ctr{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,var(--p2),var(--p))!important;color:#fff}.ctr img{width:62px;height:62px;border-radius:18px;background:#fff;padding:4px}
   .socs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.socs .btn{margin:0;height:46px;font-size:14px}
   .crs .ce{width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:26px;background:linear-gradient(145deg,rgba(59,130,246,.18),rgba(2,57,138,.08));flex:none}
+  .tav{background:linear-gradient(145deg,#3B82F6,#02398A)!important;color:#fff!important;border:0!important}
+  .tcd{cursor:pointer}.tph{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+  .tpk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}.tpk>div{background:var(--glass2);border:1px solid var(--gb);border-radius:14px;padding:9px 4px;text-align:center}.tpk b{display:block;font-size:13.5px;font-weight:900}.tpk small{font-size:10.5px;color:var(--mut)}
+  .tps{margin-top:14px}.tpt{font-weight:900;font-size:14.5px;margin-bottom:6px}.tpx{font-size:13.5px;line-height:1.5;margin-top:4px}
+  .tpl{list-style:none;margin:0;padding:0}.tpl li{display:flex;gap:8px;font-size:13.5px;line-height:1.45;padding:5px 0;border-bottom:1px solid var(--gb)}.tpl li span{color:var(--ok);font-weight:900}
+  .ckl{display:flex!important;align-items:center;gap:8px;margin-top:12px}.ckl input{width:20px!important;height:20px!important;margin:0!important}
   /* ================= LIQUID GLASS ================= */
   :root{--glass:rgba(255,255,255,.56);--glass2:rgba(255,255,255,.34);--gb:rgba(255,255,255,.78);--blur:saturate(180%) blur(24px);--ez:cubic-bezier(.22,1,.36,1);--spr:cubic-bezier(.34,1.56,.64,1)}
   html[data-th=dark]{--glass:rgba(20,34,66,.52);--glass2:rgba(20,34,66,.32);--gb:rgba(255,255,255,.10)}
@@ -360,29 +366,31 @@
     coin: '<circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.6-.9-1.7-1.3-2.8-1.3-1.6 0-2.8.8-2.8 2.1 0 3 5.8 1.5 5.8 4.3 0 1.3-1.3 2.2-3 2.2-1.2 0-2.4-.5-3-1.5M12 6v1.9M12 16.5v1.5"/>'
   };
   function svg(n){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (I[n] || "") + '</svg>'; }
-  var TABI = {dash: "home", students: "stu", teachers: "tch", groups: "grp", fin: "pay", today: "cal", msg: "mail", home: "home", att: "chk", pay: "pay", prof: "user", center: "school"};
+  var TABI = {dash: "home", students: "stu", teachers: "tch", groups: "grp", fin: "pay", today: "cal", msg: "mail", home: "home", att: "chk", pay: "pay", prof: "user", center: "school", anketa: "user"};
   var TABS = {
     admin: [["dash", "🏠", "Bosh"], ["students", "🎓", "O‘quvchilar"], ["teachers", "👨‍🏫", "Ustozlar"], ["groups", "👥", "Guruhlar"], ["fin", "💰", "To‘lovlar"]],
     teacher: [["today", "📅", "Bugun"], ["groups", "👥", "Guruhlar"], ["students", "🎓", "O‘quvchilar"], ["msg", "✉️", "Xabar"]],
     student: [["home", "🏠", "Bosh"], ["att", "✅", "Davomat"], ["pay", "💳", "To‘lov"], ["center", "🏫", "Markaz"], ["prof", "👤", "Profil"]],
+    applicant: [["anketa", "📋", "Anketa"]],
     parent: [["home", "🏠", "Bosh"], ["att", "✅", "Davomat"], ["pay", "💳", "To‘lov"], ["center", "🏫", "Markaz"], ["prof", "👤", "Profil"]]
   };
-  function setRole(r){ ROLE = r; $("hsub").textContent = {admin: "Administrator", teacher: "Ustoz", student: "O‘quvchi", parent: "Ota-ona"}[r] || "O‘quv markazi";
+  function setRole(r){ ROLE = r; $("hsub").textContent = {admin: "Administrator", teacher: "Ustoz", student: "O‘quvchi", parent: "Ota-ona", applicant: "Ustozlik arizasi"}[r] || "O‘quv markazi";
     tb.innerHTML = '<i class="ind"></i>' + (TABS[r] || []).map(function(t){ return '<button data-t="' + t[0] + '">' + svg(TABI[t[0]]) + t[2] + '</button>'; }).join("");
     Array.prototype.forEach.call(tb.querySelectorAll("button"), function(b){ b.onclick = function(){ hap(); tab(b.dataset.t); }; }); }
   function moveInd(){ var b = tb.querySelector("button.on"), ind = tb.querySelector(".ind"); if (!b || !ind) return; ind.style.width = b.offsetWidth + "px"; ind.style.transform = "translateX(" + b.offsetLeft + "px)"; }
   window.addEventListener("resize", moveInd);
   function tab(t){ TAB = t; STACK = []; Array.prototype.forEach.call(tb.querySelectorAll("button"), function(b){ b.classList.toggle("on", b.dataset.t === t); }); moveInd();
-    var f = {dash: vDash, groups: vGroups, students: vStudents, fin: vFin, more: vMore, teachers: vTeachers, today: vToday, msg: function(){ vMsg(); }, home: vHome, att: vAtt, pay: vPay, prof: vProf, center: function(){ vCenter(); }}[t];
+    var f = {dash: vDash, groups: vGroups, students: vStudents, fin: vFin, more: vMore, teachers: vTeachers, today: vToday, msg: function(){ vMsg(); }, home: vHome, att: vAtt, pay: vPay, prof: vProf, center: function(){ vCenter(); }, anketa: vAnketa}[t];
     if (f) go(f); }
   /* --- menyu (☰) --- */
   $("mb").onclick = function(){
     var d = $("dr"), r = (ME && ME.roles) || [], h = '<div class="row" style="margin-bottom:14px"><img src="zamin_logo.png" style="width:52px;height:52px"><div><b>' + esc(ME && ME.name || "") + '</b><div class="sub" style="margin:0">ZAMIN education</div></div></div>';
     if (r.length > 1) h += '<div class="sub" style="margin:6px 4px">Rolni almashtirish</div>' + r.map(function(x){ return '<button class="mi' + (x === ROLE ? " on" : "") + '" data-r="' + x + '"><span>' + {admin: "🛠", teacher: "👨‍🏫", student: "🎓", parent: "👨‍👩‍👦"}[x] + '</span>' + {admin: "Administrator", teacher: "Ustoz", student: "O‘quvchi", parent: "Ota-ona"}[x] + '</button>'; }).join("");
-    h += '<div class="sub" style="margin:14px 4px 6px">Sozlamalar</div>' + ((r.indexOf("admin") >= 0 || r.indexOf("teacher") >= 0) ? '<button class="mi" id="mlk"><span>🔐</span>Ilova qulfi' + (ME.lock ? ' <small style="color:var(--ok)">· yoqilgan</small>' : '') + '</button>' : '') + '<button class="mi" id="mth"><span>' + (theme() === "dark" ? "☀️" : "🌙") + '</span>' + (theme() === "dark" ? "Kunduzgi rejim" : "Tungi rejim") + '</button>' +
+    h += '<div class="sub" style="margin:14px 4px 6px">Sozlamalar</div>' + ((r.indexOf("teacher") >= 0 || r.indexOf("applicant") >= 0) ? '<button class="mi" id="mpf"><span>📋</span>Mening anketam</button>' : '') + ((r.indexOf("admin") >= 0 || r.indexOf("teacher") >= 0) ? '<button class="mi" id="mlk"><span>🔐</span>Ilova qulfi' + (ME.lock ? ' <small style="color:var(--ok)">· yoqilgan</small>' : '') + '</button>' : '') + '<button class="mi" id="mth"><span>' + (theme() === "dark" ? "☀️" : "🌙") + '</span>' + (theme() === "dark" ? "Kunduzgi rejim" : "Tungi rejim") + '</button>' +
          (CA ? '<button class="mi" id="mca"><span>💬</span>Ma’muriyat bilan bog‘lanish</button>' : "") + '<button class="mi" id="mcl"><span>✕</span>Yopish</button>';
     $("drm").innerHTML = h; d.classList.add("on");
     if ($("mlk")) $("mlk").onclick = function(){ d.classList.remove("on"); lockSheet(); };
+    if ($("mpf")) $("mpf").onclick = function(){ d.classList.remove("on"); myProf(); };
     d.onclick = function(e){ if (e.target === d) d.classList.remove("on"); };
     Array.prototype.forEach.call(d.querySelectorAll("[data-r]"), function(b){ b.onclick = function(){ d.classList.remove("on"); setRole(b.dataset.r); tab(TABS[b.dataset.r][0][0]); }; });
     $("mth").onclick = function(){ theme(theme() === "dark" ? "light" : "dark"); d.classList.remove("on"); };
@@ -720,8 +728,8 @@
     load("teachers", {}, function(d){
       var pend = d.list.filter(function(t){ return t.st === "pending"; }), act2 = d.list.filter(function(t){ return t.st === "ok"; });
       var h = '<div class="row"><div class="sp"><h2>👨‍🏫 Ustozlar</h2><p class="sub">' + act2.length + ' ta faol ustoz</p></div><button class="btn sm" id="tadd">＋ Qo‘shish</button></div>';
-      if (pend.length) h += '<h3>⏳ Arizalar</h3>' + pend.map(function(t){ return '<div class="card"><div class="row"><div class="av">' + esc(ini(t.name)) + '</div><div class="sp"><div class="nm" style="font-weight:800">' + esc(t.name) + '</div><div style="font-size:12.5px;color:var(--mut)">' + esc(t.fan || "") + (t.ph ? ' · <a class="tel" href="tel:' + esc(t.ph) + '">' + esc(t.ph) + '</a>' : "") + '</div></div></div><div class="two"><button class="btn sm ok" data-to="' + t.uid + '">✓ Qabul qilish</button><button class="btn sm red" data-tn="' + t.uid + '">✕ Rad etish</button></div></div>'; }).join("");
-      h += act2.length ? '<div class="card">' + act2.map(function(t){ return '<div class="li" data-t="' + t.uid + '"><div class="av">' + esc(ini(t.name)) + '</div><div class="sp"><div class="nm">' + esc(t.name) + (t.tg ? "" : ' <span class="bd wr">TG ulanmagan</span>') + '</div><div class="ds">' + esc(t.fan || "Fan ko‘rsatilmagan") + ' · ' + t.groups.length + ' guruh · ' + t.n + ' o‘quvchi</div><div class="ds">Maosh: <b class="mn">' + money(t.sum) + ' so‘m</b></div></div><button class="btn sm gh" data-tm="' + t.uid + '" style="width:40px;padding:0;font-size:20px;line-height:1">⋯</button></div>'; }).join("") + '</div><p class="sub">Ustoz ustiga bosing — guruhlari, o‘quvchilari va ketganlar ko‘rinadi. «⋯» — tahrirlash, ishdan chiqarish.</p>'
+      if (pend.length) h += '<h3>⏳ Arizalar</h3>' + pend.map(function(t){ return '<div class="card"><div class="row"><div class="av">' + esc(ini(t.name)) + '</div><div class="sp"><div class="nm" style="font-weight:800">' + esc(t.name) + '</div><div style="font-size:12.5px;color:var(--mut)">' + esc(t.fan || "") + (t.ph ? ' · <a class="tel" href="tel:' + esc(t.ph) + '">' + esc(t.ph) + '</a>' : "") + '</div></div></div><button class="btn sm gh" data-tpa="' + t.uid + '" style="margin-top:8px">📋 Anketasini ko‘rish' + (t.score ? ' · ' + t.score + '%' : ' (to‘ldirilmagan)') + '</button><div class="two"><button class="btn sm ok" data-to="' + t.uid + '">✓ Qabul qilish</button><button class="btn sm red" data-tn="' + t.uid + '">✕ Rad etish</button></div></div>'; }).join("");
+      h += act2.length ? '<div class="card">' + act2.map(function(t){ return '<div class="li" data-t="' + t.uid + '"><div class="av">' + esc(ini(t.name)) + '</div><div class="sp"><div class="nm">' + esc(t.name) + (t.tg ? "" : ' <span class="bd wr">TG ulanmagan</span>') + '</div><div class="ds">' + esc(t.fan || "Fan ko‘rsatilmagan") + ' · ' + t.groups.length + ' guruh · ' + t.n + ' o‘quvchi</div><div class="ds">Maosh: <b class="mn">' + money(t.sum) + ' so‘m</b> · 📋 ' + (t.score || 0) + '%</div></div><button class="btn sm gh" data-tm="' + t.uid + '" style="width:40px;padding:0;font-size:20px;line-height:1">⋯</button></div>'; }).join("") + '</div><p class="sub">Ustoz ustiga bosing — guruhlari, o‘quvchilari va ketganlar ko‘rinadi. «⋯» — tahrirlash, ishdan chiqarish.</p>'
         : '<div class="card empty"><div>👨‍🏫</div>Hali ustoz yo‘q.<br>«＋ Qo‘shish» tugmasi bilan qo‘shing.</div>';
       h += '<div class="card"><div class="kv"><span>Standart foiz (maosh)</span><b>' + d.def + '% <button class="btn sm gh" id="tdef" style="margin-left:6px;height:30px">O‘zgartirish</button></b></div>' +
         (d.link ? '<div class="row" style="margin-top:8px"><div class="sp"><div class="nm" style="font-weight:700;font-size:13.5px">🔗 Ustozlik arizasi havolasi</div><div style="font-size:11.5px;color:var(--mut);word-break:break-all">' + esc(d.link) + '</div></div><button class="btn sm" id="tl">Nusxa</button></div>' : '') + '</div>';
@@ -739,6 +747,7 @@
       if ($("tl")) $("tl").onclick = function(){ copy(d.link); };
       $("tdef").onclick = function(){ pctForm("def", d.def, vTeachers); };
       on("[data-t]", function(b){ go(function(){ vTeacher(+b.dataset.t); }); });
+      on("[data-tpa]", function(b){ var t = d.list.filter(function(x){ return x.uid === +b.dataset.tpa; })[0]; tProfile(t); });
       on("[data-to]", function(b){ act({a: "tch_ok", uid: +b.dataset.to}, function(){ vTeachers(); }); });
       on("[data-tn]", function(b){ confirmBox("Arizani rad etasizmi?", "", "Rad etish", function(){ act({a: "tch_no", uid: +b.dataset.tn}, function(){ vTeachers(); }); }); });
     });
@@ -776,6 +785,9 @@
         '<div class="row" style="gap:8px;margin-top:10px">' + [["Guruh", t.groups.length], ["O‘quvchi", t.n], ["Ketgan", t.left || 0], ["Davomat", t.att == null ? "—" : t.att + "%"]].map(function(x){ return '<div class="sp" style="background:rgba(255,255,255,.14);border-radius:12px;padding:8px 10px"><small style="opacity:.8">' + x[0] + '</small><div style="font-size:18px;font-weight:900">' + x[1] + '</div></div>'; }).join("") + '</div></div>';
       if (!t.tg && t.claim) h += '<div class="card" style="border-color:#FCD34D;background:var(--wrb)"><div class="row"><div class="sp"><div class="nm" style="font-weight:800">📲 Telegram ulanmagan</div><div style="font-size:12.5px;color:var(--mut)">Havolani ustozga yuboring — bossa, ilovada guruhlarini boshqaradi</div></div><button class="btn sm" id="tcl">Nusxa</button></div></div>';
       h += '<div class="two"><button class="btn gh" id="ted">✏️ Tahrirlash</button><button class="btn gh" id="tgr">👥 Guruhlari</button></div>';
+      h += '<h3>📋 Anketa</h3><div class="card"><div class="kv"><span>To‘ldirilgan</span><b>' + (t.score || 0) + '%</b></div><div class="bar" style="margin:0 0 8px"><i style="width:' + (t.score || 0) + '%"></i></div>' +
+        (t.prof && t.prof.toifa ? '<div class="abg"><span class="bd n">' + esc(t.prof.toifa) + '</span>' + (t.prof.first ? '<span class="bd n">🌱 birinchi ish joyi</span>' : '<span class="bd n">💼 ' + (t.prof.exp || 0) + ' yil</span>') + (t.prof.certs || []).map(function(c){ return '<span class="bd ok">🏅 ' + esc(c) + '</span>'; }).join("") + '</div>' : '<p class="sub" style="margin:0 0 8px">Ustoz hali anketani to‘ldirmagan.</p>') +
+        '<div class="two"><button class="btn sm gh" id="tpv">👁 Ko‘rish</button><button class="btn sm gh" id="tpe">✏️ Tahrirlash</button></div></div>';
       h += '<h3>💰 Maosh</h3><div class="card"><div class="kv"><span>Foiz</span><b>' + t.pct + '% <button class="btn sm gh" id="tpc" style="margin-left:6px;height:30px">O‘zgartirish</button></b></div>' +
         '<div class="kv"><span>Shu oy (tushum ' + money(t.now.got) + ')</span><b class="mn">' + money(t.now.sum) + ' so‘m</b></div><div class="kv"><span>O‘tgan oy (tushum ' + money(t.prev.got) + ')</span><b class="mn">' + money(t.prev.sum) + ' so‘m</b></div></div>';
       h += '<h3>👥 ' + esc(t.fan || "") + ' guruhlari · ' + t.groups.length + ' ta</h3>' + (t.groups.length ? t.groups.map(function(g){ var p = g.exp ? Math.min(100, Math.round(100 * g.inc / g.exp)) : 0;
@@ -787,6 +799,8 @@
       render(h);
       if ($("tcl")) $("tcl").onclick = function(){ copy(t.claim); };
       $("ted").onclick = function(){ tchForm(t); };
+      $("tpv").onclick = function(){ tProfile(t); };
+      $("tpe").onclick = function(){ profForm(t.uid, t, function(){ vTeacher(tu); }); };
       if ($("tunl")) $("tunl").onclick = function(){ confirmBox("Ustoz qulfi o‘chirilsinmi?", "Ustoz ilovaga qulfsiz kiradi va xohlasa yangisini o‘rnatadi.", "O‘chirish", function(){ act({a: "lock_reset_for", uid: t.uid}, function(){ vTeacher(tu); }); }); };
       $("tpc").onclick = function(){ pctForm(t.uid, t.pct, function(){ vTeacher(tu); }); };
       on("[data-g]", function(b){ go(function(){ vGroup(+b.dataset.g); }); });
@@ -837,10 +851,12 @@
   function vToday(){
     load("today", {}, function(d){
       var h = '<h2>📅 Bugungi darslar</h2><p class="sub">' + esc(ME.today.split("-").reverse().join(".")) + ' · davomat va uyga vazifa</p>';
+      if (ROLE === "teacher" && ME.myprof && (ME.myprof.score || 0) < 60) h = '<div class="card" style="border-color:#FCD34D;background:var(--wrb)"><div class="row"><div class="sp"><div class="nm" style="font-weight:800">📋 Anketangizni to‘ldiring</div><div style="font-size:12.5px;color:var(--mut)">Tajriba, sertifikat va yutuqlaringizni o‘quvchilar ko‘radi</div></div><button class="btn sm" id="tpf">To‘ldirish</button></div></div>' + h;
       h += d.list.length ? d.list.map(function(l){ return '<div class="card" data-l="' + l.gid + '" style="cursor:pointer"><div class="row"><div class="av" style="width:54px">' + esc(l.t || "—") + '</div><div class="sp"><div class="nm" style="font-weight:800">' + esc(l.g) + '</div><div style="font-size:12.5px;color:var(--mut)">' + l.n + ' o‘quvchi' + (l.room ? " · " + esc(l.room) : "") + '</div></div>' +
         (l.done ? '<span class="bd ok">✓ Yakunlandi</span>' : '<span class="bd ' + (l.marked ? "wr" : "n") + '">' + l.marked + '/' + l.n + '</span>') + '</div>' + (l.abs ? '<div style="font-size:12px;color:var(--wr);font-weight:700;margin-top:6px">📝 ' + l.abs + ' ta o‘quvchi kela olmasligini bildirgan</div>' : '') + '</div>'; }).join("") : '<div class="card empty"><div>🌤</div>Bugun dars yo‘q. Boshqa kun uchun guruhni ochib, davomatni belgilashingiz mumkin.</div>';
       render(h);
       on("[data-l]", function(b){ go(function(){ vLesson(+b.dataset.l); }); });
+      if ($("tpf")) $("tpf").onclick = myProf;
     });
   }
 
@@ -889,6 +905,7 @@
   }
   function act0(dd){ if (DEMO) return; call("do", {d: dd}).catch(function(){}); }
 
+  var TF = "";
   function vCenter(){
     load("center", {}, function(d){
       var st = d.sets || {}, adm = ROLE === "admin";
@@ -904,14 +921,19 @@
       h += d.courses.length ? d.courses.map(function(c, i){ return '<div class="card crs"><div class="row"><div class="ce">' + esc(c.emoji || "📘") + '</div><div class="sp"><div class="nm" style="font-weight:900;font-size:16px">' + esc(c.name) + '</div>' +
           '<div class="ds" style="font-size:12.5px;color:var(--mut)">' + [c.dur, c.age].filter(Boolean).map(esc).join(" · ") + '</div></div>' + (c.price ? '<div style="text-align:right"><b class="mn" style="font-size:15px">' + money(c.price) + '</b><div style="font-size:11px;color:var(--mut)">so‘m / oy</div></div>' : '') + '</div>' +
           (c.descr ? '<div style="font-size:13.5px;margin-top:8px;white-space:pre-wrap;line-height:1.5">' + esc(c.descr) + '</div>' : '') +
-          (c.groups && c.groups.length ? '<div class="abg">' + c.groups.map(function(g){ return '<span class="bd n">🗓 ' + days(g.days) + (g.time ? " " + esc(g.time) : "") + (g.teacher ? " · " + esc(g.teacher) : "") + '</span>'; }).join("") + '</div>' : '') +
+          (c.groups && c.groups.length ? '<div class="abg">' + c.groups.map(function(g){ return '<span class="bd n"' + (g.tid ? ' data-gt="' + g.tid + '" style="cursor:pointer"' : '') + '>🗓 ' + days(g.days) + (g.time ? " " + esc(g.time) : "") + (g.teacher ? " · 👨‍🏫 " + esc(g.teacher) + " ›" : "") + '</span>'; }).join("") + '</div>' : '') +
           (adm ? '<div class="two" style="margin-top:8px"><button class="btn sm gh" data-ce="' + i + '">✏️ Tahrirlash</button><button class="btn sm red" data-cd="' + c.id + '">🗑 O‘chirish</button></div>'
                : '<div class="two" style="margin-top:10px"><button class="btn sm" data-en="' + i + '">✍️ Yozilish</button><button class="btn sm gh" data-ef="' + i + '">👫 Do‘stimni yozish</button></div>') + '</div>'; }).join("")
         : '<div class="card empty"><div>📚</div>' + (adm ? "Kurs qo‘shing — o‘quvchilar va ota-onalar shu yerda ko‘radi" : "Kurslar ro‘yxati tez orada") + '</div>';
-      if (d.teachers.length) h += '<h3>👨‍🏫 Ustozlarimiz</h3><div class="card">' + d.teachers.map(function(t){ return '<div class="li" style="align-items:flex-start"><div class="av">' + esc(ini(t.name)) + '</div><div class="sp"><div class="nm">' + esc(t.name) + '</div><div class="ds">' + esc(t.fan || "") + '</div>' + (t.bio ? '<div style="font-size:12.5px;margin-top:3px;white-space:pre-wrap">' + esc(t.bio) + '</div>' : '') + '</div></div>'; }).join("") + '</div>';
+      if (d.teachers.length){ var fans = d.teachers.map(function(t){ return t.fan; }).filter(function(f, i, a){ return f && a.indexOf(f) === i; });
+        h += '<h3>👨‍🏫 Ustozlarimiz</h3>' + (fans.length > 1 ? '<div class="chips">' + ["Hammasi"].concat(fans).map(function(f){ return '<button class="chip' + ((TF || "Hammasi") === f ? " on" : "") + '" data-tf="' + esc(f) + '">' + esc(f) + '</button>'; }).join("") + '</div>' : '') +
+          d.teachers.filter(function(t){ return !TF || TF === "Hammasi" || t.fan === TF; }).map(tCard).join(""); }
       if (!adm) h += '<h3>💬 Markazga xabar</h3><div class="card"><p class="sub" style="margin:0 0 8px">Taklif, kamchilik yoki minnatdorchilik — faqat rahbariyat ko‘radi.</p><button class="btn gh" id="cfb">📝 Fikr yozish</button>' + (CA ? '<button class="btn gh" id="cca">💬 Ma’muriyat bilan yozishish</button>' : '') + '</div>';
       render(h);
       on("[data-lnk]", function(b){ openLink(b.dataset.lnk); });
+      on("[data-tf]", function(b){ TF = b.dataset.tf; vCenter(); });
+      on("[data-tp]", function(b){ var t = d.teachers.filter(function(x){ return x.uid === +b.dataset.tp; })[0]; if (t) tProfile(t); });
+      on("[data-gt]", function(b){ var t = d.teachers.filter(function(x){ return x.uid === +b.dataset.gt; })[0]; if (t) tProfile(t); else openT(+b.dataset.gt); });
       if ($("cfb")) $("cfb").onclick = fbForm; if ($("cca")) $("cca").onclick = function(){ openLink(CA); };
       on("[data-en]", function(b){ enrollForm(d.courses[+b.dataset.en], "me"); });
       on("[data-ef]", function(b){ enrollForm(d.courses[+b.dataset.ef], "friend"); });
@@ -942,6 +964,79 @@
         var v = {a: "enroll", cid: c.id, who: who, note: o.querySelector("#eo").value};
         if (fr){ v.name = o.querySelector("#en").value; v.phone = o.querySelector("#ep").value; if (v.name.trim().split(/\s+/).length < 1 || v.name.trim().length < 2) return toast("❗ Ismini yozing"); if (!okPhone(v.phone)) return toast("❗ Telefon raqamini to‘g‘ri yozing"); }
         act(v, function(){ cl(); sheet('<div style="text-align:center;padding:10px 0"><div style="font-size:54px">🎉</div><h2>Ariza yuborildi!</h2><p class="sub">Ma’muriyat tez orada bog‘lanadi. ' + (fr ? "Do‘stingizni taklif qilganingiz uchun rahmat!" : "") + '</p><button class="btn" id="ok2">Yaxshi</button></div>', function(o2, c2){ o2.querySelector("#ok2").onclick = c2; }); }); }; });
+  }
+
+  var OPTS = {toifa: ["Oliy toifa", "1-toifa", "2-toifa", "Mutaxassis", "Toifasiz"], edu: ["Oliy (magistr)", "Oliy (bakalavr)", "Tugallanmagan oliy (talaba)", "O‘rta maxsus"],
+              levels: ["Boshlang‘ich", "O‘rta", "Yuqori", "Imtihonga tayyorlov", "Olimpiadaga tayyorlov", "Maktab dasturi"], langs: ["O‘zbek", "Rus", "Ingliz", "Qoraqalpoq"]};
+  var DPROF = {11: {toifa: "Oliy toifa", edu: "Oliy (magistr)", univ: "UrDU, Ingliz filologiyasi (2015)", exp: 8, since: 2019, students: 420, first: 0,
+                    certs: ["IELTS 8.0", "CEFR C2", "TKT (Cambridge) Band 4"], results: ["63 o‘quvchi IELTS 7.0+", "12 o‘quvchi milliy sertifikat A+", "Viloyat olimpiadasi g‘oliblari ustozi (2023, 2024)"],
+                    jobs: ["Gurlan tumani 5-maktab (2015–2019)", "«Bright» o‘quv markazi (2017–2019)"], levels: ["Boshlang‘ich", "O‘rta", "Yuqori", "Imtihonga tayyorlov"], langs: ["O‘zbek", "Ingliz"], age: "10 yoshdan kattalar"},
+               12: {toifa: "1-toifa", edu: "Oliy (bakalavr)", univ: "UrDU, Matematika (2020)", exp: 0, since: 2024, students: 60, first: 1, certs: ["Milliy sertifikat (matematika) A+"], results: ["DTMda 3 o‘quvchi 180+ ball"], jobs: [], levels: ["Maktab dasturi", "Imtihonga tayyorlov"], langs: ["O‘zbek", "Rus"], age: "5–11-sinf"}};
+  function tCard(t){ var p = t.prof || {};
+    return '<div class="card tcd" data-tp="' + t.uid + '"><div class="row"><div class="av tav">' + esc(ini(t.name)) + '</div><div class="sp"><div class="nm" style="font-weight:900;font-size:15.5px">' + esc(t.name) + '</div><div class="ds" style="font-size:12.5px;color:var(--mut)">' + esc(t.fan || "") + (p.toifa ? " · " + esc(p.toifa) : "") + '</div></div><span style="color:var(--mut);font-size:20px">›</span></div>' +
+      '<div class="abg">' + (p.first ? '<span class="bd n">🌱 Yosh mutaxassis</span>' : (p.exp ? '<span class="bd n">💼 ' + p.exp + ' yil tajriba</span>' : '')) + (p.students ? '<span class="bd n">🎓 ' + money(p.students) + '+ o‘quvchi</span>' : '') +
+      (p.certs || []).slice(0, 2).map(function(c){ return '<span class="bd ok">🏅 ' + esc(c) + '</span>'; }).join("") + '</div></div>'; }
+  function tProfile(t){
+    var p = t.prof || {}, S = function(ic, ti, body){ return body ? '<div class="tps"><div class="tpt">' + ic + ' ' + ti + '</div>' + body + '</div>' : ''; }, L = function(a, ic){ return (a || []).length ? '<ul class="tpl">' + a.map(function(x){ return '<li><span>' + ic + '</span>' + esc(x) + '</li>'; }).join("") + '</ul>' : ''; };
+    var yrs = p.since ? (new Date().getFullYear() - p.since) : 0;
+    sheet('<div class="tph"><div class="av tav" style="width:72px;height:72px;font-size:24px">' + esc(ini(t.name)) + '</div><div><h2 style="margin:0">' + esc(t.name) + '</h2><div class="sub" style="margin:2px 0 0">' + esc(t.fan || "") + ' ustozi</div></div></div>' +
+      '<div class="tpk">' + [[p.toifa || "—", "Toifa"], [p.first ? "🌱" : (p.exp ? p.exp + " yil" : "—"), p.first ? "Yosh mutaxassis" : "Tajriba"], [p.students ? money(p.students) + "+" : (t.nst || "—"), "O‘quvchilar"], [yrs > 0 ? yrs + " yil" : (p.since ? "yangi" : "—"), "Markazimizda"]].map(function(x){ return '<div><b>' + esc(x[0]) + '</b><small>' + x[1] + '</small></div>'; }).join("") + '</div>' +
+      S("🏅", "Sertifikatlar", (p.certs || []).length ? '<div class="abg">' + p.certs.map(function(c){ return '<span class="bd ok" style="font-size:13px;padding:6px 10px">🏅 ' + esc(c) + '</span>'; }).join("") + '</div>' : '') +
+      S("🏆", "Erishgan natijalari", L(p.results, "✓")) +
+      S("🎓", "Ma’lumoti", (p.edu || p.univ) ? '<div class="tpx">' + esc(p.edu || "") + (p.univ ? '<br><span style="color:var(--mut)">' + esc(p.univ) + '</span>' : '') + '</div>' : '') +
+      S("💼", "Ish tajribasi", p.first ? '<div class="tpx">🌱 ZAMIN education — birinchi ish joyi</div>' + L(p.jobs, "•") : L(p.jobs, "•")) +
+      S("📚", "Qanday darslar", ((p.levels || []).length || p.age || (p.langs || []).length) ? '<div class="abg">' + (p.levels || []).map(function(x){ return '<span class="bd n">' + esc(x) + '</span>'; }).join("") + '</div>' + (p.age ? '<div class="tpx">👥 ' + esc(p.age) + '</div>' : '') + ((p.langs || []).length ? '<div class="tpx">🗣 Dars tili: ' + esc(p.langs.join(", ")) + '</div>' : '') : '') +
+      S("💬", "O‘zi haqida", t.bio ? '<div class="tpx" style="white-space:pre-wrap">' + esc(t.bio) + '</div>' : '') +
+      ((t.groups || []).length ? S("👥", "Guruhlari", '<div class="abg">' + t.groups.map(function(g){ return '<span class="bd n">' + esc(g) + '</span>'; }).join("") + '</div>') : '') +
+      (!p.toifa && !t.bio ? '<div class="card empty">Ustoz hali anketasini to‘ldirmagan</div>' : ''), function(){});
+  }
+  function openT(uid){ if (DEMO){ var T = demo("center").teachers.filter(function(x){ return x.uid === uid; })[0]; return T ? tProfile(T) : toast("Ma’lumot yo‘q"); }
+    call("tprof", {uid: uid}).then(function(t){ if (t.err) return toast("❗ " + t.err); tProfile(t); }); }
+  function profForm(tu, cur, after){
+    // tu: 0 — o'zim; aks holda admin ustozni tahrirlaydi
+    cur = cur || {}; var p = JSON.parse(JSON.stringify(cur.prof || {})), O = (ME && ME.opts) || OPTS;
+    p.levels = p.levels || []; p.langs = p.langs || [];
+    var ch = function(key, arr, multi){ return '<div class="chips" style="flex-wrap:wrap" data-ck="' + key + '"' + (multi ? ' data-multi="1"' : '') + '>' + arr.map(function(x){ var on = multi ? p[key].indexOf(x) >= 0 : p[key] === x; return '<button class="chip' + (on ? " on" : "") + '" data-cv="' + esc(x) + '">' + esc(x) + '</button>'; }).join("") + '</div>'; };
+    sheet('<h2>📋 Ustoz anketasi</h2><p class="sub">Bu ma’lumot rahbariyatga va <b>barcha o‘quvchilarga</b> «🏫 Markaz → Ustozlarimiz» bo‘limida ko‘rinadi. Telefon raqam ko‘rinmaydi. * — majburiy</p>' +
+      '<label>Toifangiz *</label>' + ch("toifa", O.toifa) +
+      '<label>Ma’lumotingiz *</label>' + ch("edu", O.edu) +
+      '<label>OTM va mutaxassislik</label><input id="pu" maxlength="150" value="' + esc(p.univ || "") + '" placeholder="Masalan: UrDU, Ingliz filologiyasi (2015)">' +
+      '<label class="ckl"><input type="checkbox" id="pf"' + (p.first ? " checked" : "") + '> 🌱 Bu mening birinchi ish joyim</label>' +
+      '<div class="two"><div><label>Tajriba (yil) *</label><input id="pe" inputmode="numeric" value="' + (p.exp || "") + '" placeholder="5"></div><div><label>Markazda qachondan</label><input id="ps" inputmode="numeric" value="' + (p.since || "") + '" placeholder="' + new Date().getFullYear() + '"></div></div>' +
+      '<label>Jami nechta o‘quvchi o‘qitgansiz (taxminan)</label><input id="pn" inputmode="numeric" value="' + (p.students || "") + '" placeholder="150">' +
+      '<label>🏅 Sertifikatlar (har birini yangi qatordan)</label><textarea id="pc" rows="3" placeholder="IELTS 8.0&#10;CEFR C1&#10;Milliy sertifikat A+">' + esc((p.certs || []).join("\n")) + '</textarea>' +
+      '<label>🏆 Erishgan natijalaringiz (har birini yangi qatordan)</label><textarea id="pr" rows="3" placeholder="35 o‘quvchim IELTS 7+ oldi&#10;Viloyat olimpiadasida 2 ta g‘olib">' + esc((p.results || []).join("\n")) + '</textarea>' +
+      '<label>💼 Oldin ishlagan joylaringiz (har birini yangi qatordan)</label><textarea id="pj" rows="3" placeholder="Gurlan 5-maktab (2015–2019)&#10;«Bright» o‘quv markazi">' + esc((p.jobs || []).join("\n")) + '</textarea>' +
+      '<label>📚 Qaysi darajalarni o‘qitasiz</label>' + ch("levels", O.levels, 1) +
+      '<label>🗣 Dars tili</label>' + ch("langs", O.langs, 1) +
+      '<label>👥 Kimlar uchun</label><input id="pa" maxlength="60" value="' + esc(p.age || "") + '" placeholder="Masalan: 5–11-sinf yoki 10 yoshdan kattalar">' +
+      '<label>💬 O‘zingiz haqingizda / dars uslubingiz</label><textarea id="pb" rows="3" maxlength="800" placeholder="Qisqacha: qanday o‘qitasiz, nimaga e’tibor berasiz">' + esc(cur.bio || "") + '</textarea>' +
+      '<button class="btn ok" id="psv">✓ Saqlash</button>', function(o, c){
+        Array.prototype.forEach.call(o.querySelectorAll("[data-ck]"), function(box){ var key = box.dataset.ck, multi = !!box.dataset.multi;
+          Array.prototype.forEach.call(box.querySelectorAll("[data-cv]"), function(b){ b.onclick = function(){ var v = b.dataset.cv;
+            if (multi){ var i = p[key].indexOf(v); if (i >= 0) p[key].splice(i, 1); else p[key].push(v); b.classList.toggle("on"); }
+            else { p[key] = v; Array.prototype.forEach.call(box.querySelectorAll("[data-cv]"), function(x){ x.classList.toggle("on", x === b); }); } }; }); });
+        o.querySelector("#psv").onclick = function(){
+          var V = function(id){ return o.querySelector(id).value; };
+          var pr = {toifa: p.toifa, edu: p.edu, univ: V("#pu"), first: o.querySelector("#pf").checked, exp: digits(V("#pe")), since: digits(V("#ps")), students: digits(V("#pn")),
+                    certs: V("#pc"), results: V("#pr"), jobs: V("#pj"), levels: p.levels, langs: p.langs, age: V("#pa")};
+          if (!pr.toifa || !pr.edu) return toast("❗ Toifa va ma’lumotingizni tanlang");
+          if (!pr.first && !+pr.exp) return toast("❗ Tajriba yilini yozing yoki «birinchi ish joyim»ni belgilang");
+          act({a: "prof_save", uid: tu || 0, prof: pr, bio: V("#pb")}, function(r){ c(); var np = {toifa: pr.toifa, edu: pr.edu, univ: pr.univ, first: pr.first ? 1 : 0, exp: +pr.exp || 0, since: +pr.since || 0, students: +pr.students || 0,
+              certs: pr.certs.split("\n").filter(function(x){ return x.trim(); }), results: pr.results.split("\n").filter(function(x){ return x.trim(); }), jobs: pr.jobs.split("\n").filter(function(x){ return x.trim(); }), levels: pr.levels, langs: pr.langs, age: pr.age};
+            if (after) after(np, V("#pb"), r && r.score); });
+        };
+      });
+  }
+  function myProf(){ var m = ME.myprof || {}; profForm(0, m, function(np, bio, sc){ ME.myprof = {prof: np, bio: bio, fan: m.fan, score: sc || 100, st: m.st}; if (ROLE === "applicant") vAnketa(); else if (TAB === "today") vToday(); }); }
+  function vAnketa(){
+    var m = ME.myprof || {}, done = (m.score || 0) >= 50;
+    render('<div class="card" style="text-align:center"><img src="zamin_logo.png" style="width:84px"><h2>Ustozlik arizasi</h2><p class="sub">' + (m.st === "pending" ? "⏳ Arizangiz rahbariyat tomonidan ko‘rib chiqilmoqda." : "") + '</p></div>' +
+      '<div class="card"><div class="row"><div class="sp"><div class="nm" style="font-weight:900">📋 Anketa</div><div class="ds" style="font-size:12.5px;color:var(--mut)">' + (done ? "To‘ldirilgan · " + (m.score || 0) + "%" : "Hali to‘ldirilmagan") + '</div></div>' + (done ? '<span class="bd ok">✓</span>' : '<span class="bd wr">!</span>') + '</div>' +
+      '<div class="bar" style="margin-top:8px"><i style="width:' + (m.score || 0) + '%"></i></div><p class="sub" style="margin:8px 0">Toifa, tajriba, sertifikatlar va yutuqlaringiz — rahbariyat va o‘quvchilar ko‘radi.</p><button class="btn" id="anf">' + (done ? "✏️ Tahrirlash" : "📝 Anketani to‘ldirish") + '</button>' +
+      (done ? '<button class="btn gh" id="anv">👁 O‘quvchilar qanday ko‘radi</button>' : '') + '</div>');
+    $("anf").onclick = myProf; if ($("anv")) $("anv").onclick = function(){ tProfile({uid: ME.uid, name: ME.name, fan: m.fan, bio: m.bio, prof: m.prof}); };
+    if (!done) setTimeout(myProf, 400);
   }
 
   var ADAY = "";
@@ -1063,7 +1158,7 @@
           (g.abs && g.abs.length ? '<div style="font-size:12px;color:var(--wr);margin-top:6px;font-weight:700">📝 Kela olmaslik arizasi: ' + g.abs.map(fday).join(", ") + '</div>' : '') + '</div>'; }).join("") : '<div class="card empty">Guruh yo‘q</div>');
       if (d.groups.some(function(g){ return g.rank; })) h += '<p class="sub">🏅 O‘rin — shu oydagi davomat va uyga vazifa bo‘yicha guruhdagi o‘rningiz.</p>';
       render(h); kidBind(vHome); if ($("hfb")) $("hfb").onclick = fbForm; if ($("hpay")) $("hpay").onclick = function(){ tab("pay"); };
-      on("[data-ti]", function(b){ var g = d.groups[+b.dataset.ti]; sheet('<h2>👨‍🏫 ' + esc(g.teacher) + '</h2><p class="sub">' + esc((g.tinfo || {}).fan || "") + ' · «' + esc(g.name) + '» guruhi</p><div class="card" style="white-space:pre-wrap;line-height:1.5">' + esc((g.tinfo || {}).bio || "Ma’lumot kiritilmagan") + '</div>', function(){}); });
+      on("[data-ti]", function(b){ var g = d.groups[+b.dataset.ti]; if (g.tinfo && g.tinfo.uid) return tProfile(g.tinfo); if (DEMO) return openT(11); toast("Ustoz ma’lumoti yo‘q"); });
       if ($("hpay")) $("hpay").onclick = function(){ tab("pay"); };
       $("habs").onclick = function(){ absForm(d); };
     });
@@ -1146,10 +1241,12 @@
     var G = DM.G, S = DM.S, ym = (ME && ME.ym) || "2026-12";
     function grow(g){ var m = S.filter(function(s){ return s.gid === g.id; }); return {id: g.id, name: g.name, days: g.days, time: g.time, room: g.room, price: g.price, n: m.length, teacher: g.teacher, tid: g.tid, code: "ab12", pend: g.id === 1 ? 1 : 0, att: 86 + g.id, active: 1}; }
     if (k === "center") return {n: {students: 18, teachers: 2, groups: 4}, sets: {about: "ZAMIN education — 2016-yildan beri Gurlanda faoliyat yuritayotgan o‘quv markazi. 1500+ bitiruvchi, 300+ IELTS va milliy sertifikat sohiblari.", tg: "@zamin_education", insta: "@zamin.education", phone: "+998 70 061 60 00", addr: "Gurlan sh., Mustaqillik ko‘chasi 12", hours: "Du–Sha, 8:00–19:00"},
-      courses: [{id: 1, emoji: "🇬🇧", name: "Ingliz tili (General + IELTS)", price: 350000, dur: "Haftasiga 3 kun · 90 daqiqa", age: "5-sinfdan kattalar", descr: "Boshlang‘ichdan IELTS 7+ gacha. Har oy mock imtihon.", groups: [{name: "IELTS 6+", days: "135", time: "17:00", teacher: "Saidova Kamola"}]},
+      courses: [{id: 1, emoji: "🇬🇧", name: "Ingliz tili (General + IELTS)", price: 350000, dur: "Haftasiga 3 kun · 90 daqiqa", age: "5-sinfdan kattalar", descr: "Boshlang‘ichdan IELTS 7+ gacha. Har oy mock imtihon.", groups: [{name: "IELTS 6+", days: "135", time: "17:00", teacher: "Saidova Kamola", tid: 11}]},
                 {id: 2, emoji: "📐", name: "Matematika", price: 300000, dur: "Haftasiga 3 kun", age: "5–11-sinf", descr: "Milliy sertifikat va DTMga tayyorlov.", groups: [{name: "Matematika 7-sinf", days: "135", time: "15:30", teacher: "Olimov Rustam"}]},
                 {id: 3, emoji: "⚛️", name: "Fizika", price: 300000, dur: "Haftasiga 2 kun", age: "7–11-sinf", descr: "Masalalar yechish va milliy sertifikat.", groups: []}],
-      teachers: [{name: "Saidova Kamola", fan: "Ingliz tili", bio: "IELTS 8.0 · 7 yillik tajriba"}, {name: "Olimov Rustam", fan: "Matematika", bio: "Oliy toifali o‘qituvchi"}]};
+      teachers: [{uid: 11, name: "Saidova Kamola", fan: "Ingliz tili", bio: "Darslarim interaktiv: har hafta speaking club va mock test. Har bir o‘quvchining zaif tomonini alohida ishlayman.", prof: DPROF[11], groups: ["Ingliz tili A1", "IELTS 6+"], nst: 9},
+                 {uid: 12, name: "Olimov Rustam", fan: "Matematika", bio: "Masalani tushunib yechishga o‘rgataman.", prof: DPROF[12], groups: ["Matematika 7-sinf"], nst: 5},
+                 {uid: 13, name: "Ivanova Olga", fan: "Rus tili", bio: "", prof: {toifa: "Oliy toifa", edu: "Oliy (magistr)", exp: 15, students: 600, certs: ["ТРКИ-3 (C1)"], results: ["Rus tili olimpiadasi viloyat bosqichi g‘oliblari"], jobs: ["Urganch 12-maktab"], levels: ["Boshlang‘ich", "O‘rta"], langs: ["Rus", "O‘zbek"]}, groups: ["Rus tili"], nst: 4}]};
     if (k === "pin") return {ok: 1, pt: "demo"};
     if (k === "do") return {ok: 1, pt: "demo", msg: "🔐 Qulf o‘rnatildi (namuna)"};
     if (k === "boot" && !PT) return {uid: 1, roles: ["admin"], pin: "need", kind: "pin"};
@@ -1158,7 +1255,7 @@
         {id: 3, uid: 6001, name: "Karimov Aziz", who: "O‘quvchi", gs: ["Ingliz tili A1"], ph: "+998 90 123 45 67", cat: "kam", text: "Xonada qishda sovuq bo‘lyapti, isitish kerak. Va Wi-Fi juda sekin.", rate: {sharoit: 2, ustoz: 5}, at: Date.now() / 1000 - 3600, seen: 0},
         {id: 2, uid: 7001, name: "Tursunova Dilnoza", who: "Ota-ona", gs: ["Tursunov Jasur"], cat: "yutuq", text: "Saidova Kamola ustozga katta rahmat! O‘g‘lim IELTSdan 6.5 oldi.", rate: {ustoz: 5, muomala: 5}, at: Date.now() / 1000 - 7200, seen: 0},
         {id: 1, uid: 6002, name: "Rahimova Malika", who: "O‘quvchi", gs: ["Matematika 7-sinf"], cat: "taklif", text: "Shanba kuni qo‘shimcha masala yechish darsi bo‘lsa.", rate: {}, at: Date.now() / 1000 - 86400 * 2, seen: 1, reply: "Yaxshi taklif, ustoz bilan gaplashamiz."}]};
-    if (k === "boot") return {uid: 1, name: "Administrator Zamin", roles: ["admin", "teacher", "student", "parent"], center: "ZAMIN education", days: ["Du", "Se", "Chor", "Pay", "Ju", "Sha", "Yak"], ym: ym, today: new Date().toISOString().slice(0, 10),
+    if (k === "boot") return {myprof: {prof: DPROF[12], bio: "", fan: "Matematika", score: 45, st: "ok"}, uid: 1, name: "Administrator Zamin", roles: ["admin", "teacher", "student", "parent"], center: "ZAMIN education", days: ["Du", "Se", "Chor", "Pay", "Ju", "Sha", "Yak"], ym: ym, today: new Date().toISOString().slice(0, 10),
       leave: {pul: "To‘lov qimmat", vaqt: "Vaqt to‘g‘ri kelmadi", sifat: "Sifatdan norozi", ustoz: "Ustozdan norozi", kochdi: "Ko‘chib ketdi", boshqa_markaz: "Boshqa markazga o‘tdi", tugatdi: "Kursni tugatdi", oqish: "Maktab/o‘qish bilan band", sogliq: "Sog‘lig‘i sababli", qiziqish: "Qiziqishi yo‘qoldi", natija: "Natija ko‘rmadi", intizom: "Intizom (markaz chiqardi)", boshqa: "Boshqa sabab"}, lead_st: {n: "Yangi", a: "Bog‘lanildi", s: "Sinov darsi", g: "Guruhga qo‘shildi", r: "Rad etdi"}, sets: {card: "8600 1234 5678 9012", owner: "Zamin Education MChJ", payinfo: "", phone: "+998 70 061 60 00", addr: ""}};
     if (k === "dash") return {ym: ym, students: S.length, groups: G.length, pending: 1, leads: 4, today: [{gid: 2, g: "Matematika 7-sinf", t: "15:30", room: "105", n: 5, marked: 3, done: false, teacher: "Olimov Rustam"}, {gid: 3, g: "IELTS 6+", t: "17:00", room: "202", n: 4, marked: 0, done: false, teacher: "Saidova Kamola"}],
       att: {pct: 87, hw: 79}, income: 6150000, expected: 8350000, debt: 1750000, ndebt: 5, joined: 4, left: 1, teachers: 2, tpend: 1, inc: 2, abs: 1, nabs: 4, nfb: 2, hist: [[ymShift(ym, -5), 5200000, 2100000], [ymShift(ym, -4), 5900000, 2200000], [ymShift(ym, -3), 6400000, 2300000], [ymShift(ym, -2), 7100000, 2600000], [ymShift(ym, -1), 7800000, 2500000], [ym, 6150000, 1900000]]};
@@ -1192,7 +1289,7 @@
              {uid: 104, name: "Yusupova Dilnoza", g: "Matematika 7-sinf", teacher: "Olimov Rustam", pph: "+998 97 555 66 77", pname: "Yusupov Anvar", row: 1, pre: false, call: "Ertaga keladi", tg: true}]};
     if (k === "teacher"){ var T = demo("teachers").list.filter(function(t){ return t.uid === x.uid; })[0] || demo("teachers").list[0];
       var TG = T.groups.map(function(g, i){ return Object.assign({}, g, {left: [2, 1, 0][i] || 0, left_m: i ? 0 : 1, joined_m: i ? 1 : 2, ndebt: [2, 1, 0][i] || 0, debt: [600000, 450000, 0][i] || 0, inc: [1800000, 1700000, 1900000][i] || 0, exp: [2400000, 2000000, 2200000][i] || 0}); });
-      return {uid: T.uid, name: T.name, ph: T.ph, fan: T.fan, st: T.st, pct: T.pct, groups: TG, left: TG.reduce(function(a, g){ return a + g.left; }, 0), debt: TG.reduce(function(a, g){ return a + g.debt; }, 0), ndebt: TG.reduce(function(a, g){ return a + g.ndebt; }, 0), n: T.n, now: {got: T.got, sum: T.sum, pct: T.pct}, prev: {got: 3200000, sum: 1280000, pct: T.pct}, att: 88, tg: T.uid !== 12, claim: "https://t.me/zamin_bot?start=t_demo",
+      return {uid: T.uid, name: T.name, ph: T.ph, fan: T.fan, st: T.st, pct: T.pct, groups: TG, prof: DPROF[T.uid] || {}, score: DPROF[T.uid] ? 90 : 0, bio: "Darslarim interaktiv.", left: TG.reduce(function(a, g){ return a + g.left; }, 0), debt: TG.reduce(function(a, g){ return a + g.debt; }, 0), ndebt: TG.reduce(function(a, g){ return a + g.ndebt; }, 0), n: T.n, now: {got: T.got, sum: T.sum, pct: T.pct}, prev: {got: 3200000, sum: 1280000, pct: T.pct}, att: 88, tg: T.uid !== 12, claim: "https://t.me/zamin_bot?start=t_demo",
         others: [{uid: 12, name: "Olimov Rustam"}], free: G.filter(function(g){ return T.groups.every(function(x){ return x.id !== g.id; }); }).map(function(g){ return {id: g.id, name: g.name, teacher: g.teacher || "Markaz"}; })}; }
     if (k === "report") return {ym: x.ym || ym, income: 6150000, expected: 8350000, exp: 1900000, sal: 2150000, profit: 2100000, joined: 4, left: 1, reasons: {"Vaqt to‘g‘ri kelmadi": 1}, att: {pct: 87, hw: 79}, leads: {"Yangi": 4, "Sinov darsi": 1, "Guruhga qo‘shildi": 2},
       groups: G.map(function(g){ return {name: g.name, n: 4 + g.id % 2, att: 84 + g.id, hw: 75 + g.id, income: g.price * 3, expected: g.price * 5}; })};
