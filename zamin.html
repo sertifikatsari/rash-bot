@@ -501,7 +501,7 @@
     var skip = function(el){ return el && el.closest && el.closest('script,style,textarea,.notr,.tpl,[style*="pre-wrap"]'); };
     var w = document.createTreeWalker(root.nodeType === 3 ? root.parentNode || document.body : root, NodeFilter.SHOW_TEXT), n;
     var list = []; if (root.nodeType === 3) list.push(root); else while ((n = w.nextNode())) list.push(n);
-    list.forEach(function(t){ if (TR_DONE.get(t) === t.nodeValue) return; var el = t.parentElement; if (!el || (LANG !== "kr" && skip(el)) || (LANG === "kr" && el.closest("script,style,textarea"))) return;
+    list.forEach(function(t){ if (TR_DONE.get(t) === t.nodeValue) return; var el = t.parentElement; if (!el || (LANG !== "kr" && skip(el)) || (LANG === "kr" && el.closest("script,style,textarea,.nolang"))) return;
       var v = trText(t.nodeValue); if (v !== t.nodeValue) t.nodeValue = v; TR_DONE.set(t, t.nodeValue); });
     if (root.querySelectorAll) Array.prototype.forEach.call([root].filter(function(x){ return x.hasAttribute && (x.hasAttribute("placeholder") || x.hasAttribute("title")); }).concat(Array.prototype.slice.call(root.querySelectorAll("[placeholder],[title]"))), function(e){
       ["placeholder", "title"].forEach(function(a){ var v = e.getAttribute(a); if (v && e.dataset["tr" + a] !== v){ var nv = trText(v); e.setAttribute(a, nv); e.dataset["tr" + a] = nv; } }); });
@@ -516,7 +516,7 @@
     ME.days = on && DAYS_L[LANG] ? DAYS_L[LANG] : ME.days0; ME.months = on && MON_L[LANG] ? MON_L[LANG] : ME.months0;
   }
   function langSheet(){
-    sheet('<h2 class="notr">🌐 Til · Язык · Language</h2><div class="card notr" style="padding:6px">' + Object.keys(LNAMES).map(function(k){ return '<button class="mi' + (k === (LANG || "uz") ? " on" : "") + '" data-lg="' + k + '" style="width:100%">' + LNAMES[k] + '</button>'; }).join("") + '</div>',
+    sheet('<h2 class="notr nolang">🌐 Til · Язык · Language</h2><div class="card notr nolang" style="padding:6px">' + Object.keys(LNAMES).map(function(k){ return '<button class="mi' + (k === (LANG || "uz") ? " on" : "") + '" data-lg="' + k + '" style="width:100%">' + LNAMES[k] + '</button>'; }).join("") + '</div>',
       function(o, c){ Array.prototype.forEach.call(o.querySelectorAll("[data-lg]"), function(b){ b.onclick = function(){ setLang(b.dataset.lg); c(); }; }); });
   }
   function setLang(l){
@@ -669,7 +669,7 @@
   $("mb").onclick = function(){
     var d = $("dr"), r = (ME && ME.roles) || [], h = '<div class="row" style="margin-bottom:14px"><img src="zamin_logo.png" style="width:52px;height:52px"><div><b>' + esc(ME && ME.name || "") + '</b><div class="sub" style="margin:0">ZAMIN education</div></div></div>';
     if (r.length > 1) h += '<div class="sub" style="margin:6px 4px">Rolni almashtirish</div>' + r.map(function(x){ return '<button class="mi' + (x === ROLE ? " on" : "") + '" data-r="' + x + '"><span>' + {admin: "🛠", teacher: "👨‍🏫", student: "🎓", parent: "👨‍👩‍👦"}[x] + '</span>' + {admin: "Administrator", teacher: "Ustoz", student: "O‘quvchi", parent: "Ota-ona"}[x] + '</button>'; }).join("");
-    h += '<div class="sub" style="margin:14px 4px 6px">Sozlamalar</div>' + (r.some(function(x){ return x !== "admin"; }) ? '<button class="mi notr" id="mlg"><span>🌐</span>Til · Язык · Language <small style="color:var(--mut)">· ' + (LNAMES[LANG || "uz"] || "").replace(/^\S+\s/, "") + '</small></button>' : '') + ((r.indexOf("teacher") >= 0 || r.indexOf("applicant") >= 0) ? '<button class="mi" id="mpf"><span>📋</span>Mening anketam</button>' : '') + ((r.indexOf("admin") >= 0 || r.indexOf("teacher") >= 0) ? '<button class="mi" id="mlk"><span>🔐</span>Ilova qulfi' + (ME.lock ? ' <small style="color:var(--ok)">· yoqilgan</small>' : '') + '</button>' : '') + '<button class="mi" id="mth"><span>' + (theme() === "dark" ? "☀️" : "🌙") + '</span>' + (theme() === "dark" ? "Kunduzgi rejim" : "Tungi rejim") + '</button>' +
+    h += '<div class="sub" style="margin:14px 4px 6px">Sozlamalar</div>' + (r.some(function(x){ return x !== "admin"; }) ? '<button class="mi notr nolang" id="mlg"><span>🌐</span>Til · Язык · Language <small style="color:var(--mut)">· ' + (LNAMES[LANG || "uz"] || "").replace(/^\S+\s/, "") + '</small></button>' : '') + ((r.indexOf("teacher") >= 0 || r.indexOf("applicant") >= 0) ? '<button class="mi" id="mpf"><span>📋</span>Mening anketam</button>' : '') + ((r.indexOf("admin") >= 0 || r.indexOf("teacher") >= 0) ? '<button class="mi" id="mlk"><span>🔐</span>Ilova qulfi' + (ME.lock ? ' <small style="color:var(--ok)">· yoqilgan</small>' : '') + '</button>' : '') + '<button class="mi" id="mth"><span>' + (theme() === "dark" ? "☀️" : "🌙") + '</span>' + (theme() === "dark" ? "Kunduzgi rejim" : "Tungi rejim") + '</button>' +
          (CA ? '<button class="mi" id="mca"><span>💬</span>Ma’muriyat bilan bog‘lanish</button>' : "") + '<button class="mi" id="mcl"><span>✕</span>Yopish</button>';
     $("drm").innerHTML = h; d.classList.add("on");
     if ($("mlk")) $("mlk").onclick = function(){ d.classList.remove("on"); lockSheet(); };
