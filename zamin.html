@@ -294,6 +294,12 @@
   @keyframes shim{from{background-position:100% 0}to{background-position:0 0}}
   #spin{background:transparent}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  /* === kursor va matn rangi — har doim ko‘rinadi === */
+  input,textarea,select{color:var(--tx,#0F1B33);caret-color:#0B47A8}
+  html[data-th=dark] input,html[data-th=dark] textarea,html[data-th=dark] select{color:#EAF1FF;caret-color:#7DB4FF}
+  input::placeholder,textarea::placeholder{color:var(--mut,#64748B);opacity:.85}
+  textarea.aw{height:auto;min-height:46px;resize:none;overflow:hidden;line-height:1.4;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+  textarea{overflow-wrap:anywhere;word-break:break-word}
   /* === moslashuvchanlik: telefon, planshet, kompyuter, barcha brauzerlar === */
   .two{display:flex;gap:8px}.two>*{flex:1 1 0;min-width:0}
   input,select,textarea{max-width:100%;min-width:0}
@@ -754,7 +760,7 @@
   }
   /* --- ekran va navigatsiya --- */
   function render(h){ app.classList.remove("anim"); app.innerHTML = (DEMO ? '<div class="demo">👀 Namuna rejimi — haqiqiy ma’lumotlar server ulanganda ko‘rinadi.</div>' : "") + h; window.scrollTo(0, 0);
-    void app.offsetWidth; app.classList.add("anim"); countUp(); }
+    void app.offsetWidth; app.classList.add("anim"); countUp(); autoWrap(app); }
   function countUp(){ Array.prototype.forEach.call(app.querySelectorAll(".k b"), function(el){ var t = el.textContent, m = t.match(/^(\d[\d ]*\d|\d)(.*)$/); if (!m) return; var v = +m[1].replace(/\s/g, ""); if (!v || v < 4) return;
       var st = performance.now(), d = 900; (function f(){ var p = Math.min(1, (performance.now() - st) / d), e = 1 - Math.pow(1 - p, 3); el.textContent = money(Math.round(v * e)) + m[2]; if (p < 1) requestAnimationFrame(f); })(); }); }
   function $(id){ return document.getElementById(id); }
@@ -764,11 +770,27 @@
   function backBtn(){ var b = STACK.length > 1; $("back").classList.toggle("on", b); sheetSync(); }
   $("back").onclick = back; try{ tg.BackButton.onClick(function(){ var sh = document.querySelectorAll(".sheet"); if (sh.length){ sh[sh.length - 1].remove(); sheetSync(); return; } back(); }); }catch(e){}
   function sheetSync(){ var n = document.querySelectorAll(".sheet").length; try{ if (n || STACK.length > 1) tg.BackButton.show(); else tg.BackButton.hide(); }catch(e){} }
+  /* Uzun matn yoziladigan bir qatorli maydonlarni o‘ziga mos o‘sadigan (pastki qatorga tushadigan) maydonga aylantiradi */
+  function autoWrap(root){
+    Array.prototype.forEach.call(root.querySelectorAll('input:not([type]),input[type=text]'), function(i){
+      var ml = +(i.getAttribute("maxlength") || 0), im = i.getAttribute("inputmode");
+      if (ml < 70 || im === "numeric" || im === "tel" || im === "decimal" || i.dataset.nowrap != null) return;
+      var t = document.createElement("textarea");
+      Array.prototype.forEach.call(i.attributes, function(a){ if (a.name !== "type" && a.name !== "value") t.setAttribute(a.name, a.value); });
+      t.value = i.value; t.rows = 1; t.className = (i.className ? i.className + " " : "") + "aw";
+      i.parentNode.replaceChild(t, i); awBind(t);
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("textarea:not(.aw)"), function(t){ t.addEventListener("input", function(){ if (t.scrollHeight > t.clientHeight + 2){ t.style.height = Math.min(t.scrollHeight + 4, 320) + "px"; } }); });
+  }
+  function awBind(t){ var fit = function(){ t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; };
+    t.addEventListener("input", fit); t.addEventListener("keydown", function(e){ if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); } });
+    t.addEventListener("paste", function(){ setTimeout(function(){ t.value = t.value.replace(/\s*\n\s*/g, " "); fit(); }, 0); });
+    setTimeout(fit, 0); requestAnimationFrame(fit); }
   function sheet(h, bind){ var o = document.createElement("div"); o.className = "sheet"; o.innerHTML = '<div><div class="gr"></div><button class="shx" aria-label="Yopish">✕</button>' + h + '</div>'; document.body.appendChild(o);
     var close = function(){ o.remove(); sheetSync(); };
     o.onclick = function(e){ if (e.target === o) close(); }; o.querySelector(".shx").onclick = close;
     new MutationObserver(function(m, ob){ if (!o.isConnected){ ob.disconnect(); sheetSync(); } }).observe(document.body, {childList: true});
-    sheetSync(); if (bind) bind(o, close); return close; }
+    autoWrap(o); sheetSync(); if (bind) bind(o, close); return close; }
   function confirmBox(t, b, yes, fn){ sheet('<h2>' + t + '</h2><p class="sub">' + b + '</p><button class="btn" id="cy">' + yes + '</button><button class="btn gh" id="cn">Bekor qilish</button>', function(o, c){ o.querySelector("#cy").onclick = function(){ c(); fn(); }; o.querySelector("#cn").onclick = c; }); }
   function bd(n, okText){ return n > 0 ? '<span class="bd bad">' + money(n) + '</span>' : '<span class="bd ok">' + (okText || "To‘langan") + '</span>'; }
   function pct(v){ return v == null ? '<span class="bd n">—</span>' : '<span class="bd ' + (v >= 85 ? "ok" : v >= 65 ? "wr" : "bad") + '">' + v + '%</span>'; }
@@ -1281,7 +1303,7 @@
       sheet('<h2>' + (t ? "✏️ Ustozni tahrirlash" : "＋ Yangi ustoz") + '</h2><p class="sub">* majburiy</p><label>Familiya va ism *</label><input id="tn" maxlength="60" value="' + esc(t ? t.name : "") + '" placeholder="Saidova Kamola">' +
         '<label>Telefon *</label><input id="tp" inputmode="tel" value="' + esc(t ? t.ph : "") + '" placeholder="90 123 45 67"><label>Fani</label><input id="tf" maxlength="40" value="' + esc(t ? t.fan : "") + '" placeholder="Ingliz tili">' +
         '<label>Maosh foizi</label><input id="tq" inputmode="numeric" value="' + (t ? t.pct : "") + '" placeholder="standart">' +
-        '<label>Ustoz haqida (o‘quvchilar ko‘radi)</label><textarea id="tbio" rows="3" maxlength="800" placeholder="Masalan: 8 yillik tajriba, IELTS 8.0, 50+ o‘quvchisi 7+ oldi">' + esc(t ? (t.bio || "") : "") + '</textarea>' +
+        '<label>Ustoz haqida (o‘quvchilar ko‘radi)</label><textarea id="tbio" rows="3" maxlength="2000" placeholder="Masalan: 8 yillik tajriba, IELTS 8.0, 50+ o‘quvchisi 7+ oldi">' + esc(t ? (t.bio || "") : "") + '</textarea>' +
         (t ? '' : '<label>Guruhlari (ixtiyoriy)</label><div class="chips" style="flex-wrap:wrap">' + gl.map(function(g){ return '<button class="chip" data-g="' + g.id + '">' + esc(g.name) + '</button>'; }).join("") + '</div>') +
         '<button class="btn ok" id="ts">✓ Saqlash</button>', function(o, c){
           Array.prototype.forEach.call(o.querySelectorAll("[data-g]"), function(b){ b.onclick = function(){ b.classList.toggle("on"); }; });
@@ -1643,7 +1665,7 @@
         '<div class="row" style="gap:8px;margin-top:6px"><label class="btn sm gh" style="width:auto;margin:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:8px 16px;line-height:1.2">📤 Yuklash<input type="file" id="pfile" accept="image/*" style="display:none"></label>' + '<button class="btn sm gh" id="pdel" style="width:auto;margin:0;color:var(--bad)' + (cur.photo ? '' : ';display:none') + '">🗑 O‘chirish</button>' + '</div></div></div>' +
       '<label>Toifangiz *</label>' + ch("toifa", O.toifa) +
       '<label>Ma’lumotingiz *</label>' + ch("edu", O.edu) +
-      '<label>OTM va mutaxassislik</label><input id="pu" maxlength="150" value="' + esc(p.univ || "") + '" placeholder="Masalan: UrDU, Ingliz filologiyasi (2015)">' +
+      '<label>OTM va mutaxassislik</label><input id="pu" maxlength="300" value="' + esc(p.univ || "") + '" placeholder="Masalan: UrDU, Ingliz filologiyasi (2015)">' +
       '<label class="ckl"><input type="checkbox" id="pf"' + (p.first ? " checked" : "") + '> 🌱 Bu mening birinchi ish joyim</label>' +
       '<div class="two"><div><label>Tajriba (yil) *</label><input id="pe" inputmode="numeric" value="' + (p.exp || "") + '" placeholder="5"></div><div><label>Markazda qachondan</label><input id="ps" inputmode="numeric" value="' + (p.since || "") + '" placeholder="' + new Date().getFullYear() + '"></div></div>' +
       '<label>Jami nechta o‘quvchi o‘qitgansiz (taxminan)</label><input id="pn" inputmode="numeric" value="' + (p.students || "") + '" placeholder="150">' +
@@ -1652,8 +1674,8 @@
       '<label>💼 Oldin ishlagan joylaringiz (har birini yangi qatordan)</label><textarea id="pj" rows="3" placeholder="Gurlan 5-maktab (2015–2019)&#10;«Bright» o‘quv markazi">' + esc((p.jobs || []).join("\n")) + '</textarea>' +
       '<label>📚 Qaysi darajalarni o‘qitasiz</label>' + ch("levels", O.levels, 1) +
       '<label>🗣 Dars tili</label>' + ch("langs", O.langs, 1) +
-      '<label>👥 Kimlar uchun</label><input id="pa" maxlength="60" value="' + esc(p.age || "") + '" placeholder="Masalan: 5–11-sinf yoki 10 yoshdan kattalar">' +
-      '<label>💬 O‘zingiz haqingizda / dars uslubingiz</label><textarea id="pb" rows="3" maxlength="800" placeholder="Qisqacha: qanday o‘qitasiz, nimaga e’tibor berasiz">' + esc(cur.bio || "") + '</textarea>' +
+      '<label>👥 Kimlar uchun</label><input id="pa" maxlength="200" value="' + esc(p.age || "") + '" placeholder="Masalan: 5–11-sinf yoki 10 yoshdan kattalar">' +
+      '<label>💬 O‘zingiz haqingizda / dars uslubingiz</label><textarea id="pb" rows="3" maxlength="2000" placeholder="Qisqacha: qanday o‘qitasiz, nimaga e’tibor berasiz">' + esc(cur.bio || "") + '</textarea>' +
       '<button class="btn ok" id="psv">✓ Saqlash</button>', function(o, c){
         var setPh = function(img){ act({a: "tphoto", uid: tu || 0, img: img}, function(){ cur.photo = img; if (!tu && ME.myprof) ME.myprof.photo = img;
           o.querySelector("#pph").innerHTML = avIn({name: cur.name || ME.name || "", photo: img}); o.querySelector("#pdel").style.display = img ? "" : "none"; }); };
@@ -1733,7 +1755,13 @@
       render(h);
       on("[data-rs]", function(b){ RST = b.dataset.rs; vRcpts(); });
       on("[data-s]", function(b){ go(function(){ vStudent(+b.dataset.s); }); });
-      on("[data-ri]", function(b){ var id = b.dataset.ri; b.textContent = "⏳"; call("rcpt_img", {id: id}).then(function(r){ $("ri" + id).innerHTML = r.img ? '<img src="' + r.img + '" style="width:100%;border-radius:14px;margin-top:6px">' : '<span class="sub">Rasm topilmadi</span>'; }); });
+      on("[data-ri]", function(b){ var id = b.dataset.ri; b.textContent = "⏳"; call("rcpt_img", {id: id}).then(function(r){ var box = $("ri" + id);
+        if (!r.img){ box.innerHTML = '<span class="sub">Fayl topilmadi</span>'; return; }
+        if (r.kind === "img"){ box.innerHTML = '<img src="' + r.img + '" style="width:100%;border-radius:14px;margin-top:6px">'; return; }
+        var url = ""; try { var bs = atob(r.img.split(",")[1]), arr = new Uint8Array(bs.length); for (var i = 0; i < bs.length; i++) arr[i] = bs.charCodeAt(i); url = URL.createObjectURL(new Blob([arr], {type: r.img.slice(5, r.img.indexOf(";"))})); } catch (e) {}
+        box.innerHTML = '<div class="card row" style="gap:10px;margin-top:6px"><span style="font-size:30px">📄</span><div class="sp"><b>' + (r.kind === "pdf" ? "PDF chek" : "Chek fayli (" + esc(r.ext || "") + ")") + '</b><div style="font-size:12px;color:var(--mut)">Telefonda Telegram orqali ochish qulay</div></div></div>' +
+          '<div class="two">' + (url ? '<a class="btn sm gh" href="' + url + '" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none">👁 Ochish</a>' : '') + '<button class="btn sm" data-rtg="' + id + '">📨 Telegramimga</button></div>';
+        box.querySelector("[data-rtg]").onclick = function(){ act({a: "rcpt_tg", id: +id}); }; }); });
       on("[data-ra]", function(b){ var r = d.list.filter(function(x){ return x.id === +b.dataset.ra; })[0];
         sheet('<h2>✅ Tasdiqlash</h2><p class="sub">' + esc(r.name) + ' · ' + esc(r.gname || "") + ' · ' + ymName(r.ym) + '</p><label>Kiritiladigan summa</label><input id="aa" inputmode="numeric" value="' + r.amount + '"><p class="sub">Chekdagi summa boshqacha bo‘lsa, to‘g‘rilang.</p><button class="btn ok" id="ag">✅ Tasdiqlash va to‘lovni kiritish</button>',
           function(o, c){ o.querySelector("#ag").onclick = function(){ act({a: "rcpt_ok", id: r.id, amount: digits(o.querySelector("#aa").value)}, function(){ c(); vRcpts(); }); }; }); });
@@ -2327,13 +2355,22 @@
       '<label>Qaysi oy uchun</label><select id="rm">' + [-2, -1, 0, 1].map(function(k){ var y = ymShift(ME.ym, k); return '<option value="' + y + '"' + (y === ym0 ? " selected" : "") + '>' + ymName(y) + '</option>'; }).join("") + '</select>' +
       '<label>To‘langan summa (so‘m)</label><input id="ra" inputmode="numeric" value="' + (left > 0 ? left : g.due) + '">' +
       '<label>To‘langan sana</label><input type="date" id="rd" value="' + ME.today + '" max="' + ME.today + '">' +
-      '<label>Chek rasmi (skrinshot) *</label><label class="pick" id="rpk"><input type="file" accept="image/*" id="rf" style="display:none"><span id="rpt">📎 Rasmni tanlash</span><img id="rpv" style="display:none"></label>' +
+      '<label>Chek (rasm, skrinshot yoki PDF) *</label><label class="pick" id="rpk"><input type="file" accept="image/*,application/pdf,.pdf,.heic,.heif" id="rf" style="display:none"><span id="rpt">📎 Faylni tanlash — rasm yoki PDF</span><img id="rpv" style="display:none"></label>' +
+      '<div class="sub" style="font-size:12px;margin:4px 0 0">💡 Chekni botning o‘ziga ham yuborishingiz mumkin — rasm yoki PDF faylni botga tashlang, u qaysi guruh va qancha ekanini so‘raydi.</div>' +
       '<label>Izoh (ixtiyoriy)</label><input id="rn" maxlength="200" placeholder="Masalan: Click orqali">' +
       '<div class="card warn" style="margin-top:10px"><div>Chek administratorga boradi. U tekshirib <b>tasdiqlagach</b> to‘lov hisobga olinadi va sizga chek keladi.</div></div>' +
       '<button class="btn ok" id="rs">📤 Yuborish</button>', function(o, c){
-        o.querySelector("#rf").onchange = function(){ var f = this.files[0]; if (!f) return; o.querySelector("#rpt").textContent = "⏳ Tayyorlanmoqda...";
-          shrinkImg(f, function(u){ IMG = u; var pv = o.querySelector("#rpv"); pv.src = u; pv.style.display = "block"; o.querySelector("#rpt").textContent = "✅ Rasm tanlandi · almashtirish"; }); };
-        o.querySelector("#rs").onclick = function(){ if (!IMG) return toast("❗ Chek rasmini tanlang"); if (+digits(o.querySelector("#ra").value) < 1000) return toast("❗ Summani yozing");
+        o.querySelector("#rf").onchange = function(){ var f = this.files[0]; if (!f) return; var pv = o.querySelector("#rpv"), pt = o.querySelector("#rpt");
+          if (f.size > 6000000) return toast("❗ Fayl juda katta (6 MB gacha)");
+          pt.textContent = "⏳ Tayyorlanmoqda...";
+          var raw = function(){ var rd = new FileReader(); rd.onload = function(){ var u = String(rd.result), mt = f.type || (/\.pdf$/i.test(f.name) ? "application/pdf" : /\.hei[cf]$/i.test(f.name) ? "image/heic" : "");
+              if (!/^(application\/pdf|image\/)/.test(mt)) { pt.textContent = "📎 Faylni tanlash — rasm yoki PDF"; return toast("❗ Faqat rasm yoki PDF yuboring"); }
+              IMG = "data:" + mt + ";base64," + u.split(",")[1]; pv.style.display = "none"; pt.textContent = (mt === "application/pdf" ? "📄 " : "🖼 ") + f.name + " · almashtirish"; }; rd.readAsDataURL(f); };
+          if (f.type === "application/pdf" || /\.pdf$/i.test(f.name)) return raw();
+          var rd2 = new FileReader(); rd2.onload = function(){ var im = new Image();
+            im.onload = function(){ shrinkImg(f, function(u){ IMG = u; pv.src = u; pv.style.display = "block"; pt.textContent = "✅ Rasm tanlandi · almashtirish"; }); };
+            im.onerror = raw; im.src = rd2.result; }; rd2.readAsDataURL(f); };
+        o.querySelector("#rs").onclick = function(){ if (!IMG) return toast("❗ Chek rasmi yoki PDF faylini tanlang"); if (+digits(o.querySelector("#ra").value) < 1000) return toast("❗ Summani yozing");
           if (DEMO){ c(); return toast("✅ Chek yuborildi (namuna)"); }
           var btn = this; btn.disabled = true; btn.textContent = "⏳ Yuborilmoqda...";
           act({a: "rcpt_send", uid: d.uid, gid: g.gid, ym: o.querySelector("#rm").value, amount: digits(o.querySelector("#ra").value), date: o.querySelector("#rd").value, note: o.querySelector("#rn").value, img: IMG},
