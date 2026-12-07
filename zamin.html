@@ -241,6 +241,289 @@
   function theme(t){ if (t) try{ localStorage.setItem("zm_th", t); }catch(e){} var v = t || (function(){ try{ return localStorage.getItem("zm_th"); }catch(e){ return ""; } })() || (tg && tg.colorScheme) || "light"; document.documentElement.dataset.th = v; return v; }
   theme();
   /* --- server bilan aloqa --- */
+  /* ===== TARJIMA (faqat ustoz / o'quvchi / ota-ona ko'rinishlari; administrator — o'zbekcha) =====
+     Kalit — ilovadagi o'zbekcha (lotin) ibora; qiymat — [ruscha, inglizcha]. Kirill — avtomatik transliteratsiya. */
+  var I18N = {
+    // --- menyu, rollar, umumiy
+    "Bosh": ["Главная", "Home"], "Davomat": ["Посещаемость", "Attendance"], "To‘lov": ["Оплата", "Payment"], "Markaz": ["Центр", "Center"], "Profil": ["Профиль", "Profile"],
+    "Bugun": ["Сегодня", "Today"], "Ertaga": ["Завтра", "Tomorrow"], "Guruhlar": ["Группы", "Groups"], "O‘quvchilar": ["Ученики", "Students"], "Xabar": ["Сообщение", "Message"],
+    "Anketa": ["Анкета", "Profile form"], "Ustoz": ["Преподаватель", "Teacher"], "O‘quvchi": ["Ученик", "Student"], "Ota-ona": ["Родитель", "Parent"],
+    "Ustozlik arizasi": ["Заявка преподавателя", "Teacher application"], "O‘quv markazi": ["Учебный центр", "Learning center"],
+    "Rolni almashtirish": ["Сменить роль", "Switch role"], "Sozlamalar": ["Настройки", "Settings"], "Tungi rejim": ["Тёмная тема", "Dark mode"], "Kunduzgi rejim": ["Светлая тема", "Light mode"],
+    "Yopish": ["Закрыть", "Close"], "Mening anketam": ["Моя анкета", "My profile"], "Ilova qulfi": ["Блокировка приложения", "App lock"], "yoqilgan": ["включена", "on"],
+    "Ma’muriyat bilan bog‘lanish": ["Связаться с администрацией", "Contact the office"], "Ma’muriyat bilan yozishish": ["Написать администрации", "Chat with the office"],
+    "Til": ["Язык", "Language"],
+    "Namuna rejimi — haqiqiy ma’lumotlar server ulanganda ko‘rinadi.": ["Демо-режим — реальные данные появятся после подключения сервера.", "Demo mode — real data appears once the server is connected."],
+    "Namuna rejimi: o‘zgarish saqlanmaydi": ["Демо-режим: изменения не сохраняются", "Demo mode: changes are not saved"],
+    "Saqlash": ["Сохранить", "Save"], "Saqlandi": ["Сохранено", "Saved"], "Bekor qilish": ["Отмена", "Cancel"], "Yuborish": ["Отправить", "Send"], "Orqaga": ["Назад", "Back"],
+    "Davom etish": ["Далее", "Continue"], "Tahrirlash": ["Изменить", "Edit"], "Tahrir": ["Изменить", "Edit"], "O‘chirish": ["Удалить", "Delete"], "Qo‘shish": ["Добавить", "Add"],
+    "To‘ldirish": ["Заполнить", "Fill in"], "Nusxa": ["Копировать", "Copy"], "Nusxa olindi": ["Скопировано", "Copied"], "Qayta urinish": ["Повторить", "Retry"], "Yaxshi": ["Хорошо", "OK"],
+    "Ma’lumot yo‘q": ["Нет данных", "No data"], "yo‘q": ["нет", "none"], "Yo‘q": ["Нет", "No"], "Ha": ["Да", "Yes"],
+    "Kirish tasdiqlanmadi — ilovani botdan qayta oching": ["Вход не подтверждён — откройте приложение заново из бота", "Sign-in not confirmed — reopen the app from the bot"],
+    "Bu bo‘lim uchun ruxsat yo‘q": ["Нет доступа к этому разделу", "You don't have access to this section"],
+    "Internet yoki server bilan aloqa yo‘q": ["Нет связи с интернетом или сервером", "No connection to the internet or server"],
+    "Server bilan aloqa yo‘q. Birozdan keyin qayta urinib ko‘ring.": ["Нет связи с сервером. Попробуйте чуть позже.", "Can't reach the server. Please try again shortly."],
+    "Ulanishda xato": ["Ошибка подключения", "Connection error"], "Aloqa xatosi": ["Ошибка связи", "Connection error"], "Server javob bermadi": ["Сервер не ответил", "Server did not respond"],
+    "Siz hali hech qaysi guruhga qo‘shilmagansiz. O‘quvchi bo‘lsangiz — ustozingiz bergan havola orqali, ota-ona bo‘lsangiz — farzandingiz bergan havola orqali kiring.":
+      ["Вы пока не состоите ни в одной группе. Ученикам — войти по ссылке преподавателя, родителям — по ссылке ребёнка.", "You are not in any group yet. Students: join via your teacher's link; parents: via your child's link."],
+    "Kurslarimiz bilan tanishish": ["Посмотреть наши курсы", "See our courses"],
+    // --- qulf
+    "PIN-kodni kiriting": ["Введите PIN-код", "Enter PIN"], "Chizmani chizing": ["Нарисуйте графический ключ", "Draw your pattern"], "Ilova himoyalangan": ["Приложение защищено", "The app is protected"],
+    "Yangi PIN-kod o‘rnating": ["Установите новый PIN-код", "Set a new PIN"], "Yangi chizma o‘rnating": ["Задайте новый графический ключ", "Set a new pattern"],
+    "PIN-kodni takrorlang": ["Повторите PIN-код", "Repeat the PIN"], "Chizmani takrorlang": ["Повторите графический ключ", "Repeat the pattern"],
+    "Tasdiqlash uchun yana bir bor": ["Ещё раз для подтверждения", "Once more to confirm"], "4 xonali kod o‘ylab toping": ["Придумайте 4-значный код", "Choose a 4-digit code"],
+    "Kamida 4 ta nuqtani barmoq bilan birlashtiring": ["Соедините пальцем не менее 4 точек", "Connect at least 4 dots with your finger"],
+    "Unutdingizmi? Botga": ["Забыли? Напишите боту", "Forgot it? Send the bot"], "deb yozing.": ["", ""], "PIN-kod bilan": ["PIN-кодом", "Use PIN"], "Chizma bilan": ["Графическим ключом", "Use pattern"],
+    "PIN noto‘g‘ri": ["Неверный PIN", "Wrong PIN"], "Chizma noto‘g‘ri": ["Неверный ключ", "Wrong pattern"], "ta urinish qoldi": ["попыток осталось", "attempts left"],
+    "Mos kelmadi. Qaytadan boshlang": ["Не совпало. Начните заново", "Didn't match. Start again"], "Kamida 4 ta nuqta": ["Минимум 4 точки", "At least 4 dots"],
+    "Qulfni oching": ["Разблокируйте приложение", "Unlock the app"], "Qulf o‘rnatildi": ["Блокировка установлена", "Lock enabled"], "Qulf o‘chirildi": ["Блокировка отключена", "Lock disabled"],
+    "Bolalar yoki boshqalar telefoningizdan ilovani ochib qo‘ymasligi uchun. Xohlasangiz yoqasiz, xohlasangiz o‘chirasiz.":
+      ["Чтобы дети или другие люди не открыли приложение с вашего телефона. Включайте и выключайте по желанию.", "So that kids or others can't open the app on your phone. Turn it on or off as you like."],
+    "Holat": ["Статус", "Status"], "Yoqilgan": ["Включена", "On"], "O‘chirilgan": ["Выключена", "Off"], "Usul": ["Способ", "Method"], "PIN-kod": ["PIN-код", "PIN"], "Chizma": ["Графический ключ", "Pattern"],
+    "chizma": ["графический ключ", "pattern"], "Qachon qulflansin?": ["Когда блокировать?", "When to lock?"], "Ilova yopilganda": ["При закрытии приложения", "When the app is closed"],
+    "1 daqiqadan keyin": ["Через 1 минуту", "After 1 minute"], "2 daqiqadan keyin": ["Через 2 минуты", "After 2 minutes"], "5 daqiqadan keyin": ["Через 5 минут", "After 5 minutes"],
+    "«… daqiqadan keyin» — ilovaga tegilmasa, shuncha vaqtdan so‘ng o‘zi qulflanadi.": ["«Через … минут» — если не трогать приложение, оно заблокируется само.", "“After … minutes” — the app locks itself if left untouched that long."],
+    "Qulfni yoqish": ["Включить блокировку", "Turn on lock"], "Yangi": ["Новый", "New"], "kod / chizma o‘rnatish": ["код / ключ", "code / pattern"], "Faqat vaqtni saqlash": ["Сохранить только время", "Save timing only"],
+    "Qulfni o‘chirish": ["Отключить блокировку", "Turn off lock"],
+    // --- bosh sahifa (o'quvchi / ota-ona)
+    "Xush kelibsiz": ["Добро пожаловать", "Welcome"], "Farzandingiz": ["Ваш ребёнок", "Your child"], "Keyingi dars": ["Следующий урок", "Next lesson"], "Uyga vazifa": ["Домашнее задание", "Homework"],
+    "Qarz": ["Долг", "Due"], "darsidan": ["с урока", "lesson"], "oyi to‘lovi": ["— оплата за месяц", "payment"], "To‘lov har oyning 1-sanasidan": ["Оплата с 1-го числа каждого месяца", "Payment from the 1st of each month"],
+    "To‘langan": ["Оплачено", "Paid"], "Qanday to‘lash mumkin": ["Как оплатить", "How to pay"], "Darsga kela olmayman": ["Не смогу прийти", "Can't attend"], "Fikr va taklif": ["Отзыв и предложение", "Feedback"],
+    "Guruhlarim": ["Мои группы", "My groups"], "Kela olmaslik arizasi": ["Заявка об отсутствии", "Absence notice"],
+    "O‘rin — shu oydagi davomat va uyga vazifa bo‘yicha guruhdagi o‘rningiz.": ["Место — ваш рейтинг в группе по посещаемости и ДЗ за месяц.", "Rank — your place in the group by attendance and homework this month."],
+    "o‘rin": ["место", "place"], "Ustoz ma’lumoti yo‘q": ["Нет информации о преподавателе", "No teacher info"],
+    "Sabab": ["Причина", "Reason"], "Kasal": ["Болеет", "Sick"], "Oilaviy sabab": ["Семейные обстоятельства", "Family reasons"], "Maktabda tadbir": ["Мероприятие в школе", "School event"], "Safarda": ["В поездке", "Travelling"],
+    "Qaysi kun?": ["Какой день?", "Which day?"], "Qaysi dars?": ["Какой урок?", "Which lesson?"], "Qo‘shimcha izoh (ixtiyoriy)": ["Комментарий (необязательно)", "Note (optional)"],
+    "Ustoz va ma’muriyat oldindan xabardor bo‘ladi.": ["Преподаватель и администрация будут предупреждены заранее.", "The teacher and the office will be notified in advance."],
+    "Sababni tanlang": ["Выберите причину", "Choose a reason"], "Ariza yuborildi": ["Заявка отправлена", "Request sent"], "Darsga kela olmaydi": ["Не сможет прийти", "Can't attend"],
+    // --- davomat (o'quvchi)
+    "Davomat va uyga vazifa": ["Посещаемость и ДЗ", "Attendance and homework"], "Oxirgi 3 oy ko‘rsatiladi": ["Показаны последние 3 месяца", "Last 3 months shown"],
+    "Oxirgi darslar": ["Последние уроки", "Recent lessons"], "Darslar": ["Уроки", "Lessons"], "Hali belgilangan dars yo‘q": ["Пока нет отмеченных уроков", "No marked lessons yet"],
+    "vazifa to‘liq": ["ДЗ выполнено", "homework done"], "to‘liq": ["полностью", "done"], "chala": ["частично", "partly"], "bajarmagan": ["не выполнено", "not done"], "kelmadi": ["не пришёл", "absent"],
+    "kechikdi": ["опоздал", "late"], "kechikib keldi": ["опоздал", "came late"], "keldi": ["пришёл", "present"], "sababli": ["по причине", "excused"],
+    // --- to'lov
+    "To‘lovlar": ["Платежи", "Payments"], "Oylik to‘lovlar holati": ["Статус ежемесячных оплат", "Monthly payment status"], "Oyiga": ["В месяц", "Per month"], "Oylik to‘lov": ["Ежемесячная оплата", "Monthly fee"],
+    "To‘lovlar tarixi": ["История платежей", "Payment history"], "Karta raqami": ["Номер карты", "Card number"], "Chekni ma’muriyatga yuborish": ["Отправить чек администрации", "Send receipt to the office"],
+    "To‘lagach, chekni ma’muriyatga yuboring — to‘lov kiritilganda sizga chek keladi.": ["После оплаты отправьте чек администрации — когда платёж внесут, вам придёт квитанция.", "After paying, send the receipt to the office — you'll get a confirmation once it's recorded."],
+    "To‘lov ma’lumoti yo‘q": ["Нет данных об оплате", "No payment info"], "Qarz yo‘q": ["Долгов нет", "No debt"], "To‘lanmagan": ["Не оплачено", "Unpaid"], "narx yo‘q": ["без цены", "no price"],
+    "chegirma": ["скидка", "discount"],
+    // --- profil
+    "Guruhlar": ["Группы", "Groups"], "Ota-onangizni ulang": ["Подключите родителей", "Connect your parents"],
+    "Bu havolani ota-onangizga yuboring — ular davomat va natijalaringizni bilib turadi.": ["Отправьте эту ссылку родителям — они будут видеть посещаемость и результаты.", "Send this link to your parents — they'll see your attendance and results."],
+    "Havolani nusxalash": ["Скопировать ссылку", "Copy link"], "Markaz haqida fikr, taklif yoki shikoyat": ["Отзыв, предложение или жалоба о центре", "Feedback, idea or complaint about the center"],
+    "ulanmagan": ["не подключён", "not connected"], "Telefon": ["Телефон", "Phone"],
+    // --- markaz, kurslar, ustozlar
+    "Mavjud kurslar": ["Доступные курсы", "Available courses"], "Yozilish": ["Записаться", "Enroll"], "Do‘stimni yozish": ["Записать друга", "Refer a friend"], "Ustozlarimiz": ["Наши преподаватели", "Our teachers"],
+    "Hammasi": ["Все", "All"], "Markazga xabar": ["Сообщение в центр", "Message the center"], "Fikr yozish": ["Написать отзыв", "Write feedback"],
+    "Taklif, kamchilik yoki minnatdorchilik — faqat rahbariyat ko‘radi.": ["Предложение, недостаток или благодарность — видит только руководство.", "Ideas, issues or thanks — only management sees it."],
+    "Manzil": ["Адрес", "Address"], "Ish vaqti": ["Часы работы", "Opening hours"], "Xaritada": ["На карте", "On the map"], "Sayt": ["Сайт", "Website"], "Qo‘ng‘iroq": ["Позвонить", "Call"],
+    "so‘m / oy": ["сум / мес", "UZS / mo"], "so‘m/oy": ["сум/мес", "UZS/mo"], "so‘m": ["сум", "UZS"], "Kurslar ro‘yxati tez orada": ["Список курсов скоро появится", "Course list coming soon"],
+    "Kursga yozilish": ["Запись на курс", "Course enrollment"], "Ma’muriyat siz bilan bog‘lanib, guruh va vaqtni kelishadi.": ["Администрация свяжется с вами и согласует группу и время.", "The office will contact you to agree on a group and time."],
+    "Do‘stingiz yoki tanishingiz ma’lumotini yozing — ma’muriyat u bilan bog‘lanadi.": ["Укажите данные друга или знакомого — администрация с ним свяжется.", "Enter your friend's details — the office will contact them."],
+    "Ismi": ["Имя", "Name"], "Telefoni": ["Телефон", "Phone"], "Izoh (ixtiyoriy)": ["Комментарий (необязательно)", "Note (optional)"], "Ariza yuborish": ["Отправить заявку", "Send request"],
+    "Ariza yuborildi!": ["Заявка отправлена!", "Request sent!"], "Ma’muriyat tez orada bog‘lanadi.": ["Администрация скоро свяжется.", "The office will contact you soon."],
+    "Do‘stingizni taklif qilganingiz uchun rahmat!": ["Спасибо, что пригласили друга!", "Thanks for referring a friend!"], "Ismini yozing": ["Укажите имя", "Enter the name"],
+    "Telefon raqamini to‘g‘ri yozing": ["Введите правильный номер телефона", "Enter a valid phone number"],
+    "Masalan: 8-sinf, kechki vaqt qulay": ["Например: 8 класс, удобно вечером", "E.g. 8th grade, evenings work best"], "Masalan: qaysi vaqt qulay": ["Например: какое время удобно", "E.g. which time suits you"],
+    "Familiya Ism": ["Фамилия Имя", "Last name First name"],
+    "Toifa": ["Категория", "Category"], "Tajriba": ["Опыт", "Experience"], "Markazimizda": ["В нашем центре", "With us"], "yangi": ["новый", "new"],
+    "Sertifikatlar": ["Сертификаты", "Certificates"], "Erishgan natijalari": ["Достижения учеников", "Student results"], "Ma’lumoti": ["Образование", "Education"], "Ish tajribasi": ["Опыт работы", "Work experience"],
+    "Qanday darslar": ["Какие занятия", "Lessons"], "Dars tili": ["Язык занятий", "Teaching language"], "O‘zi haqida": ["О себе", "About"], "Guruhlari": ["Группы", "Groups"],
+    "ustozi": ["— преподаватель", "teacher"], "Yosh mutaxassis": ["Молодой специалист", "Early-career teacher"], "yil tajriba": ["лет опыта", "years' experience"],
+    "birinchi ish joyi": ["первое место работы", "first workplace"], "Ustoz hali anketasini to‘ldirmagan": ["Преподаватель ещё не заполнил анкету", "The teacher hasn't filled in the profile yet"],
+    "Oliy toifa": ["Высшая категория", "Highest category"], "1-toifa": ["1-я категория", "1st category"], "2-toifa": ["2-я категория", "2nd category"], "Mutaxassis": ["Специалист", "Specialist"], "Toifasiz": ["Без категории", "No category"],
+    "Oliy (magistr)": ["Высшее (магистр)", "Master's degree"], "Oliy (bakalavr)": ["Высшее (бакалавр)", "Bachelor's degree"], "Tugallanmagan oliy (talaba)": ["Неоконченное высшее (студент)", "Undergraduate (student)"], "O‘rta maxsus": ["Среднее специальное", "Vocational"],
+    "Boshlang‘ich": ["Начальный", "Beginner"], "O‘rta": ["Средний", "Intermediate"], "Yuqori": ["Продвинутый", "Advanced"], "Imtihonga tayyorlov": ["Подготовка к экзаменам", "Exam prep"],
+    "Olimpiadaga tayyorlov": ["Подготовка к олимпиадам", "Olympiad prep"], "Maktab dasturi": ["Школьная программа", "School curriculum"],
+    "O‘zbek": ["Узбекский", "Uzbek"], "Rus": ["Русский", "Russian"], "Ingliz": ["Английский", "English"], "Qoraqalpoq": ["Каракалпакский", "Karakalpak"],
+    "Ingliz tili": ["Английский язык", "English"], "Rus tili": ["Русский язык", "Russian"], "Matematika": ["Математика", "Math"], "Fizika": ["Физика", "Physics"], "Kimyo": ["Химия", "Chemistry"],
+    "Biologiya": ["Биология", "Biology"], "Ona tili": ["Родной язык", "Native language"], "Tarix": ["История", "History"], "Informatika": ["Информатика", "Computer science"],
+    // --- fikr
+    "Fikr va takliflar": ["Отзывы и предложения", "Feedback"], "Yozganingizni": ["Написанное вами видит", "What you write is seen"], "faqat markaz rahbariyati": ["только руководство центра", "only by the center's management"],
+    "ko‘radi. Boshqa o‘quvchilar, ota-onalar va ustozlarga ko‘rinmaydi.": [". Другие ученики, родители и преподаватели не видят.", ". Other students, parents and teachers can't see it."],
+    "Nima haqida?": ["О чём?", "About what?"], "Kamchilik": ["Недостаток", "Issue"], "Taklif": ["Предложение", "Idea"], "Yutuq / minnatdorchilik": ["Успех / благодарность", "Praise / thanks"], "Shikoyat": ["Жалоба", "Complaint"], "Boshqa": ["Другое", "Other"],
+    "Markazni baholang (ixtiyoriy)": ["Оцените центр (необязательно)", "Rate the center (optional)"], "Ustozlar": ["Преподаватели", "Teachers"], "Xona va sharoit": ["Помещение и условия", "Rooms and facilities"],
+    "Dars jadvali": ["Расписание", "Schedule"], "Narx": ["Цена", "Price"], "Ma’muriyat muomalasi": ["Отношение администрации", "Office service"], "Fikringiz": ["Ваш отзыв", "Your feedback"],
+    "Masalan: nima yetishmayapti, nimani yaxshilash kerak, nima yoqdi...": ["Например: чего не хватает, что улучшить, что понравилось...", "E.g. what's missing, what to improve, what you liked..."],
+    "Oldingi fikrlarim": ["Мои прошлые отзывы", "My previous feedback"], "Ma’muriyat javobi": ["Ответ администрации", "Office reply"], "Ko‘rib chiqilmoqda": ["На рассмотрении", "Under review"],
+    "Fikringizni yozing yoki baho qo‘ying": ["Напишите отзыв или поставьте оценку", "Write feedback or give a rating"], "Rahmat! Fikringiz ma’muriyatga yetkazildi": ["Спасибо! Отзыв передан администрации", "Thanks! Your feedback was delivered"],
+    "Rahmat! Fikringiz faqat ma’muriyatga yetkazildi": ["Спасибо! Отзыв передан только администрации", "Thanks! Only the office will see it"],
+    // --- ustoz: bugun, guruh, darslar, davomat
+    "Bugungi darslar": ["Уроки сегодня", "Today's lessons"], "davomat va uyga vazifa": ["посещаемость и ДЗ", "attendance and homework"],
+    "Bugun dars yo‘q. Boshqa kun uchun guruhni ochib, davomatni belgilashingiz mumkin.": ["Сегодня уроков нет. Для другого дня откройте группу и отметьте посещаемость.", "No lessons today. To mark another day, open the group."],
+    "Yakunlandi": ["Завершён", "Finished"], "kela olmasligini bildirgan": ["предупредил(и) об отсутствии", "said they can't come"],
+    "Anketangizni to‘ldiring": ["Заполните анкету", "Fill in your profile"], "Tajriba, sertifikat va yutuqlaringizni o‘quvchilar ko‘radi": ["Ученики увидят ваш опыт, сертификаты и достижения", "Students will see your experience, certificates and results"],
+    "Kim keldi?": ["Кто пришёл?", "Who came?"], "Yuborish": ["Отправить", "Send"], "Hamma keldi": ["Все пришли", "Everyone came"], "kishi kelmadi": ["не пришли", "absent"],
+    "Kelmaganning": ["Нажмите на", "Tap"], "ustiga bosing": ["отсутствующего", "absent students"], "qizil bo‘ladi.": ["станет красным.", "they turn red."], "kechikib kelgan bo‘lsa.": ["если опоздал.", "if late."],
+    "Uyga vazifani kim qildi?": ["Кто сделал домашнее задание?", "Who did the homework?"], "Hammasi «bajardi» turibdi — faqat": ["Сейчас у всех «сделал» — измените только", "Everyone is marked “done” — change only"],
+    "bajarmaganlarni": ["тех, кто не сделал", "those who didn't"], "o‘zgartiring.": ["", ""], "Bajardi": ["Сделал", "Done"], "Chala": ["Частично", "Partly"], "Qilmadi": ["Не сделал", "Not done"],
+    "Hech kim kelmadi": ["Никто не пришёл", "Nobody came"], "kishi vazifani to‘liq qilmagan": ["не выполнили ДЗ полностью", "didn't fully do the homework"],
+    "Bugungi dars xulosasi": ["Итоги урока", "Lesson summary"], "A’lo — keldi, vazifa to‘liq": ["Отлично — пришли, ДЗ выполнено", "Great — present, homework done"], "Kelmadi": ["Не пришли", "Absent"],
+    "Kechikdi": ["Опоздали", "Late"], "Vazifa to‘liq emas": ["ДЗ не полностью", "Homework incomplete"], "Keyingi darsga uyga vazifa": ["ДЗ к следующему уроку", "Homework for next lesson"],
+    "Masalan: 45-bet, 3–7-mashqlar": ["Например: стр. 45, упр. 3–7", "E.g. page 45, ex. 3–7"], "Ota-onalarga dars natijasi yuborilsinmi?": ["Отправить родителям итоги урока?", "Send lesson results to parents?"],
+    "Hammaga": ["Всем", "Everyone"], "Faqat muammolilarga": ["Только с проблемами", "Only issues"], "Yubormaslik": ["Не отправлять", "Don't send"],
+    "o‘quvchining ota-onasiga": ["родителям учеников", "students' parents"], "xabar boradi": ["придёт сообщение", "will get a message"], "a’lochilarga «Barakalla 👏»": ["отличникам «Молодец 👏»", "top students get “Well done 👏”"],
+    "Faqat": ["Только", "Only"], "muammo bo‘lgan o‘quvchining ota-onasiga xabar boradi.": ["родителям учеников с проблемами придёт сообщение.", "parents of students with issues will be messaged."],
+    "Ota-onalarga xabar": ["Родителям сообщение", "Parents"], "yuborilmaydi": ["не отправляется", "won't be messaged"], "davomat faqat saqlanadi.": ["посещаемость только сохраняется.", "attendance is only saved."],
+    "Uyga vazifani o‘quvchi va ota-onalarga yuborish": ["Отправить ДЗ ученикам и родителям", "Send homework to students and parents"],
+    "Yakunlash va yuborish": ["Завершить и отправить", "Finish and send"], "Yakunlash (xabarsiz)": ["Завершить (без сообщений)", "Finish (no messages)"], "Qayta saqlash": ["Сохранить снова", "Save again"],
+    "Faqat saqlash": ["Только сохранить", "Save only"], "yakunlangan": ["завершён", "finished"],
+    "Guruh yo‘q": ["Групп нет", "No groups"], "Hali guruh yo‘q": ["Пока нет групп", "No groups yet"], "Guruhda o‘quvchi yo‘q": ["В группе нет учеников", "No students in the group"],
+    "Hali o‘quvchi yo‘q — taklif havolasini yuboring yoki qo‘lda qo‘shing.": ["Учеников пока нет — отправьте ссылку-приглашение или добавьте вручную.", "No students yet — send the invite link or add manually."],
+    "Guruhga taklif havolasi": ["Ссылка-приглашение в группу", "Group invite link"], "Qo‘shilish so‘rovlari": ["Запросы на вступление", "Join requests"],
+    "Guruhdan chiqarish": ["Исключить из группы", "Remove from group"], "Chiqarish": ["Исключить", "Remove"], "Nega ketyapti?": ["Почему уходит?", "Why are they leaving?"],
+    "Masalan: oilasi boshqa shaharga ko‘chdi": ["Например: семья переехала в другой город", "E.g. the family moved to another city"],
+    "Guruh ro‘yxatdan olinadi, tarix saqlanadi.": ["Ученик убирается из группы, история сохраняется.", "Removed from the group; history is kept."],
+    "Ota-onaga yozish": ["Написать родителям", "Message parents"], "Raqam yo‘q": ["Нет номера", "No number"], "Ota-ona tel.": ["Тел. родителей", "Parent phone"],
+    "Davomat (oy)": ["Посещаемость (мес.)", "Attendance (month)"], "Ma’lumotlar to‘liq emas": ["Данные неполные", "Details incomplete"], "Telegramga ulash": ["Подключить к Telegram", "Connect to Telegram"],
+    "O‘quvchiga yuboring — bossa, botda o‘z ma’lumotlarini ko‘radi": ["Отправьте ученику — по ссылке он увидит свои данные в боте", "Send to the student — tapping it shows their data in the bot"],
+    "Ota-onani ulash havolasi": ["Ссылка для подключения родителей", "Parent link"], "Telegramsiz": ["без Telegram", "no Telegram"],
+    "Xabar yozish": ["Написать сообщение", "Write a message"], "Kimga": ["Кому", "To"], "Ota-onaga": ["Родителям", "Parents"], "O‘quvchiga": ["Ученику", "Student"], "Ikkalasiga": ["Обоим", "Both"],
+    "Tayyor matnlar": ["Готовые тексты", "Templates"], "Xabaringizni yozing...": ["Напишите сообщение...", "Type your message..."],
+    "ota-onasi Telegramga ulanmagan, qo‘ng‘iroq qiling": ["родители не подключены к Telegram, позвоните", "parents aren't on Telegram — please call"],
+    "Farzandingiz bugun darsga kelmadi. Sababini bilsak bo‘ladimi?": ["Ваш ребёнок сегодня не пришёл на урок. Можно узнать причину?", "Your child missed today's lesson. May we ask why?"],
+    "Farzandingiz ketma-ket darslarni qoldiryapti. Iltimos, biz bilan bog‘laning.": ["Ваш ребёнок пропускает уроки подряд. Пожалуйста, свяжитесь с нами.", "Your child has missed several lessons in a row. Please contact us."],
+    "Farzandingiz uyga vazifani muntazam bajarmayapti. Iltimos, nazorat qiling.": ["Ваш ребёнок регулярно не делает ДЗ. Пожалуйста, проконтролируйте.", "Your child often skips homework. Please keep an eye on it."],
+    "Farzandingiz darslarda faol, natijasi yaxshi. Barakalla! 👏": ["Ваш ребёнок активен на уроках, хорошие результаты. Молодец! 👏", "Your child is active in class with good results. Well done! 👏"],
+    "Xabar matnini yozing": ["Напишите текст сообщения", "Write the message text"], "Xabarlar": ["Сообщения", "Messages"], "Yangi xabar": ["Новое сообщение", "New message"],
+    "O‘quvchilar va ota-onalarga bot orqali xabar yuboring.": ["Отправляйте сообщения ученикам и родителям через бота.", "Message students and parents via the bot."],
+    "Xabar yuborish": ["Отправить сообщение", "Send a message"], "Ota-onalarga ham yuborilsin": ["Отправить и родителям", "Send to parents too"], "Matn": ["Текст", "Text"],
+    "Masalan: Ertaga darslar 1 soat kechroq boshlanadi.": ["Например: завтра уроки начнутся на час позже.", "E.g. Tomorrow lessons start an hour later."],
+    "Rahbariyatga": ["Руководству", "To management"], "Fikr va taklif yozish": ["Написать отзыв", "Write feedback"],
+    "Markazda nima yetishmayapti, qanday kamchilik yoki yutuq bor — yozing. Faqat rahbariyat ko‘radi.": ["Чего не хватает в центре, какие недостатки или успехи — напишите. Видит только руководство.", "What's missing, any issues or wins — write it. Only management sees it."],
+    "Guruh": ["Группа", "Group"], "Jadval": ["Расписание", "Schedule"], "Xona": ["Кабинет", "Room"], "Ustoz yo‘q": ["Без преподавателя", "No teacher"],
+    // --- anketa
+    "Ustoz anketasi": ["Анкета преподавателя", "Teacher profile"], "Bu ma’lumot rahbariyatga va": ["Эту информацию видят руководство и", "This is visible to management and"],
+    "barcha o‘quvchilarga": ["все ученики", "all students"], "«🏫 Markaz → Ustozlarimiz» bo‘limida ko‘rinadi. Telefon raqam ko‘rinmaydi. * — majburiy": ["в разделе «🏫 Центр → Наши преподаватели». Номер телефона не виден. * — обязательно", "in “🏫 Center → Our teachers”. Your phone number is hidden. * — required"],
+    "Toifangiz": ["Ваша категория", "Your category"], "Ma’lumotingiz": ["Ваше образование", "Your education"], "OTM va mutaxassislik": ["Вуз и специальность", "University and major"],
+    "Masalan: UrDU, Ingliz filologiyasi (2015)": ["Например: УрГУ, английская филология (2015)", "E.g. UrSU, English philology (2015)"], "Bu mening birinchi ish joyim": ["Это моё первое место работы", "This is my first job"],
+    "Tajriba (yil)": ["Опыт (лет)", "Experience (years)"], "Markazda qachondan": ["В центре с", "At the center since"], "Jami nechta o‘quvchi o‘qitgansiz (taxminan)": ["Сколько учеников вы обучили (примерно)", "How many students you've taught (approx.)"],
+    "Sertifikatlar (har birini yangi qatordan)": ["Сертификаты (каждый с новой строки)", "Certificates (one per line)"], "Erishgan natijalaringiz (har birini yangi qatordan)": ["Ваши достижения (каждое с новой строки)", "Your results (one per line)"],
+    "Oldin ishlagan joylaringiz (har birini yangi qatordan)": ["Прежние места работы (каждое с новой строки)", "Previous workplaces (one per line)"], "Qaysi darajalarni o‘qitasiz": ["Какие уровни преподаёте", "Levels you teach"],
+    "Kimlar uchun": ["Для кого", "For whom"], "Masalan: 5–11-sinf yoki 10 yoshdan kattalar": ["Например: 5–11 классы или старше 10 лет", "E.g. grades 5–11 or 10+ years old"],
+    "O‘zingiz haqingizda / dars uslubingiz": ["О себе / ваш стиль преподавания", "About you / teaching style"], "Qisqacha: qanday o‘qitasiz, nimaga e’tibor berasiz": ["Кратко: как вы преподаёте, на что обращаете внимание", "Briefly: how you teach and what you focus on"],
+    "Toifa va ma’lumotingizni tanlang": ["Выберите категорию и образование", "Choose your category and education"], "Tajriba yilini yozing yoki «birinchi ish joyim»ni belgilang": ["Укажите опыт или отметьте «первое место работы»", "Enter years of experience or tick “first job”"],
+    "Anketa saqlandi": ["Анкета сохранена", "Profile saved"], "Anketani to‘ldirish": ["Заполнить анкету", "Fill in the profile"], "Hali to‘ldirilmagan": ["Ещё не заполнена", "Not filled in yet"], "To‘ldirilgan": ["Заполнено", "Completed"],
+    "Toifa, tajriba, sertifikatlar va yutuqlaringiz — rahbariyat va o‘quvchilar ko‘radi.": ["Категорию, опыт, сертификаты и достижения увидят руководство и ученики.", "Management and students will see your category, experience, certificates and results."],
+    "O‘quvchilar qanday ko‘radi": ["Как видят ученики", "Preview as student"], "Arizangiz rahbariyat tomonidan ko‘rib chiqilmoqda.": ["Ваша заявка на рассмотрении у руководства.", "Your application is being reviewed."],
+    // --- qo'shimcha
+    "Shu oy to‘lov": ["Оплата за этот месяц", "Paid this month"], "Shu oy": ["Этот месяц", "This month"], "hali dars belgilanmagan": ["уроки ещё не отмечены", "no lessons marked yet"],
+    "Ism yoki telefon bo‘yicha qidirish": ["Поиск по имени или телефону", "Search by name or phone"], "Qarzdorlar": ["Должники", "With debt"], "To‘liq emas": ["Неполные данные", "Incomplete"],
+    "Qaysi guruhdan": ["Из какой группы", "From which group"], "Qaysi dars": ["Какой урок", "Which lesson"], "Ota-onasining ismi": ["Имя родителя", "Parent's name"], "Ota-onasining telefoni": ["Телефон родителя", "Parent's phone"],
+    "O‘quvchining telefoni": ["Телефон ученика", "Student's phone"], "Familiya va ism": ["Фамилия и имя", "Full name"], "Masalan: o‘z xohishi bilan ketdi": ["Например: ушёл по собственному желанию", "E.g. left voluntarily"],
+    "To‘lov qimmat": ["Дорого", "Too expensive"], "Vaqt to‘g‘ri kelmadi": ["Не подошло время", "Schedule didn't fit"], "Sifatdan norozi": ["Недоволен качеством", "Unhappy with quality"],
+    "Ustozdan norozi": ["Недоволен преподавателем", "Unhappy with the teacher"], "Ko‘chib ketdi": ["Переехал", "Moved away"], "Boshqa markazga o‘tdi": ["Перешёл в другой центр", "Moved to another center"],
+    "Kursni tugatdi": ["Окончил курс", "Finished the course"], "Maktab/o‘qish bilan band": ["Занят учёбой", "Busy with school"], "Sog‘lig‘i sababli": ["По здоровью", "Health reasons"],
+    "Qiziqishi yo‘qoldi": ["Пропал интерес", "Lost interest"], "Natija ko‘rmadi": ["Не увидел результата", "Saw no results"], "Intizom (markaz chiqardi)": ["Дисциплина (исключён центром)", "Discipline (removed by center)"],
+    "Boshqa sabab": ["Другая причина", "Other reason"], "Izoh": ["Комментарий", "Note"], "Bu guruh bo‘yicha qarzi bor": ["Есть долг по этой группе", "Has debt in this group"],
+    "Chiqarilgandan keyin ham to‘lovlar tarixida qoladi.": ["После исключения останется в истории платежей.", "It stays in payment history after removal."],
+    "Kelmaganlar": ["Отсутствующие", "Absent"], "belgilangan": ["отмечено", "marked"], "dars": ["урок", "lesson"],
+    // --- oylar va kunlar (to'liq)
+    "Dushanba": ["Понедельник", "Monday"], "Seshanba": ["Вторник", "Tuesday"], "Chorshanba": ["Среда", "Wednesday"], "Payshanba": ["Четверг", "Thursday"], "Juma": ["Пятница", "Friday"], "Shanba": ["Суббота", "Saturday"], "Yakshanba": ["Воскресенье", "Sunday"],
+    "Du": ["Пн", "Mon"], "Se": ["Вт", "Tue"], "Chor": ["Ср", "Wed"], "Pay": ["Чт", "Thu"], "Ju": ["Пт", "Fri"], "Sha": ["Сб", "Sat"], "Yak": ["Вс", "Sun"],
+    "Yanvar": ["Январь", "January"], "Fevral": ["Февраль", "February"], "Mart": ["Март", "March"], "Aprel": ["Апрель", "April"], "May": ["Май", "May"], "Iyun": ["Июнь", "June"],
+    "Iyul": ["Июль", "July"], "Avgust": ["Август", "August"], "Sentyabr": ["Сентябрь", "September"], "Oktyabr": ["Октябрь", "October"], "Noyabr": ["Ноябрь", "November"], "Dekabr": ["Декабрь", "December"],
+    // --- serverdan keladigan qisqa javoblar
+    "Yuborildi": ["Отправлено", "Sent"], "Belgilandi": ["Отмечено", "Marked"], "Qabul qilindi": ["Принято", "Accepted"], "Rad etildi": ["Отклонено", "Declined"], "Guruhga qo‘shildi": ["Добавлен в группу", "Added to group"],
+    "Davomat saqlandi. Ota-onalarga xabar yuborilmadi": ["Посещаемость сохранена. Родителям ничего не отправлено", "Attendance saved. No messages sent to parents"],
+    "Ota-onalarga yuborildi": ["Отправлено родителям", "Sent to parents"], "ta xabar": ["сообщ.", "messages"], "Hamma uyga vazifani to‘liq bajardi": ["Все выполнили ДЗ полностью", "Everyone completed the homework"],
+    "Muammolar": ["Проблемы", "Issues"], "Hali belgilanmagan": ["Ещё не отмечены", "Not yet marked"], "Vazifa yuborildi": ["ДЗ отправлено", "Homework sent"], "Uyga vazifani yozing": ["Напишите ДЗ", "Write the homework"],
+    "Ota-ona Telegramga ulanmagan": ["Родители не подключены к Telegram", "Parent isn't on Telegram"], "Qo‘ng‘iroq qiling": ["Позвоните", "Please call"],
+    "Ariza yuborildi! Ma’muriyat tez orada bog‘lanadi": ["Заявка отправлена! Администрация скоро свяжется", "Request sent! The office will contact you soon"],
+    "Bir soatda 5 tadan ko‘p ariza yuborib bo‘lmaydi": ["Не больше 5 заявок в час", "No more than 5 requests per hour"], "Ko‘p xato.": ["Слишком много ошибок.", "Too many attempts."],
+    "daqiqadan keyin urining": ["мин. — попробуйте снова", "min — try again"], "Noma’lum amal": ["Неизвестное действие", "Unknown action"]
+  };
+  var LANG = "uz"; try{ LANG = localStorage.getItem("zm_lang") || ""; }catch(e){}
+  var LNAMES = {uz: "🇺🇿 O‘zbekcha", kr: "🇺🇿 Ўзбекча", ru: "🇷🇺 Русский", en: "🇬🇧 English"};
+  var DAYS_L = {ru: ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"], en: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]};
+  var MON_L = {ru: ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],
+               en: ["January","February","March","April","May","June","July","August","September","October","November","December"]};
+  var I18K = Object.keys(I18N).sort(function(a, b){ return b.length - a.length; });
+  var LETTER = /[A-Za-z‘’ʻʼ'`Ѐ-ӿ]/;
+  function trOn(){ return LANG && LANG !== "uz" && ROLE && ROLE !== "admin"; }
+  function plRu(n, a, b, c){ n = Math.abs(n) % 100; var m = n % 10; return n > 10 && n < 20 ? c : m === 1 ? a : m >= 2 && m <= 4 ? b : c; }
+  var RULES = [
+    [/(\d[\d ]*)\+? ?o‘quvchi(ning)?\b/g, function(m, n){ var k = +String(n).replace(/\s/g, ""); return LANG === "ru" ? n + " " + plRu(k, "ученик", "ученика", "учеников") : n + (k === 1 ? " student" : " students"); }],
+    [/(\d+) guruh\b/g, function(m, n){ return LANG === "ru" ? n + " " + plRu(+n, "группа", "группы", "групп") : n + (+n === 1 ? " group" : " groups"); }],
+    [/(\d+) yil tajriba\b/g, function(m, n){ return LANG === "ru" ? "опыт " + n + " " + plRu(+n, "год", "года", "лет") : n + " years' experience"; }],
+    [/(\d+) marta kechikkan\b/g, function(m, n){ return LANG === "ru" ? "опозданий: " + n : n + " late"; }],
+    [/(\d+) dars\b/g, function(m, n){ return LANG === "ru" ? n + " " + plRu(+n, "урок", "урока", "уроков") : n + (+n === 1 ? " lesson" : " lessons"); }],
+    [/(\d+) yil\b/g, function(m, n){ return LANG === "ru" ? n + " " + plRu(+n, "год", "года", "лет") : n + (+n === 1 ? " year" : " years"); }],
+    [/(\d+) kishi\b/g, function(m, n){ return LANG === "ru" ? n + " " + plRu(+n, "человек", "человека", "человек") : n + (+n === 1 ? " person" : " people"); }],
+    [/(\d+) daqiqa\b/g, function(m, n){ return LANG === "ru" ? n + " мин" : n + " min"; }],
+    [/(\d+) marta\b/g, function(m, n){ return LANG === "ru" ? n + " " + plRu(+n, "раз", "раза", "раз") : n + (+n === 1 ? " time" : " times"); }],
+    [/(\d+) ta\b/g, "$1"],
+    [/(\d+)-([a-z‘’]+)gacha\b/gi, function(m, d, mo){ return LANG === "ru" ? "до " + d + "-го" : "by the " + d + "th"; }],
+    [/(\d+)–(\d+)-sinf\b/g, function(m, a, b){ return LANG === "ru" ? a + "–" + b + " классы" : "grades " + a + "–" + b; }],
+    [/(\d+)-sinf\b/g, function(m, n){ return LANG === "ru" ? n + " класс" : "grade " + n; }]
+  ];
+  function trLatin(s){
+    var li = LANG === "ru" ? 0 : 1, keep = [];
+    RULES.forEach(function(r){ s = s.replace(r[0], function(){ var v = typeof r[1] === "string" ? r[1].replace("$1", arguments[1]) : r[1].apply(null, arguments); keep.push(v); return "\u0001" + (keep.length - 1) + "\u0002"; }); });
+    for (var i = 0; i < I18K.length; i++){
+      var k = I18K[i], from = 0, p;
+      while ((p = s.indexOf(k, from)) >= 0){
+        var b4 = p ? s.charAt(p - 1) : "", af = s.charAt(p + k.length);
+        if ((b4 && LETTER.test(b4) && LETTER.test(k.charAt(0))) || (af && LETTER.test(af) && LETTER.test(k.charAt(k.length - 1)))){ from = p + 1; continue; }
+        keep.push(I18N[k][li]); var tok = "\u0001" + (keep.length - 1) + "\u0002";
+        s = s.slice(0, p) + tok + s.slice(p + k.length); from = p + tok.length;
+      }
+    }
+    return s.replace(/\u0001(\d+)\u0002/g, function(m, n){ return keep[+n]; }).replace(/\s+([.,])/g, "$1");
+  }
+  // --- lotin -> kirill (botdagi lang.py bilan bir xil qoidalar)
+  var KR_PROT = {ZAMIN: 1, education: 1, Telegram: 1, PDF: 1, QR: 1, SMS: 1, ID: 1, CEFR: 1, IELTS: 1, SAT: 1, TKT: 1, TikTok: 1, Instagram: 1, YouTube: 1, PIN: 1, OK: 1, Payme: 1, Click: 1, Humo: 1, Uzcard: 1, DTM: 1, Band: 1, General: 1, mock: 1, Mock: 1};
+  var KR_MAP = {a: "а", b: "б", d: "д", f: "ф", g: "г", h: "ҳ", i: "и", j: "ж", k: "к", l: "л", m: "м", n: "н", o: "о", p: "п", q: "қ", r: "р", s: "с", t: "т", u: "у", v: "в", x: "х", y: "й", z: "з", c: "с", w: "в"};
+  function caseLike(src, out){ return src.length > 1 && src === src.toUpperCase() && src !== src.toLowerCase() ? out.toUpperCase() : (src.charAt(0) !== src.charAt(0).toLowerCase() ? out.charAt(0).toUpperCase() + out.slice(1) : out); }
+  function wordKr(w){
+    if (KR_PROT[w] || (w.length > 1 && w === w.toUpperCase() && /[A-Z]/.test(w) && w.length <= 5)) return w;
+    var res = "", lw = w.toLowerCase(), i = 0, n = w.length, pv = true;
+    while (i < n){
+      var c = lw.charAt(i), two = lw.substr(i, 2), pc = null, adv = 1;
+      if ((c === "o" || c === "g") && i + 1 < n && "‘ʻ'`".indexOf(w.charAt(i + 1)) >= 0){ pc = c === "o" ? "ў" : "ғ"; adv = 2; }
+      else if (two === "sh"){ pc = "ш"; adv = 2; } else if (two === "ch"){ pc = "ч"; adv = 2; } else if (two === "ya"){ pc = "я"; adv = 2; }
+      else if (two === "yo" && !(i + 2 < n && "‘ʻ'`".indexOf(w.charAt(i + 2)) >= 0)){ pc = "ё"; adv = 2; } else if (two === "yu"){ pc = "ю"; adv = 2; } else if (two === "ye"){ pc = "е"; adv = 2; }
+      else if (c === "e"){ pc = (i === 0 || pv) ? "э" : "е"; }
+      else if ("’ʼ‘ʻ'`".indexOf(w.charAt(i)) >= 0){ pc = "ъ"; }
+      else pc = KR_MAP[c] || w.charAt(i);
+      var src = w.substr(i, adv);
+      res += /[а-яёўқғҳ]/i.test(pc) ? caseLike(src, pc) : pc;
+      pv = "aeiou‘ʻ".indexOf(lw.charAt(i + adv - 1)) >= 0 || "аэеиоуёюяў".indexOf(pc) >= 0;
+      i += adv;
+    }
+    return res;
+  }
+  function toKr(s){ return s.split(/(https?:\/\/\S+|@\w+|[\w.+-]+@[\w-]+\.[\w.]+)/).map(function(p, k){ return k % 2 ? p : p.replace(/[A-Za-z‘’ʻʼ'`]+/g, function(w){ return wordKr(w); }); }).join(""); }
+  function trText(s){ if (!trOn() || !s || !/[A-Za-z]/.test(s)) return s; return LANG === "kr" ? toKr(s) : trLatin(s); }
+  var TR_DONE = new WeakMap();
+  function trNode(root){
+    if (!trOn()) return;
+    var skip = function(el){ return el && el.closest && el.closest('script,style,textarea,.notr,.tpl,[style*="pre-wrap"]'); };
+    var w = document.createTreeWalker(root.nodeType === 3 ? root.parentNode || document.body : root, NodeFilter.SHOW_TEXT), n;
+    var list = []; if (root.nodeType === 3) list.push(root); else while ((n = w.nextNode())) list.push(n);
+    list.forEach(function(t){ if (TR_DONE.get(t) === t.nodeValue) return; var el = t.parentElement; if (!el || (LANG !== "kr" && skip(el)) || (LANG === "kr" && el.closest("script,style,textarea"))) return;
+      var v = trText(t.nodeValue); if (v !== t.nodeValue) t.nodeValue = v; TR_DONE.set(t, t.nodeValue); });
+    if (root.querySelectorAll) Array.prototype.forEach.call([root].filter(function(x){ return x.hasAttribute && (x.hasAttribute("placeholder") || x.hasAttribute("title")); }).concat(Array.prototype.slice.call(root.querySelectorAll("[placeholder],[title]"))), function(e){
+      ["placeholder", "title"].forEach(function(a){ var v = e.getAttribute(a); if (v && e.dataset["tr" + a] !== v){ var nv = trText(v); e.setAttribute(a, nv); e.dataset["tr" + a] = nv; } }); });
+  }
+  var TR_OBS = new MutationObserver(function(ms){ if (!trOn()) return; ms.forEach(function(m){
+    if (m.type === "characterData") trNode(m.target); else Array.prototype.forEach.call(m.addedNodes, function(x){ if (x.nodeType === 1 || x.nodeType === 3) trNode(x); }); }); });
+  TR_OBS.observe(document.body, {childList: true, subtree: true, characterData: true});
+  function applyLangData(){
+    if (!ME) return;
+    ME.days0 = ME.days0 || ME.days; ME.months0 = ME.months0 || ME.months;
+    var on = trOn();
+    ME.days = on && DAYS_L[LANG] ? DAYS_L[LANG] : ME.days0; ME.months = on && MON_L[LANG] ? MON_L[LANG] : ME.months0;
+  }
+  function langSheet(){
+    sheet('<h2 class="notr">🌐 Til · Язык · Language</h2><div class="card notr" style="padding:6px">' + Object.keys(LNAMES).map(function(k){ return '<button class="mi' + (k === (LANG || "uz") ? " on" : "") + '" data-lg="' + k + '" style="width:100%">' + LNAMES[k] + '</button>'; }).join("") + '</div>',
+      function(o, c){ Array.prototype.forEach.call(o.querySelectorAll("[data-lg]"), function(b){ b.onclick = function(){ setLang(b.dataset.lg); c(); }; }); });
+  }
+  function setLang(l){
+    LANG = l; try{ localStorage.setItem("zm_lang", l); }catch(e){}
+    if (!DEMO) call("do", {d: {a: "set_lang", lang: l}}).catch(function(){});
+    location.reload();
+  }
   var LOCK = {after: 0, kind: "pin", last: Date.now(), t: 0};
   function pinScreen(mode, done, kind, setup){
     // mode: "need" — ochish; "new" — o'rnatish (setup: {kind, after, title})
@@ -374,7 +657,7 @@
     applicant: [["anketa", "📋", "Anketa"]],
     parent: [["home", "🏠", "Bosh"], ["att", "✅", "Davomat"], ["pay", "💳", "To‘lov"], ["center", "🏫", "Markaz"], ["prof", "👤", "Profil"]]
   };
-  function setRole(r){ ROLE = r; $("hsub").textContent = {admin: "Administrator", teacher: "Ustoz", student: "O‘quvchi", parent: "Ota-ona", applicant: "Ustozlik arizasi"}[r] || "O‘quv markazi";
+  function setRole(r){ ROLE = r; if (ME && ME.days) applyLangData(); $("hsub").textContent = {admin: "Administrator", teacher: "Ustoz", student: "O‘quvchi", parent: "Ota-ona", applicant: "Ustozlik arizasi"}[r] || "O‘quv markazi";
     tb.innerHTML = '<i class="ind"></i>' + (TABS[r] || []).map(function(t){ return '<button data-t="' + t[0] + '">' + svg(TABI[t[0]]) + t[2] + '</button>'; }).join("");
     Array.prototype.forEach.call(tb.querySelectorAll("button"), function(b){ b.onclick = function(){ hap(); tab(b.dataset.t); }; }); }
   function moveInd(){ var b = tb.querySelector("button.on"), ind = tb.querySelector(".ind"); if (!b || !ind) return; ind.style.width = b.offsetWidth + "px"; ind.style.transform = "translateX(" + b.offsetLeft + "px)"; }
@@ -386,11 +669,12 @@
   $("mb").onclick = function(){
     var d = $("dr"), r = (ME && ME.roles) || [], h = '<div class="row" style="margin-bottom:14px"><img src="zamin_logo.png" style="width:52px;height:52px"><div><b>' + esc(ME && ME.name || "") + '</b><div class="sub" style="margin:0">ZAMIN education</div></div></div>';
     if (r.length > 1) h += '<div class="sub" style="margin:6px 4px">Rolni almashtirish</div>' + r.map(function(x){ return '<button class="mi' + (x === ROLE ? " on" : "") + '" data-r="' + x + '"><span>' + {admin: "🛠", teacher: "👨‍🏫", student: "🎓", parent: "👨‍👩‍👦"}[x] + '</span>' + {admin: "Administrator", teacher: "Ustoz", student: "O‘quvchi", parent: "Ota-ona"}[x] + '</button>'; }).join("");
-    h += '<div class="sub" style="margin:14px 4px 6px">Sozlamalar</div>' + ((r.indexOf("teacher") >= 0 || r.indexOf("applicant") >= 0) ? '<button class="mi" id="mpf"><span>📋</span>Mening anketam</button>' : '') + ((r.indexOf("admin") >= 0 || r.indexOf("teacher") >= 0) ? '<button class="mi" id="mlk"><span>🔐</span>Ilova qulfi' + (ME.lock ? ' <small style="color:var(--ok)">· yoqilgan</small>' : '') + '</button>' : '') + '<button class="mi" id="mth"><span>' + (theme() === "dark" ? "☀️" : "🌙") + '</span>' + (theme() === "dark" ? "Kunduzgi rejim" : "Tungi rejim") + '</button>' +
+    h += '<div class="sub" style="margin:14px 4px 6px">Sozlamalar</div>' + (r.some(function(x){ return x !== "admin"; }) ? '<button class="mi notr" id="mlg"><span>🌐</span>Til · Язык · Language <small style="color:var(--mut)">· ' + (LNAMES[LANG || "uz"] || "").replace(/^\S+\s/, "") + '</small></button>' : '') + ((r.indexOf("teacher") >= 0 || r.indexOf("applicant") >= 0) ? '<button class="mi" id="mpf"><span>📋</span>Mening anketam</button>' : '') + ((r.indexOf("admin") >= 0 || r.indexOf("teacher") >= 0) ? '<button class="mi" id="mlk"><span>🔐</span>Ilova qulfi' + (ME.lock ? ' <small style="color:var(--ok)">· yoqilgan</small>' : '') + '</button>' : '') + '<button class="mi" id="mth"><span>' + (theme() === "dark" ? "☀️" : "🌙") + '</span>' + (theme() === "dark" ? "Kunduzgi rejim" : "Tungi rejim") + '</button>' +
          (CA ? '<button class="mi" id="mca"><span>💬</span>Ma’muriyat bilan bog‘lanish</button>' : "") + '<button class="mi" id="mcl"><span>✕</span>Yopish</button>';
     $("drm").innerHTML = h; d.classList.add("on");
     if ($("mlk")) $("mlk").onclick = function(){ d.classList.remove("on"); lockSheet(); };
     if ($("mpf")) $("mpf").onclick = function(){ d.classList.remove("on"); myProf(); };
+    if ($("mlg")) $("mlg").onclick = function(){ d.classList.remove("on"); langSheet(); };
     d.onclick = function(e){ if (e.target === d) d.classList.remove("on"); };
     Array.prototype.forEach.call(d.querySelectorAll("[data-r]"), function(b){ b.onclick = function(){ d.classList.remove("on"); setRole(b.dataset.r); tab(TABS[b.dataset.r][0][0]); }; });
     $("mth").onclick = function(){ theme(theme() === "dark" ? "light" : "dark"); d.classList.remove("on"); };
@@ -867,7 +1151,7 @@
         '<label>Nima haqida?</label><div class="chips" style="flex-wrap:wrap">' + Object.keys(cat).map(function(k){ return '<button class="chip' + (k === CAT ? " on" : "") + '" data-fc="' + k + '">' + cat[k] + '</button>'; }).join("") + '</div>' +
         '<label>Markazni baholang (ixtiyoriy)</label><div class="card" style="padding:6px 12px">' + Object.keys(rk).map(function(k){ return '<div class="rtr"><span>' + rk[k] + '</span><div class="stars">' + [1,2,3,4,5].map(function(i){ return '<button data-rk="' + k + '" data-rv="' + i + '">⭐</button>'; }).join("") + '</div></div>'; }).join("") + '</div>' +
         '<label>Fikringiz</label><textarea id="fbt" rows="5" maxlength="2000" placeholder="Masalan: nima yetishmayapti, nimani yaxshilash kerak, nima yoqdi..."></textarea><button class="btn" id="fbs">📨 Yuborish</button>' +
-        (mine && mine.length ? '<h3>Oldingi fikrlarim</h3>' + mine.map(function(f){ return '<div class="card" style="font-size:13px"><div style="color:var(--mut);font-size:11.5px">' + (cat[f.cat] || "") + ' · ' + fdt(f.at) + '</div><div style="margin:4px 0;white-space:pre-wrap">' + esc(f.text) + '</div>' + (f.reply ? '<div class="sumr g"><b>💬 Ma’muriyat javobi</b><span>' + esc(f.reply) + '</span></div>' : '<div style="color:var(--mut);font-size:11.5px">⏳ Ko‘rib chiqilmoqda</div>') + '</div>'; }).join("") : ''),
+        (mine && mine.length ? '<h3>Oldingi fikrlarim</h3>' + mine.map(function(f){ return '<div class="card" style="font-size:13px"><div style="color:var(--mut);font-size:11.5px">' + (cat[f.cat] || "") + ' · ' + fdt(f.at) + '</div><div style="margin:4px 0;white-space:pre-wrap">' + esc(f.text) + '</div>' + (f.reply ? '<div class="sumr g"><b>💬 Ma’muriyat javobi</b><span class="notr">' + esc(f.reply) + '</span></div>' : '<div style="color:var(--mut);font-size:11.5px">⏳ Ko‘rib chiqilmoqda</div>') + '</div>'; }).join("") : ''),
         function(o, c){
           Array.prototype.forEach.call(o.querySelectorAll("[data-fc]"), function(b){ b.onclick = function(){ CAT = b.dataset.fc; Array.prototype.forEach.call(o.querySelectorAll("[data-fc]"), function(x){ x.classList.toggle("on", x === b); }); }; });
           Array.prototype.forEach.call(o.querySelectorAll("[data-rk]"), function(b){ b.onclick = function(){ var k = b.dataset.rk, v = +b.dataset.rv; R[k] = R[k] === v ? 0 : v; hap("light");
@@ -983,7 +1267,7 @@
       '<div class="tpk">' + [[p.toifa || "—", "Toifa"], [p.first ? "🌱" : (p.exp ? p.exp + " yil" : "—"), p.first ? "Yosh mutaxassis" : "Tajriba"], [p.students ? money(p.students) + "+" : (t.nst || "—"), "O‘quvchilar"], [yrs > 0 ? yrs + " yil" : (p.since ? "yangi" : "—"), "Markazimizda"]].map(function(x){ return '<div><b>' + esc(x[0]) + '</b><small>' + x[1] + '</small></div>'; }).join("") + '</div>' +
       S("🏅", "Sertifikatlar", (p.certs || []).length ? '<div class="abg">' + p.certs.map(function(c){ return '<span class="bd ok" style="font-size:13px;padding:6px 10px">🏅 ' + esc(c) + '</span>'; }).join("") + '</div>' : '') +
       S("🏆", "Erishgan natijalari", L(p.results, "✓")) +
-      S("🎓", "Ma’lumoti", (p.edu || p.univ) ? '<div class="tpx">' + esc(p.edu || "") + (p.univ ? '<br><span style="color:var(--mut)">' + esc(p.univ) + '</span>' : '') + '</div>' : '') +
+      S("🎓", "Ma’lumoti", (p.edu || p.univ) ? '<div class="tpx">' + esc(p.edu || "") + (p.univ ? '<br><span class="notr" style="color:var(--mut)">' + esc(p.univ) + '</span>' : '') + '</div>' : '') +
       S("💼", "Ish tajribasi", p.first ? '<div class="tpx">🌱 ZAMIN education — birinchi ish joyi</div>' + L(p.jobs, "•") : L(p.jobs, "•")) +
       S("📚", "Qanday darslar", ((p.levels || []).length || p.age || (p.langs || []).length) ? '<div class="abg">' + (p.levels || []).map(function(x){ return '<span class="bd n">' + esc(x) + '</span>'; }).join("") + '</div>' + (p.age ? '<div class="tpx">👥 ' + esc(p.age) + '</div>' : '') + ((p.langs || []).length ? '<div class="tpx">🗣 Dars tili: ' + esc(p.langs.join(", ")) + '</div>' : '') : '') +
       S("💬", "O‘zi haqida", t.bio ? '<div class="tpx" style="white-space:pre-wrap">' + esc(t.bio) + '</div>' : '') +
@@ -1303,6 +1587,7 @@
     if (d.err) throw d.err;
     if (d.pin){ tb.style.display = "none"; app.innerHTML = ""; LOCK.kind = d.kind || "pin"; return pinScreen(d.pin, function(){ tb.style.display = ""; start(); }, d.kind); }
     ME = d; if (d.lock){ LOCK.after = d.lock.after || 0; LOCK.kind = d.lock.kind; }
+    if (!LANG) LANG = d.lang || "uz";
     var r = d.roles || [];
     if (!r.length){
       render('<div class="card" style="text-align:center"><img src="zamin_logo.png" style="width:110px"><h2>ZAMIN education</h2><p class="sub">Siz hali hech qaysi guruhga qo‘shilmagansiz. O‘quvchi bo‘lsangiz — ustozingiz bergan havola orqali, ota-ona bo‘lsangiz — farzandingiz bergan havola orqali kiring.</p>' +
@@ -1310,7 +1595,7 @@
       if ($("nca")) $("nca").onclick = function(){ openLink(CA); }; $("ncr").onclick = function(){ go(function(){ vCenter(); }); }; return;
     }
     var saved = ""; try{ saved = localStorage.getItem("zm_role") || ""; }catch(e){}
-    setRole(r.indexOf(saved) >= 0 ? saved : r[0]);
+    setRole(r.indexOf(saved) >= 0 ? saved : r[0]); applyLangData(); trNode(document.body);
     var orig = setRole; setRole = function(x){ try{ localStorage.setItem("zm_role", x); }catch(e){} orig(x); };
     tab(TABS[ROLE][0][0]); setTimeout(moveInd, 60);
   }).catch(function(e){
