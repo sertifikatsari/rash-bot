@@ -693,8 +693,23 @@
   function apiOn(){ return !!(API && INIT); }
   function apiPost(path, data){
     return fetch(API + path, {method: "POST", body: JSON.stringify(Object.assign({init: INIT}, data || {}))})
-      .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+      .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(j){ if (j && j.err === "SUB"){ subWall(j); throw new Error("SUB"); } return j; });
   }
+  var SUBFETCH = function(){ return fetch(API + "/api/sub", {method: "POST", body: JSON.stringify({init: INIT})}).then(function(r){ return r.json(); }); };
+  function subWall(r){
+    if (document.getElementById("subw")) return;
+    var tgo = window.Telegram && Telegram.WebApp, o = document.createElement("div"); o.id = "subw";
+    o.setAttribute("style", "position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,#0A1E46,#02398A 60%,#0B47A8);color:#fff;font-family:-apple-system,Inter,system-ui,sans-serif;text-align:center");
+    o.innerHTML = '<div style="max-width:340px;width:100%"><div style="font-size:56px">📢</div><div style="font-size:21px;font-weight:800;margin:8px 0 6px">Kanalga obuna bo‘ling</div>' +
+      '<div style="opacity:.8;font-size:14px;line-height:1.5;margin-bottom:18px">Ilovadan foydalanish uchun quyidagi kanalga obuna bo‘lishingiz kerak. Obuna bo‘lgach «Tekshirish»ni bosing.</div>' +
+      (r.miss || []).map(function(c){ return '<button data-subch="' + c + '" style="display:block;width:100%;margin:8px 0;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.16);color:#fff;font-size:16px;font-weight:700">📢 ' + c + '</button>'; }).join("") +
+      '<button id="subok" style="display:block;width:100%;margin-top:14px;padding:15px;border-radius:16px;border:0;background:#22C55E;color:#fff;font-size:16px;font-weight:800">✅ Obuna bo‘ldim — tekshirish</button><div id="subm" style="min-height:20px;margin-top:10px;font-size:13px;color:#FCA5A5"></div></div>';
+    document.body.appendChild(o);
+    Array.prototype.forEach.call(o.querySelectorAll("[data-subch]"), function(b){ b.onclick = function(){ var u = "https://t.me/" + b.dataset.subch.replace(/^@/, ""); try{ tgo.openTelegramLink(u); }catch(e){ location.href = u; } }; });
+    o.querySelector("#subok").onclick = function(){ SUBFETCH().then(function(j){ if (j && j.err === "SUB"){ o.querySelector("#subm").textContent = "Hali obuna bo‘lmadingiz"; try{ tgo.HapticFeedback.notificationOccurred("error"); }catch(e){} return; } location.reload(); }).catch(function(){ location.reload(); }); };
+  }
+  if (apiOn()) setTimeout(function(){ SUBFETCH().then(function(j){ if (j && j.err === "SUB") subWall(j); }).catch(function(){}); }, 300);
   function spin(on){
     var el = document.getElementById("apisp");
     if (on && !el){ el = document.createElement("div"); el.id = "apisp"; el.innerHTML = '<i></i>'; document.body.appendChild(el); }

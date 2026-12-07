@@ -406,6 +406,9 @@
     "Anketa saqlandi": ["Анкета сохранена", "Profile saved"], "Anketani to‘ldirish": ["Заполнить анкету", "Fill in the profile"], "Hali to‘ldirilmagan": ["Ещё не заполнена", "Not filled in yet"], "To‘ldirilgan": ["Заполнено", "Completed"],
     "Toifa, tajriba, sertifikatlar va yutuqlaringiz — rahbariyat va o‘quvchilar ko‘radi.": ["Категорию, опыт, сертификаты и достижения увидят руководство и ученики.", "Management and students will see your category, experience, certificates and results."],
     "O‘quvchilar qanday ko‘radi": ["Как видят ученики", "Preview as student"], "Arizangiz rahbariyat tomonidan ko‘rib chiqilmoqda.": ["Ваша заявка на рассмотрении у руководства.", "Your application is being reviewed."],
+    "Kanalga obuna bo‘ling": ["Подпишитесь на канал", "Subscribe to the channel"], "Hali obuna bo‘lmadingiz": ["Вы ещё не подписались", "You haven't subscribed yet"],
+    "Ilovadan foydalanish uchun quyidagi kanalga obuna bo‘lishingiz kerak. Obuna bo‘lgach «Tekshirish»ni bosing.": ["Чтобы пользоваться приложением, подпишитесь на канал ниже, затем нажмите «Проверить».", "To use the app, subscribe to the channel below, then tap “Check”."],
+    "Obuna bo‘ldim — tekshirish": ["Я подписался — проверить", "I've subscribed — check"],
     // --- qo'shimcha
     "Shu oy to‘lov": ["Оплата за этот месяц", "Paid this month"], "Shu oy": ["Этот месяц", "This month"], "hali dars belgilanmagan": ["уроки ещё не отмечены", "no lessons marked yet"],
     "Ism yoki telefon bo‘yicha qidirish": ["Поиск по имени или телефону", "Search by name or phone"], "Qarzdorlar": ["Должники", "With debt"], "To‘liq emas": ["Неполные данные", "Incomplete"],
@@ -597,6 +600,19 @@
         if (o.querySelector("#loff")) o.querySelector("#loff").onclick = function(){ act({a: "lock_off"}, function(){ ME.lock = null; LOCK.after = 0; c(); }); };
       });
   }
+  var SUBFETCH = function(){ return fetch(API + "/api/sub", {method: "POST", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({init: INIT})}).then(function(r){ return r.json(); }); };
+  function subWall(r){
+    if (document.getElementById("subw")) return;
+    var tgo = window.Telegram && Telegram.WebApp, o = document.createElement("div"); o.id = "subw";
+    o.setAttribute("style", "position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,#0A1E46,#02398A 60%,#0B47A8);color:#fff;font-family:-apple-system,Inter,system-ui,sans-serif;text-align:center");
+    o.innerHTML = '<div style="max-width:340px;width:100%"><div style="font-size:56px">📢</div><div style="font-size:21px;font-weight:800;margin:8px 0 6px">Kanalga obuna bo‘ling</div>' +
+      '<div style="opacity:.8;font-size:14px;line-height:1.5;margin-bottom:18px">Ilovadan foydalanish uchun quyidagi kanalga obuna bo‘lishingiz kerak. Obuna bo‘lgach «Tekshirish»ni bosing.</div>' +
+      (r.miss || []).map(function(c){ return '<button data-subch="' + c + '" style="display:block;width:100%;margin:8px 0;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.16);color:#fff;font-size:16px;font-weight:700">📢 ' + c + '</button>'; }).join("") +
+      '<button id="subok" style="display:block;width:100%;margin-top:14px;padding:15px;border-radius:16px;border:0;background:#22C55E;color:#fff;font-size:16px;font-weight:800">✅ Obuna bo‘ldim — tekshirish</button><div id="subm" style="min-height:20px;margin-top:10px;font-size:13px;color:#FCA5A5"></div></div>';
+    document.body.appendChild(o);
+    Array.prototype.forEach.call(o.querySelectorAll("[data-subch]"), function(b){ b.onclick = function(){ var u = "https://t.me/" + b.dataset.subch.replace(/^@/, ""); try{ tgo.openTelegramLink(u); }catch(e){ location.href = u; } }; });
+    o.querySelector("#subok").onclick = function(){ SUBFETCH().then(function(j){ if (j && j.err === "SUB"){ o.querySelector("#subm").textContent = "Hali obuna bo‘lmadingiz"; try{ tgo.HapticFeedback.notificationOccurred("error"); }catch(e){} return; } location.reload(); }).catch(function(){ location.reload(); }); };
+  }
   function call(k, x){
     if (DEMO) return new Promise(function(res){ setTimeout(function(){ res(demo(k, x || {})); }, 120); });
     var b = {init: INIT, k: k}; for (var i in (x || {})) b[i] = x[i]; if (PT) b.pt = PT;
@@ -604,6 +620,7 @@
       if (r.status === 401) throw "Kirish tasdiqlanmadi — ilovani botdan qayta oching";
       if (r.status === 403) throw "Bu bo‘lim uchun ruxsat yo‘q";
       if (!r.ok) throw "Server javob bermadi (" + r.status + ")"; return r.json(); }).then(function(j){
+      if (j && j.err === "SUB"){ subWall(j); throw "📢 Kanalga obuna bo‘ling"; }
       if (j && j.err === "PIN" && k !== "boot"){ PT = ""; try{ sessionStorage.removeItem("zm_pt"); }catch(e){} if (!document.getElementById("pinx")) pinScreen("need", function(){ location.reload(); }, j.kind); throw "🔐 Qulfni oching"; }
       return j; });
   }
