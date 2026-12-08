@@ -205,6 +205,13 @@
   .medal{display:inline-flex;align-items:center;gap:6px;margin:0 6px 6px 0;padding:7px 11px;border-radius:12px;font-size:13px;font-weight:800;color:#7A4E00;background:linear-gradient(135deg,#FFF4D6,#FCE3A1);border:1px solid #F2C55C}
   .tl{position:relative;padding-left:18px}.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
   .tl div{position:relative;font-size:13.5px;padding:4px 0 8px}.tl div::before{content:"";position:absolute;left:-17px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--p);box-shadow:0 0 0 3px var(--soft)}
+  .abt{position:relative;overflow:hidden;border-radius:22px;padding:16px 16px 16px 22px;margin-bottom:10px;background:linear-gradient(135deg,var(--card),var(--soft));border:1px solid var(--line);box-shadow:0 10px 26px -18px rgba(11,71,168,.45)}
+  .abt::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#0B47A8,#3B82F6 55%,#F2B632)}
+  .abt::after{content:"”";position:absolute;right:12px;top:-18px;font-size:110px;font-weight:900;line-height:1;color:var(--p);opacity:.07;font-family:Georgia,serif}
+  .abh{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--p);background:var(--soft);padding:4px 10px;border-radius:99px;margin-bottom:10px}
+  .abt-l{margin:0 0 8px;font-size:15.5px;line-height:1.5;font-weight:700;color:var(--tx)}
+  .abp{margin:0 0 6px;font-size:14px;line-height:1.55;color:var(--mut)}.abp:last-child{margin:0}
+  .abt b{color:var(--p);font-weight:900;background:linear-gradient(transparent 62%,rgba(242,182,50,.45) 0);padding:0 1px}
   .ok2{display:flex;gap:8px;font-size:13.5px;line-height:1.45;padding:6px 0}.ok2 span{flex:none;width:20px;height:20px;border-radius:50%;background:rgba(34,197,94,.15);color:#16A34A;display:grid;place-items:center;font-size:12px;font-weight:900}
   .quote{font-size:14px;line-height:1.6;font-style:italic;position:relative;padding:6px 6px 0 26px;white-space:pre-wrap}.quote::before{content:"“";position:absolute;left:0;top:-10px;font-size:46px;color:#F2B632;font-style:normal;font-weight:900}
   /* markaz: fanlar, yutuqlar, quvonch devori, aloqa */
@@ -1095,7 +1102,7 @@
     "Barcha e’lonlar": ["Все объявления", "All announcements"],
     "Faollari tepada; eskilarini qayta tahrirlab chiqarish mumkin.": ["Активные вверху; старые можно отредактировать и опубликовать снова.", "Active ones are on top; old ones can be edited and republished."],
     "faol guruh": ["активных групп", "active groups"],
-    "Yutuqlarimiz": ["Наши достижения", "Our achievements"],
+    "Yutuqlarimiz": ["Наши достижения", "Our achievements"], "Biz haqimizda": ["О нас", "About us"],
     "milliy sertifikat": ["национальный сертификат", "national certificate"],
     "Milliy sertifikat": ["Национальный сертификат", "National certificate"],
     "Nega aynan biz?": ["Почему именно мы?", "Why choose us?"],
@@ -2989,6 +2996,12 @@
   }
   function act0(dd){ if (DEMO) return; call("do", {d: dd}).catch(function(){}); }
 
+  function aboutCard(t){
+    var hi = function(x){ return esc(x).replace(/(\d[\d .,]*\+?)(-yil\w*|-o‘rin|\s?(?:ta|nafar|ming))?/g, function(m){ return "<b>" + m + "</b>"; }); };
+    var ps = String(t).split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
+    if (ps.length === 1) { var ss = ps[0].match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [ps[0]]; if (ss.length > 1) ps = [ss[0].trim(), ss.slice(1).join("").trim()]; }
+    return '<div class="abt"><div class="abh"><span>✨</span>Biz haqimizda</div><p class="abt-l">' + hi(ps[0]) + '</p>' + ps.slice(1).map(function(x){ return '<p class="abp">' + hi(x) + '</p>'; }).join("") + '</div>';
+  }
   var TF = "";
   function vCenter(){
     load("center", {}, function(d){
@@ -3002,7 +3015,7 @@
         '<div class="card ctr"><img src="zamin_logo.png"><div class="sp"><div style="font-size:20px;font-weight:900">' + esc(ME.center || "ZAMIN education") + '</div><div style="opacity:.85;font-size:13px">O‘quv markazi' + (+st.founded ? ' · ' + esc(st.founded) + '-yildan beri' : '') + '</div></div>' + (yrs > 0 ? '<div class="cyr"><b>' + yrs + '</b><small>yil</small></div>' : '') + '</div>' +
         (subj.length ? '<div class="sj">' + subj.map(function(x, i){ var S = SUBJ(x); return '<span style="--a:' + S.a + ';--b:' + S.b + ';animation-delay:' + (i * 50) + 'ms"><i>' + S.ic + '</i>' + esc(x) + '</span>'; }).join("") + '</div>' : '') +
         (adm && d.n ? '<div class="kp"><div class="k"><small>🎓 O‘quvchilar</small><b>' + d.n.students + '</b></div><div class="k"><small>👨‍🏫 Ustozlar</small><b>' + d.n.teachers + '</b></div></div>' : '') +
-        (st.about ? '<div class="card" style="white-space:pre-wrap;line-height:1.55;font-size:14px">' + esc(st.about) + '</div>' : (adm ? '<div class="card empty">Markaz haqida matn yozilmagan</div>' : '')) +
+        (st.about ? aboutCard(st.about) : (adm ? '<div class="card empty">Markaz haqida matn yozilmagan</div>' : '')) +
         (wins.length ? '<h3>🏆 Yutuqlarimiz</h3><div class="wg">' + wins.map(function(x, i){ var m = x.match(/^([\d\s.,]+\+?|\d+-o‘rin)\s*(.*)$/), ic = ["🏆", "🥇", "🎓", "🏅", "⭐", "📜"][i % 6];
           return '<div class="shine" style="animation-delay:' + (i * 70) + 'ms">' + (m && m[2] ? '<b>' + esc(m[1].trim()) + '</b><span>' + esc(m[2]) + '</span>' : '<span style="font-size:14px;margin:0">' + esc(x) + '</span>') + '<i>' + ic + '</i></div>'; }).join("") + '</div>' : '') +
         (why.length ? '<h3>💎 Nega aynan biz?</h3><div class="card">' + why.map(function(x){ return '<div class="ok2"><span>✓</span>' + esc(x) + '</div>'; }).join("") + '</div>' : '') +
