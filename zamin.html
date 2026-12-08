@@ -100,7 +100,11 @@
   .stt .sn{font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stt .ss{font-size:11px;color:var(--ok);font-weight:700;margin-top:1px}
   .stt.no{border-color:rgba(220,38,38,.5);background:rgba(254,226,226,.55);box-shadow:none}html[data-th=dark] .stt.no{background:rgba(127,29,29,.35)}.stt.no .sa{background:rgba(220,38,38,.14);box-shadow:none;font-size:22px}.stt.no .ss{color:var(--bad)}.stt.no .sn{opacity:.7}
   .stt .kb{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;padding:0;font-size:13px;background:var(--glass2);border:1px solid var(--gb);opacity:.55}.stt .kb.on{opacity:1;background:#FEF3C7;border-color:#F59E0B}
-  .stt .sab{position:absolute;top:6px;left:6px;font-size:9.5px;font-weight:700;color:var(--wr);background:var(--wrb);border-radius:8px;padding:2px 5px}
+  .stt .sab{position:absolute;top:5px;left:5px;font-size:10px;font-weight:800;color:#92400E;background:#FEF3C7;border:1px solid #FCD34D;border-radius:9px;padding:2px 6px;cursor:pointer;font-family:inherit;line-height:1.3;z-index:2;box-shadow:0 2px 6px -2px rgba(146,64,14,.35)}
+  .stt .sab:active{transform:scale(.94)}
+  .abl{border-color:#FCD34D;background:var(--wrb)}.abr{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:8px 0;border-top:1px dashed rgba(146,64,14,.25);cursor:pointer;font-size:13.5px}.abr:first-of-type{border-top:0}
+  .abr span{grid-column:1/-1;color:var(--tx);white-space:pre-wrap;word-break:break-word}.abr small{grid-row:1;grid-column:2;text-align:right;color:var(--mut);font-size:11.5px}
+  .absq{font-size:15px;line-height:1.55;white-space:pre-wrap;word-break:break-word;border-left:4px solid #F59E0B}
   .hwr{display:flex;align-items:center;gap:10px;margin-bottom:8px}.hsep{height:1px;background:var(--gb);margin:12px 0}
   .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.seg button{padding:10px 4px;border-radius:13px;font-weight:700;font-size:13px;background:var(--glass2);border:1.5px solid var(--gb);color:var(--mut);transition:all .25s var(--spr)}
   .seg button.on.st{background:#DCFCE7;border-color:#22C55E;color:#15803D}.seg button.on.sc{background:#FEF3C7;border-color:#F59E0B;color:#B45309}.seg button.on.sy{background:#FEE2E2;border-color:#EF4444;color:#B91C1C}
@@ -227,13 +231,97 @@
   .ct.ph{background:linear-gradient(150deg,#22C55E,#15803D);--sh:rgba(34,197,94,.35)}.ct.st{background:linear-gradient(150deg,#334155,#0F172A);--sh:rgba(15,23,42,.3)}
   .ct.ph svg{animation:ring 2.4s ease-in-out infinite}@keyframes ring{0%,60%,100%{transform:rotate(0)}65%,75%,85%{transform:rotate(-14deg)}70%,80%,90%{transform:rotate(14deg)}}
   .adr{border-radius:22px;overflow:hidden;background:var(--glass,#fff);border:1px solid var(--gb,var(--line));margin-bottom:12px}
-  .adr .aimg{height:170px;background:linear-gradient(150deg,#0A1E46,#0B47A8);position:relative;display:grid;place-items:center;color:#fff;font-size:40px}.adr .aimg img{width:100%;height:100%;object-fit:cover}
+  .adr .aimg{min-height:150px;background:linear-gradient(150deg,#0A1E46,#0B47A8);position:relative;display:grid;place-items:center;color:#fff;font-size:40px;overflow:hidden}
+  .adr .aimg .abg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) brightness(.75);transform:scale(1.1)}
+  .adr .aimg .afg{position:relative;display:block;width:100%;height:auto;max-height:min(70vh,520px);object-fit:contain}
   .adr .aimg::after{content:"";position:absolute;inset:auto 0 0 0;height:60px;background:linear-gradient(transparent,rgba(0,0,0,.45))}
   .adr .acap{position:absolute;left:14px;bottom:10px;z-index:1;color:#fff;font-weight:900;font-size:15px;text-shadow:0 2px 6px rgba(0,0,0,.4)}
   .adr .ain{padding:12px 14px}.adr .arow{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:13.5px}.adr .arow i{font-style:normal;flex:none;width:30px;height:30px;border-radius:10px;background:var(--soft);display:grid;place-items:center}
   .crs.sb{padding-top:0!important}.crs .chd{margin:0 -14px 10px;padding:14px;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));position:relative;overflow:hidden}
   .crs .chd::before{content:attr(data-ic);position:absolute;right:-8px;top:-14px;font-size:84px;opacity:.18}.crs .chd .ce{background:rgba(255,255,255,.22)!important;color:#fff}
   .crs .chd .nm{color:#fff}.crs .chd .ds{color:rgba(255,255,255,.85)!important}.crs .chd b.mn{color:#fff}.crs .chd [style*="--mut"]{color:rgba(255,255,255,.8)!important}
+  .trw{margin:0 -16px}.trw .crst{gap:10px;padding:4px 16px 10px;scroll-padding:0 16px}
+  .trw .joy{flex:0 0 46%;max-width:180px}.trw .joy .ph{height:120px;font-size:40px}.trw .joy .jn{font-size:13px}.trw .joy .jr{font-size:12px}
+  .tmore{flex:0 0 46%;max-width:170px;text-decoration:none;color:#fff;scroll-snap-align:start;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;
+    color:#fff;background:linear-gradient(160deg,#0A1E46,#0B47A8 60%,#3B82F6);box-shadow:0 12px 26px rgba(10,30,70,.22);position:relative;overflow:hidden}
+  .tmore b{font-size:30px;font-weight:900;line-height:1}.tmore small{font-size:12px;opacity:.9;text-align:center;padding:0 8px}
+  /* jonli emojilar */
+  img.ae{height:1.18em;width:1.18em;vertical-align:-.22em;display:inline-block;object-fit:contain;pointer-events:none;-webkit-user-drag:none;animation:aein .35s ease}
+  @keyframes aein{from{transform:scale(.6);opacity:0}}
+  .empty>div:first-child img.ae{height:1.25em;width:1.25em}
+  .li>.av img.ae{height:26px;width:26px;vertical-align:middle}
+  /* --- Kompyuterda kirish va jurnal --- */
+  .wlg{text-align:center;max-width:520px;margin:30px auto}.wlg img{width:96px;margin-bottom:4px}
+  .wst{display:flex;flex-direction:column;gap:8px;text-align:left;margin:12px 0}.wst>div{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;font-size:14px;line-height:1.4}
+  .wst b:first-child{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#0B47A8,#3B82F6);font-weight:900}
+  .wst small{color:var(--mut)}
+  .mnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}.mnav .btn{width:44px;margin:0}.mnav b{font-size:15px}
+  .jw{overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--card);max-height:70vh;margin-bottom:8px}
+  .jtb{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%}
+  .jtb th,.jtb td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap;position:relative}
+  .jtb th{position:sticky;top:0;background:var(--soft);font-weight:800;z-index:2;font-size:12px}.jtb th small{display:block;font-weight:600;color:var(--mut);font-size:10px}
+  .jtb .jn{position:sticky;left:0;background:var(--card);text-align:left;font-weight:700;z-index:1;min-width:130px;max-width:190px;overflow:hidden;text-overflow:ellipsis;cursor:pointer;border-right:1px solid var(--line)}
+  .jtb th.jn{z-index:3;background:var(--soft)}
+  .jtb td.jt{background:rgba(34,197,94,.10)}.jtb td.jc{background:rgba(234,179,8,.13)}.jtb td.jy{background:rgba(239,68,68,.10)}.jtb td.jk{background:rgba(100,116,139,.12);color:var(--mut)}
+  .jtb td i{font-style:normal;font-size:10px;position:absolute;top:1px;right:2px}
+  .jtb tbody tr:hover td{filter:brightness(.97)}
+  /* --- Kompyuter (brauzer) uchun katta ekran: chap menyu, keng sahifa --- */
+  @media (min-width:1000px){
+    html.web body{max-width:none;margin:0;padding:0 0 30px 256px;box-shadow:none;min-height:100vh}
+    html.web header{position:fixed;left:0;top:0;bottom:0;width:256px;flex-direction:column;align-items:flex-start;gap:10px;border-radius:0;padding:22px 18px;box-sizing:border-box;z-index:25}
+    html.web header img{width:56px;height:56px;border-radius:16px}
+    html.web header .tt{flex:none}html.web header .tt b{font-size:18px}
+    html.web header #mb{position:absolute;bottom:18px;left:18px;right:18px;width:auto;border-radius:14px;height:42px}
+    html.web header #mb::after{content:" Menyu va sozlamalar";font-size:13px;font-weight:700}
+    html.web header #back{position:absolute;top:22px;right:16px}
+    html.web nav#tb{position:fixed;left:14px;right:auto;top:150px;bottom:auto;width:228px;transform:none;flex-direction:column;gap:4px;padding:8px;border-radius:20px;z-index:26;overflow:visible}
+    html.web nav#tb .ind{display:none}
+    html.web nav#tb button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:14.5px;padding:12px 14px;border-radius:14px;text-align:left}
+    html.web nav#tb button.on{background:rgba(11,71,168,.12)!important}html[data-th=dark].web nav#tb button.on{background:rgba(120,170,255,.16)!important}
+    html.web nav#tb button svg{width:21px;height:21px}
+    html.web #app{max-width:1180px;margin:0 auto;padding:26px 34px 40px;box-sizing:border-box}
+    html.web .kp{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+    html.web .two{gap:12px}
+    html.web .card:has(>.li+.li+.li+.li){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px}
+    html.web .card:has(>.li+.li+.li+.li)>.li:nth-last-child(2):nth-child(odd){border-bottom:0}
+    html.web .sheet{align-items:center;justify-content:center;padding:30px}
+    html.web .sheet>div{max-width:720px;border-radius:28px;max-height:90vh}
+    html.web #toast{left:calc(50% + 128px);max-width:560px}
+    html.web .jw{max-height:calc(100vh - 230px)}
+    html.web .jtb{font-size:14px}html.web .jtb th,html.web .jtb td{padding:9px 10px}
+    html.web.weblogin body{padding-left:0}html.web.weblogin header{display:none}
+  }
+  /* iPhone uslubidagi yoqish/o‘chirish tugmalari (barcha belgilash katakchalari) */
+  input[type=checkbox]{-webkit-appearance:none!important;appearance:none!important;width:51px!important;min-width:51px!important;height:31px!important;margin:0!important;padding:0!important;border:0!important;
+    border-radius:31px!important;background:#E3E6EC!important;position:relative;cursor:pointer;flex:none!important;transition:background .25s ease;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)!important;outline:none;vertical-align:middle;display:inline-block}
+  input[type=checkbox]::before{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:transform .28s cubic-bezier(.3,1.4,.6,1)}
+  input[type=checkbox]:checked{background:#34C759!important}input[type=checkbox]:checked::before{transform:translateX(20px)}
+  input[type=checkbox]:active::before{width:31px}input[type=checkbox]:checked:active::before{transform:translateX(16px)}
+  input[type=checkbox]:focus-visible{box-shadow:0 0 0 3px rgba(59,130,246,.35)!important}input[type=checkbox]:disabled{opacity:.45}
+  html[data-th=dark] input[type=checkbox]{background:#39393D!important}html[data-th=dark] input[type=checkbox]:checked{background:#30D158!important}
+  label:has(>input[type=checkbox]){display:flex!important;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:10px 10px 10px 14px!important;margin:10px 0 0!important;font-size:14px;font-weight:600;color:var(--tx);line-height:1.35;cursor:pointer;min-height:52px;box-sizing:border-box;text-transform:none;letter-spacing:0}
+  .rvs{display:flex;gap:14px;align-items:center;padding:14px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#0A1E46,#0B47A8 55%,#3B82F6);box-shadow:0 12px 26px rgba(10,30,70,.22);margin-top:8px;position:relative;overflow:hidden}
+  .rvn{text-align:center;min-width:92px}.rvn b{display:block;font-size:40px;font-weight:900;line-height:1}.rvn small{display:block;font-size:11.5px;opacity:.85;margin-top:3px}
+  .rvst{display:inline-flex;gap:1px;font-style:normal}.rvst i{font-style:normal;color:#CBD5E1;font-size:14px}.rvst i.on{color:#FBBF24}.rvs .rvst i{color:rgba(255,255,255,.3)}.rvs .rvst i.on{color:#FCD34D}
+  .rvb{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.15)}.rvb b{font-weight:900}
+  .rvth{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.rvth small{font-size:11px;opacity:.8;width:100%}.rvth span{font-size:11px;background:rgba(255,255,255,.16);border-radius:20px;padding:2px 8px;white-space:nowrap}
+  .rvw{margin:0 -14px}.rvw .crst{gap:12px;padding:6px 14px 12px;scroll-padding:0 14px}
+  .rvc{flex:0 0 78%;max-width:300px;min-width:0;scroll-snap-align:start;position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 14px 12px;box-shadow:0 8px 20px rgba(10,30,70,.08);cursor:pointer;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+  .rvc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#0B47A8,#3B82F6)}.rvc.par::before{background:linear-gradient(#16A34A,#0D9488)}
+  .rvq{position:absolute;right:12px;top:-8px;font-size:64px;font-weight:900;color:#0B47A8;opacity:.09;line-height:1}
+  .rvt{font-size:13.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;word-break:break-word;flex:1}
+  .rvf{display:flex;align-items:center;gap:8px;margin-top:4px}.rvf b{font-size:13px;display:block}.rvf small{font-size:11.5px;color:var(--mut)}
+  .rva{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;background:linear-gradient(135deg,#0B47A8,#3B82F6);flex:none}.par .rva{background:linear-gradient(135deg,#16A34A,#0D9488)}
+  .rvx{position:absolute;top:8px;right:8px;display:flex;gap:4px}.rvx button{border:0;background:var(--bg);border-radius:10px;width:30px;height:30px;font-size:14px;cursor:pointer}
+  .rvbig{max-width:none;cursor:default;margin-top:8px}
+  .rvpick{display:flex;gap:6px}.rvpick button{flex:1;font-size:30px;border:0;background:var(--bg);border-radius:14px;padding:6px 0;color:#CBD5E1;cursor:pointer;transition:transform .15s}.rvpick button.on{color:#FBBF24;transform:scale(1.06)}
+  .tmore.tmtg{background:linear-gradient(160deg,#1E88D9,#2AABEE 60%,#5BC4F5);box-shadow:0 12px 26px rgba(34,158,217,.3)}.tmore.tmtg::before{content:"🏆"}
+  .tmore::before{content:"🏆";position:absolute;font-size:70px;opacity:.12;right:-10px;bottom:-14px}
+  .trw .jt,.tgrid .jt{display:none}.trw{margin:0 -14px}
+  .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tgrid .joy{flex:none;max-width:none}.tgrid .joy .ph{height:130px}
+  .vbtn{background:linear-gradient(135deg,#DC2626,#F97316)!important;border:0!important;color:#fff!important;position:relative;overflow:hidden}
+  .vbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:shn 3.5s ease-in-out infinite}
   .prc{background:linear-gradient(135deg,rgba(34,197,94,.10),rgba(59,130,246,.08))!important;font-size:13.5px}
   /* ================= LIQUID GLASS ================= */
   :root{--glass:rgba(255,255,255,.56);--glass2:rgba(255,255,255,.34);--gb:rgba(255,255,255,.78);--blur:saturate(180%) blur(24px);--ez:cubic-bezier(.22,1,.36,1);--spr:cubic-bezier(.34,1.56,.64,1)}
@@ -337,7 +425,10 @@
   var P = new URLSearchParams(location.search), API = (P.get("api") || "").replace(/\/$/, ""), INIT = (tg && tg.initData) || "";
   // BotFather «Open» tugmasi (doimiy manzil) orqali ochilganda ham server manzili ma'lum bo'lsin: oxirgi ma'lum manzil eslab qolinadi
   try{ if (API) localStorage.setItem("zm_api", API); else API = localStorage.getItem("zm_api") || ""; }catch(e){}
-  var DEMO = !(API && INIT), CA = P.get("ca") || "", PT = ""; try{ PT = sessionStorage.getItem("zm_pt") || ""; }catch(e){}
+  var WL = P.get("wl") || "", WS = ""; try{ WS = localStorage.getItem("zm_ws") || ""; }catch(e){}
+  var WEB = !INIT && !!API && !!(WL || WS);                 // kompyuter brauzerida (Telegramsiz) ochilgan: bir martalik havola orqali kirish
+  if (!INIT && !(tg && tg.platform && tg.platform !== "unknown")) document.documentElement.classList.add("web");
+  var DEMO = !(API && (INIT || WEB)), CA = P.get("ca") || "", PT = ""; try{ PT = sessionStorage.getItem("zm_pt") || ""; }catch(e){}
   var app = document.getElementById("app"), tb = document.getElementById("tb"), ME = null, ROLE = "", TAB = "", STACK = [], KID = 0;
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function money(n){ return String(Math.round(+n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
@@ -366,6 +457,44 @@
   /* --- tema --- */
   function theme(t){ if (t) try{ localStorage.setItem("zm_th", t); }catch(e){} var v = t || (function(){ try{ return localStorage.getItem("zm_th"); }catch(e){ return ""; } })() || (tg && tg.colorScheme) || "light"; document.documentElement.dataset.th = v; return v; }
   theme();
+
+  /* ===== Jonli (animatsion) emojilar — Google Noto Animated Emoji. Yuklanmasa oddiy emoji qoladi ===== */
+  var AE_ON = (function(){ try{ var v = localStorage.getItem("zm_ae"); if (v) return v === "1"; }catch(e){}
+    try{ if (navigator.connection && navigator.connection.saveData) return false; if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return false; }catch(e){} return true; })();
+  var AE_RE = null; try{ AE_RE = new RegExp("\\p{Extended_Pictographic}(?:\\uFE0F|\\u20E3|\\p{Emoji_Modifier}|\\u200D\\p{Extended_Pictographic}\\uFE0F?)*", "gu"); }catch(e){}
+  var AE_BAD = {}; try{ AE_BAD = JSON.parse(localStorage.getItem("zm_aeb") || "{}"); }catch(e){}
+  var AE_OK = {}, AE_SEL = "h2,h3,h4,.empty>div:first-child,.li>.av,.k>small,.joyh>b,.wg i,.tsec h4 i,.mi>span,.stp i,.wst span,.ct>i,.abl .nm,.rvs .rvth span";
+  function aeCode(em, keep){ return Array.from(em).map(function(c){ return c.codePointAt(0).toString(16); }).filter(function(h){ return keep || h !== "fe0f"; }).join("_"); }
+  function aeSaveBad(){ try{ localStorage.setItem("zm_aeb", JSON.stringify(AE_BAD)); }catch(e){} }
+  function aeLoad(sp, em){
+    var cs = [aeCode(em, false)], c2 = aeCode(em, true); if (c2 !== cs[0]) cs.push(c2);
+    (function next(i){
+      if (i >= cs.length) return;
+      var c = cs[i]; if (AE_BAD[c]) return next(i + 1);
+      var u = "https://fonts.gstatic.com/s/e/notoemoji/latest/" + c + "/512.webp";
+      var go = function(){ if (!sp.isConnected) return; var im = document.createElement("img"); im.className = "ae"; im.alt = em; im.src = u; im.draggable = false; sp.replaceWith(im); };
+      if (AE_OK[c]) return go();
+      var im = new Image(); im.onload = function(){ AE_OK[c] = 1; go(); }; im.onerror = function(){ AE_BAD[c] = 1; aeSaveBad(); next(i + 1); }; im.src = u;
+    })(0);
+  }
+  function aeEl(el){
+    if (el.dataset.ae === "1" || el.closest("textarea,input,select,.notr-ae,#toast")) return; el.dataset.ae = "1";
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, L = []; while ((n = w.nextNode())) L.push(n);
+    L.forEach(function(t){ var v = t.nodeValue; AE_RE.lastIndex = 0; if (!AE_RE.test(v)) return; AE_RE.lastIndex = 0;
+      var f = document.createDocumentFragment(), last = 0, m, sps = [];
+      while ((m = AE_RE.exec(v))){ if (m.index > last) f.appendChild(document.createTextNode(v.slice(last, m.index)));
+        var sp = document.createElement("span"); sp.className = "aet"; sp.textContent = m[0]; f.appendChild(sp); sps.push([sp, m[0]]); last = m.index + m[0].length; }
+      if (last < v.length) f.appendChild(document.createTextNode(v.slice(last)));
+      t.parentNode.replaceChild(f, t); sps.forEach(function(x){ aeLoad(x[0], x[1]); }); });
+  }
+  function aeScan(root){
+    if (!AE_ON || !AE_RE || !root || root.nodeType !== 1) return;
+    if (root.matches && root.matches(AE_SEL)) aeEl(root);
+    Array.prototype.forEach.call(root.querySelectorAll(AE_SEL), aeEl);
+  }
+  var AE_Q = [], AE_T = 0;
+  if (AE_ON && AE_RE) new MutationObserver(function(ms){ ms.forEach(function(m){ Array.prototype.forEach.call(m.addedNodes, function(x){ if (x.nodeType === 1 && !(x.classList && (x.classList.contains("ae") || x.classList.contains("aet")))) AE_Q.push(x); }); });
+    if (!AE_T) AE_T = requestAnimationFrame(function(){ AE_T = 0; var q = AE_Q; AE_Q = []; q.forEach(function(x){ if (x.isConnected) aeScan(x); }); }); }).observe(document.body, {childList: true, subtree: true});
   /* --- server bilan aloqa --- */
   /* ===== TARJIMA (faqat ustoz / o'quvchi / ota-ona ko'rinishlari; administrator — o'zbekcha) =====
      Kalit — ilovadagi o'zbekcha (lotin) ibora; qiymat — [ruscha, inglizcha]. Kirill — avtomatik transliteratsiya. */
@@ -560,7 +689,260 @@
     "Ota-ona Telegramga ulanmagan": ["Родители не подключены к Telegram", "Parent isn't on Telegram"], "Qo‘ng‘iroq qiling": ["Позвоните", "Please call"],
     "Ariza yuborildi! Ma’muriyat tez orada bog‘lanadi": ["Заявка отправлена! Администрация скоро свяжется", "Request sent! The office will contact you soon"],
     "Bir soatda 5 tadan ko‘p ariza yuborib bo‘lmaydi": ["Не больше 5 заявок в час", "No more than 5 requests per hour"], "Ko‘p xato.": ["Слишком много ошибок.", "Too many attempts."],
-    "daqiqadan keyin urining": ["мин. — попробуйте снова", "min — try again"], "Noma’lum amal": ["Неизвестное действие", "Unknown action"]
+    "daqiqadan keyin urining": ["мин. — попробуйте снова", "min — try again"], "Noma’lum amal": ["Неизвестное действие", "Unknown action"],
+    /* --- 2026-12: yangi bo‘limlar --- */
+    "Kompyuterda ochish": ["Открыть на компьютере", "Open on computer"],
+    "Yordamchi ustoz": ["Помощник преподавателя", "Assistant teacher"],
+    "Mehmon (ro‘yxatdan o‘tmagan)": ["Гость (не зарегистрирован)", "Guest (not registered)"],
+    "Mehmon": ["Гость", "Guest"],
+    "Administrator uchun qulf majburiy. Usuli va vaqtini tanlang.": ["Для администратора блокировка обязательна. Выберите способ и время.", "The lock is required for administrators. Choose the method and timing."],
+    "Yuklanmoqda…": ["Загрузка…", "Loading…"],
+    "Jonli emojilar": ["Анимированные эмодзи", "Animated emoji"],
+    "Tushunarli": ["Понятно", "Got it"],
+    "(ixtiyoriy)": ["(необязательно)", "(optional)"],
+    "📤 Yuklash": ["📤 Загрузить", "📤 Upload"],
+    "Rasmingiz": ["Ваше фото", "Your photo"],
+    "E’lonlar": ["Объявления", "Announcements"],
+    "Barcha e’lonlar": ["Все объявления", "All announcements"],
+    "Faollari tepada; eskilarini qayta tahrirlab chiqarish mumkin.": ["Активные вверху; старые можно отредактировать и опубликовать снова.", "Active ones are on top; old ones can be edited and republished."],
+    "faol guruh": ["активных групп", "active groups"],
+    "Yutuqlarimiz": ["Наши достижения", "Our achievements"],
+    "milliy sertifikat": ["национальный сертификат", "national certificate"],
+    "Milliy sertifikat": ["Национальный сертификат", "National certificate"],
+    "Nega aynan biz?": ["Почему именно мы?", "Why choose us?"],
+    "Bepul sinov darsi": ["Бесплатный пробный урок", "Free trial lesson"],
+    "Sinov darsi": ["Пробный урок", "Trial lesson"],
+    "Quvonchimizga sherik bo‘ling": ["Разделите нашу радость", "Share our joy"],
+    "O‘quvchilarimizning so‘nggi natijalari va sertifikatlari": ["Последние результаты и сертификаты наших учеников", "Our students' latest results and certificates"],
+    "Viloyat olimpiadasi": ["Областная олимпиада", "Regional olympiad"],
+    "1-o‘rin": ["1-е место", "1st place"],
+    "2-o‘rin": ["2-е место", "2nd place"],
+    "3-o‘rin": ["3-е место", "3rd place"],
+    "Manzilni video orqali ko‘rish": ["Посмотреть адрес на видео", "Watch the directions video"],
+    "Bizga qanday kelish mumkin": ["Как к нам добраться", "How to get to us"],
+    "Namuna: haqiqiy ilovada video shu yerda ochiladi": ["Пример: в настоящем приложении здесь откроется видео", "Demo: in the real app the video opens here"],
+    "Telegramda ko‘rish": ["Смотреть в Telegram", "Watch in Telegram"],
+    "Ko‘p so‘raladigan savollar": ["Частые вопросы", "FAQ"],
+    "Necha yoshdan qabul qilasiz?": ["С какого возраста принимаете?", "From what age do you accept students?"],
+    "Sinov darsi bepulmi?": ["Пробный урок бесплатный?", "Is the trial lesson free?"],
+    "To‘lov qanday?": ["Как оплачивать?", "How do I pay?"],
+    "yosh mutaxassis": ["молодой специалист", "young specialist"],
+    "Ustozi:": ["Преподаватель:", "Teacher:"],
+    "Haftasiga": ["В неделю:", "Per week:"],
+    "kun": ["дн.", "days"],
+    "yoshdan kattalar": ["лет и старше", "years and older"],
+    "Markazimiz, kurslar, ustozlar va o‘quvchilarimiz natijalari bilan tanishing.": ["Познакомьтесь с центром, курсами, преподавателями и результатами наших учеников.", "Get to know our center, courses, teachers and our students' results."],
+    "Bir darsga bepul qatnashib ko‘ring — keyin qaror qilasiz": ["Приходите на один урок бесплатно — потом решите", "Attend one lesson for free — then decide"],
+    "Bir darsga bepul qatnashib ko‘ring — ustoz, guruh va dars uslubi bilan tanishasiz. Ma’muriyat qo‘ng‘iroq qilib, kun va vaqtni kelishadi.": ["Приходите на один урок бесплатно — познакомитесь с преподавателем, группой и стилем занятий. Администрация позвонит и согласует день и время.", "Attend one lesson for free — meet the teacher, the group and the teaching style. The office will call you to agree on a day and time."],
+    "Ism-familiya (o‘quvchi) *": ["Имя и фамилия (ученика) *", "Full name (student) *"],
+    "Biz haqimizda fikrlar": ["Отзывы о нас", "Reviews about us"],
+    "fikr": ["отзыв", "review"],
+    "Ota-onalar": ["Родители", "Parents"],
+    "Eng ko‘p maqtashadi:": ["Чаще всего хвалят:", "Most praised:"],
+    "Natijalar": ["Результаты", "Results"],
+    "Ota-onaga xabar": ["Сообщения родителям", "Parent updates"],
+    "Muhit": ["Атмосфера", "Atmosphere"],
+    "E’tibor": ["Внимание", "Care"],
+    "Tushuntirish": ["Объяснения", "Explanations"],
+    "Intizom": ["Дисциплина", "Discipline"],
+    "Bu bo‘limda hali fikr yo‘q": ["В этом разделе пока нет отзывов", "No reviews here yet"],
+    "Hali fikr yozilmagan": ["Отзывов пока нет", "No reviews yet"],
+    "birinchi bo‘lib yozing!": ["напишите первым!", "be the first to write!"],
+    "Fikrimni yangilash": ["Обновить мой отзыв", "Update my review"],
+    "Fikr qoldirish": ["Оставить отзыв", "Write a review"],
+    "Shikoyat, kamchilik va takliflarni «📮 Rahbariyatga» tugmasi orqali yozing — ularni faqat rahbariyat ko‘radi.": ["Жалобы, недостатки и предложения пишите через кнопку «📮 Руководству» — их видит только руководство.", "Send complaints, problems and suggestions with the «📮 To management» button — only management sees them."],
+    "Fikrni markazimizda o‘qiyotgan o‘quvchilar va ularning ota-onalari qoldiradi.": ["Отзывы оставляют ученики нашего центра и их родители.", "Reviews are left by our current students and their parents."],
+    "Markaz haqida fikringiz": ["Ваш отзыв о центре", "Your review of the center"],
+    "Fikringiz markaz sahifasida": ["Ваш отзыв появится на странице центра", "Your review appears on the center page"],
+    "hamma uchun": ["для всех", "for everyone"],
+    "chiqadi — yangi o‘quvchilar va ota-onalar shunga qarab tanlashadi. Ism qisqartirib ko‘rsatiladi.": ["— новые ученики и родители выбирают по ним. Имя показывается сокращённо.", "— new students and parents choose based on them. Your name is shortened."],
+    "Kim sifatida?": ["От чьего имени?", "Writing as?"],
+    "Bahoyingiz": ["Ваша оценка", "Your rating"],
+    "Bu yer —": ["Здесь —", "This is for"],
+    "tavsiya va minnatdorchilik": ["рекомендации и благодарности", "recommendations and thanks"],
+    "uchun. Shikoyat yoki kamchilik bo‘lsa, «📮 Rahbariyatga» tugmasidan yozing — tezroq hal bo‘ladi. Salbiy fikrlar ochiq joylanmaydi, rahbariyatga yuboriladi.": [". Если есть жалоба или недостаток, напишите через «📮 Руководству» — так решится быстрее. Негативные отзывы не публикуются, а передаются руководству.", ". For complaints or problems use «📮 To management» — it gets solved faster. Negative reviews are not published; they go to management."],
+    "Joylash": ["Опубликовать", "Post"],
+    "Shikoyat / taklif — rahbariyatga": ["Жалоба / предложение — руководству", "Complaint / suggestion — to management"],
+    "3 va undan past baho ochiq chiqmaydi — rahbariyatga yuboriladi": ["Оценка 3 и ниже не публикуется — передаётся руководству", "Ratings of 3 or lower are not published — they go to management"],
+    "Yaxshi!": ["Хорошо!", "Good!"],
+    "A’lo!": ["Отлично!", "Excellent!"],
+    "Yulduzcha bilan baho qo‘ying": ["Поставьте оценку звёздочками", "Rate with stars"],
+    "Biroz batafsilroq yozing (kamida 15 belgi)": ["Напишите подробнее (минимум 15 символов)", "Write a bit more (at least 15 characters)"],
+    "Fikringiz rahbariyatga yetkazildi": ["Ваш отзыв передан руководству", "Your review was sent to management"],
+    "Unda e’tiroz yoki kamchilik borligi sababli ochiq joylanmadi. Rahbariyat ko‘rib chiqib, javob beradi. Rahmat!": ["Так как в нём есть замечания, он не опубликован. Руководство рассмотрит и ответит. Спасибо!", "Because it contains concerns, it was not published. Management will review it and reply. Thank you!"],
+    "Rahmat! Fikringiz markaz sahifasida chiqdi 💙": ["Спасибо! Ваш отзыв опубликован на странице центра 💙", "Thank you! Your review is now on the center page 💙"],
+    "Rahmat! Fikringiz rahbariyatga yetkazildi — ular albatta ko‘rib chiqadi": ["Спасибо! Ваш отзыв передан руководству — его обязательно рассмотрят", "Thank you! Your feedback was sent to management — they will review it"],
+    "ning ota-onasi": [" — родитель", "'s parent"],
+    "oylik nazorati": ["— ежемесячный контроль", "monthly test"],
+    "o‘rtacha o‘zlashtirish": ["средняя успеваемость", "average progress"],
+    "Test / baho": ["Тест / оценка", "Test / grade"],
+    "Jadval o‘zgarishi": ["Изменение расписания", "Schedule change"],
+    "Oylik davomat jurnali · Excel": ["Журнал посещаемости за месяц · Excel", "Monthly attendance log · Excel"],
+    "Yopiq Telegram guruh": ["Закрытая группа Telegram", "Private Telegram group"],
+    "Havola qo‘shilmagan — o‘quvchilar avtomatik taklif olmaydi": ["Ссылка не добавлена — ученики не получат приглашение автоматически", "No link added — students won't get an invite automatically"],
+    "Havola qo‘shish": ["Добавить ссылку", "Add link"],
+    "Yordamchi ustozlar": ["Помощники преподавателя", "Assistant teachers"],
+    "Bugungi davomati, mas’uliyati va huquqlari": ["Посещаемость за сегодня, ответственность и права", "Today's attendance, responsibility and permissions"],
+    "Biriktirilmagan. «＋» bosib qo‘shing.": ["Не назначен. Нажмите «＋», чтобы добавить.", "None assigned. Tap «＋» to add."],
+    "O‘quvchi qo‘shish": ["Добавить ученика", "Add student"],
+    "Yakunlangan": ["Завершён", "Completed"],
+    "Belgilanmoqda": ["Отмечается", "In progress"],
+    "Oldindan sabab bildirganlar": ["Заранее сообщили причину", "Reported a reason in advance"],
+    "Ota-onasi": ["Родитель", "Parent"],
+    "O‘quvchining o‘zi": ["Сам ученик", "The student"],
+    "Ma’muriyat / ustoz": ["Администрация / преподаватель", "Office / teacher"],
+    "Sababi": ["Причина", "Reason"],
+    "Oldindan sabab bildirilgan": ["Причина сообщена заранее", "Reason reported in advance"],
+    "Kim yozdi:": ["Кто написал:", "Written by:"],
+    "Qachon:": ["Когда:", "When:"],
+    "Sabab yozilmagan": ["Причина не указана", "No reason given"],
+    "O‘quvchi avtomatik «kelmadi» deb belgilangan. Agar baribir kelgan bo‘lsa — ismi ustiga bosib «keldi» qiling.": ["Ученик автоматически отмечен как «не пришёл». Если он всё же пришёл — нажмите на имя и отметьте «пришёл».", "The student is automatically marked “absent”. If they came anyway, tap their name and mark them “present”."],
+    "Davomat jurnali": ["Журнал посещаемости", "Attendance log"],
+    "Keldi": ["Пришёл", "Present"],
+    "Uy v.": ["ДЗ", "HW"],
+    "Bu oyda belgilangan dars yo‘q": ["В этом месяце нет отмеченных уроков", "No lessons marked this month"],
+    "Namunada Excel yuklanmaydi": ["В демо-режиме Excel не скачивается", "Excel isn't downloaded in demo mode"],
+    "yuklanmoqda": ["скачивается", "downloading"],
+    "Test va baholar": ["Тесты и оценки", "Tests and grades"],
+    "natijalar o‘quvchi va ota-onaga boradi, oylik hisobotga qo‘shiladi.": ["результаты получают ученик и родители, они входят в ежемесячный отчёт.", "results go to the student and parents and are added to the monthly report."],
+    "Hali olinmagan": ["Ещё не проведён", "Not taken yet"],
+    "Olish": ["Провести", "Take"],
+    "Yangi test natijasi": ["Новый результат теста", "New test result"],
+    "o‘rtacha": ["в среднем", "average"],
+    "Test natijasi": ["Результат теста", "Test result"],
+    "Oylik nazorat natijasi": ["Результат ежемесячного контроля", "Monthly test result"],
+    "Oylik nazorat": ["Ежемесячный контроль", "Monthly test"],
+    "Oddiy test": ["Обычный тест", "Regular test"],
+    "Oylik nazorat — o‘zlashtirish ko‘rsatkichi: 100 ballik tizimda foizda hisoblanadi, o‘quvchi, ota-ona va rahbariyatga ko‘rinadi.": ["Ежемесячный контроль — показатель успеваемости: считается в процентах по 100-балльной системе, виден ученику, родителям и руководству.", "Monthly test — the progress indicator: calculated as a percentage on a 100-point scale, visible to the student, parents and management."],
+    "Test nomi": ["Название теста", "Test name"],
+    "Maksimal ball": ["Максимальный балл", "Maximum score"],
+    "Ballar": ["Баллы", "Scores"],
+    "(bo‘sh qoldirilsa — kiritilmaydi)": ["(если оставить пустым — не учитывается)", "(left empty — not recorded)"],
+    "Natijani o‘quvchi va ota-onaga yuborish": ["Отправить результат ученику и родителям", "Send the result to the student and parents"],
+    "Masalan: Unit 5 test, Nazorat ishi №2": ["Например: Unit 5 test, Контрольная №2", "E.g.: Unit 5 test, Quiz #2"],
+    "O‘zlashtirish (oylik nazorat)": ["Успеваемость (ежемесячный контроль)", "Progress (monthly test)"],
+    "O‘zlashtirish": ["Успеваемость", "Progress"],
+    "100 ballik tizimda": ["по 100-балльной системе", "on a 100-point scale"],
+    "o‘tgan oyga nisbatan": ["по сравнению с прошлым месяцем", "vs last month"],
+    "Test natijalari": ["Результаты тестов", "Test results"],
+    "shu oy": ["в этом месяце", "this month"],
+    "hisobotini PDF qilib olish": ["— получить отчёт в PDF", "— get the PDF report"],
+    "O‘sish": ["Рост", "Growth"],
+    "Vazifa": ["Задание", "Task"],
+    "Uyga vazifalar tarixi": ["История домашних заданий", "Homework history"],
+    "O‘quvchilar va ota-onalarga darhol xabar boradi.": ["Ученики и родители сразу получат сообщение.", "Students and parents are notified immediately."],
+    "Dars bo‘lmaydi": ["Урока не будет", "Lesson cancelled"],
+    "Vaqti o‘zgardi": ["Время изменилось", "Time changed"],
+    "Boshqa kunga": ["На другой день", "Moved to another day"],
+    "Qo‘shimcha dars": ["Дополнительный урок", "Extra lesson"],
+    "Qaysi kun": ["Какой день", "Which day"],
+    "Yangi sana": ["Новая дата", "New date"],
+    "Yangi vaqt": ["Новое время", "New time"],
+    "Sabab / izoh": ["Причина / комментарий", "Reason / note"],
+    "Telegramda yo‘q ota-onalarga SMS ham": ["SMS родителям без Telegram", "SMS to parents without Telegram too"],
+    "Saqlash va xabar berish": ["Сохранить и сообщить", "Save and notify"],
+    "Masalan: ustoz seminarda, bayram kuni": ["Например: преподаватель на семинаре, праздничный день", "E.g.: teacher at a seminar, holiday"],
+    "Savollar": ["Вопросы", "Questions"],
+    "O‘quvchi va ota-onalar ustozga yozgan savollar. Javobingiz ularga Telegram orqali boradi.": ["Вопросы учеников и родителей преподавателю. Ваш ответ придёт им в Telegram.", "Questions from students and parents to the teacher. Your reply reaches them via Telegram."],
+    "Hali savol yo‘q": ["Вопросов пока нет", "No questions yet"],
+    "Savolingiz ustozga Telegram orqali boradi, javobi sizga keladi.": ["Ваш вопрос придёт преподавателю в Telegram, ответ получите вы.", "Your question goes to the teacher via Telegram, and you'll get the reply."],
+    "Oldingi savollar": ["Предыдущие вопросы", "Previous questions"],
+    "Ustozga yozish": ["Написать преподавателю", "Message the teacher"],
+    "Masalan: uyga vazifaning 3-mashqini tushunmadim": ["Например: не понял упражнение 3 из домашнего задания", "E.g.: I didn't understand exercise 3 of the homework"],
+    "Masalan: farzandim darsda qanday qatnashyapti?": ["Например: как мой ребёнок участвует на уроках?", "E.g.: how is my child doing in class?"],
+    "Ilova kompyuter brauzerida katta ekranda — sayt kabi ochiladi: chapda menyu, keng jadvallar, Excel’ga yuklab olish.": ["Приложение откроется в браузере компьютера на большом экране — как сайт: меню слева, широкие таблицы, выгрузка в Excel.", "The app opens in your computer's browser on a big screen — like a website: menu on the left, wide tables, Excel export."],
+    "Pastdagi tugmani bosing — bot sizga": ["Нажмите кнопку ниже — бот отправит вам", "Tap the button below — the bot will send you"],
+    "bir martalik havola": ["одноразовую ссылку", "a one-time link"],
+    "yuboradi": ["", ""],
+    "Kompyuterda": ["На компьютере откройте", "On your computer open"],
+    "ni oching va botdagi «🖥 Brauzerda ochish» tugmasini bosing": [" и нажмите в боте кнопку «🖥 Открыть в браузере»", " and tap «🖥 Open in browser» in the bot"],
+    "PIN-kodni kiriting — tayyor. 30 kun qayta kirish shart emas": ["Введите PIN-код — готово. 30 дней входить заново не нужно", "Enter your PIN — done. No need to log in again for 30 days"],
+    "Havola 5 daqiqa amal qiladi va bir marta ishlaydi. Hech kimga yubormang.": ["Ссылка действует 5 минут и работает один раз. Никому её не пересылайте.", "The link is valid for 5 minutes and works once. Don't share it with anyone."],
+    "Havolani botga yuborish": ["Отправить ссылку в бот", "Send the link to the bot"],
+    "Barcha kompyuterlardan chiqish": ["Выйти на всех компьютерах", "Log out on all computers"],
+    "Havola botga yuborildi": ["Ссылка отправлена в бот", "Link sent to the bot"],
+    "Chiqish (shu kompyuterdan)": ["Выйти (на этом компьютере)", "Log out (this computer)"],
+    "Yangi yutuq": ["Новое достижение", "New achievement"],
+    "Sertifikat, olimpiada yoki imtihon natijasi. Markaz sahifasida «Quvonchimizga sherik bo‘ling» bo‘limida va e’lonlarda chiqadi, xohlasangiz hammaga rasm bilan yuboriladi.": ["Сертификат, олимпиада или результат экзамена. Появится на странице центра в разделе «Разделите нашу радость» и в объявлениях; по желанию рассылается всем с фото.", "A certificate, olympiad or exam result. It appears on the center page under «Share our joy» and in announcements, and can be sent to everyone with a photo."],
+    "Sertifikat yoki ustoz bilan rasm (ixtiyoriy)": ["Фото сертификата или с преподавателем (необязательно)", "Photo of the certificate or with the teacher (optional)"],
+    "O‘quvchi ism-familiyasi *": ["Имя и фамилия ученика *", "Student's full name *"],
+    "Natija *": ["Результат *", "Result *"],
+    "Natija sizning anketangizdagi «O‘quvchilarim natijalari» bo‘limida ham chiqadi.": ["Результат также появится в вашей анкете в разделе «Результаты моих учеников».", "The result also appears in your profile under «My students' results»."],
+    "Hammaga (o‘quvchi, ota-ona, ustoz) rasm bilan yuborish": ["Отправить всем (ученики, родители, преподаватели) с фото", "Send to everyone (students, parents, teachers) with the photo"],
+    "Masalan: 4 oyda 5.5 dan 7.5 gacha!": ["Например: с 5.5 до 7.5 за 4 месяца!", "E.g.: from 5.5 to 7.5 in 4 months!"],
+    "O‘quvchilari natijalari": ["Результаты учеников", "Students' results"],
+    "Natija": ["Результат", "Result"],
+    "Natijalar ko‘p!": ["Результатов много!", "Lots of results!"],
+    "Qolganlarini Telegram kanalimizda ko‘ring": ["Остальные смотрите в нашем Telegram-канале", "See the rest in our Telegram channel"],
+    "joy to‘lgan. Yangisini qo‘yish uchun natija ustiga bosib eskisini o‘chiring.": ["мест занято. Чтобы добавить новый, нажмите на результат и удалите старый.", "slots are full. To add a new one, tap a result and delete an old one."],
+    "Profilda eng ko‘pi": ["В профиле максимум", "The profile holds up to"],
+    "natija turadi. Yana": ["результатов. Можно добавить ещё", "results. You can add"],
+    "ta qo‘sha olasiz.": ["", "more."],
+    "Telegram kanal havolasi hali kiritilmagan": ["Ссылка на Telegram-канал ещё не указана", "The Telegram channel link isn't set yet"],
+    "sertifikat": ["сертификат", "certificate"],
+    "markazda": ["в центре", "at the center"],
+    "Tabriklaymiz!": ["Поздравляем!", "Congratulations!"],
+    "Tug‘ilgan kun": ["День рождения", "Birthday"],
+    "Yordamchi:": ["Помощник:", "Assistant:"],
+    "Telegram guruh": ["Telegram-группа", "Telegram group"],
+    "Guruhga qo‘shilish": ["Вступить в группу", "Join the group"],
+    "oyiga": ["в месяц", "per month"],
+    "To‘ladim — chekni yuborish": ["Я оплатил — отправить чек", "I've paid — send the receipt"],
+    "Oylar bo‘yicha": ["По месяцам", "By month"],
+    "Kartaga to‘lagach,": ["После оплаты на карту", "After paying to the card,"],
+    "albatta chekni (skrinshot) shu yerdan yuboring": ["обязательно отправьте чек (скриншот) здесь", "be sure to send the receipt (screenshot) here"],
+    ". Chek yuborilmasa va administrator tasdiqlamasa, to‘lov hisobga olinmaydi.": [". Без чека и подтверждения администратора оплата не засчитывается.", ". Without a receipt confirmed by the administrator, the payment isn't counted."],
+    "Boshqa to‘lov yo‘llari": ["Другие способы оплаты", "Other payment methods"],
+    "Chekni yuborish": ["Отправить чек", "Send the receipt"],
+    "Qaysi oy uchun": ["За какой месяц", "For which month"],
+    "To‘langan summa (so‘m)": ["Оплаченная сумма (сум)", "Amount paid (UZS)"],
+    "To‘langan sana": ["Дата оплаты", "Payment date"],
+    "Chek (rasm, skrinshot yoki PDF) *": ["Чек (фото, скриншот или PDF) *", "Receipt (photo, screenshot or PDF) *"],
+    "Faylni tanlash — rasm yoki PDF": ["Выбрать файл — фото или PDF", "Choose a file — photo or PDF"],
+    "Chekni botning o‘ziga ham yuborishingiz mumkin — rasm yoki PDF faylni botga tashlang, u qaysi guruh va qancha ekanini so‘raydi.": ["Чек можно отправить и прямо в бот — пришлите фото или PDF, бот спросит группу и сумму.", "You can also send the receipt straight to the bot — drop a photo or PDF and it will ask for the group and amount."],
+    "Chek administratorga boradi. U tekshirib": ["Чек получит администратор. После проверки и", "The receipt goes to the administrator. Once they check and"],
+    "tasdiqlagach": ["подтверждения", "confirm it,"],
+    "to‘lov hisobga olinadi va sizga chek keladi.": ["оплата будет засчитана, и вам придёт квитанция.", "the payment is counted and you get a receipt."],
+    "Masalan: Click orqali": ["Например: через Click", "E.g.: via Click"],
+    "Farzandlarim": ["Мои дети", "My children"],
+    "qarz yo‘q": ["долга нет", "no debt"],
+    "qarz": ["долг", "debt"],
+    "Barcha farzandlar bo‘yicha jami": ["Итого по всем детям", "Total for all children"],
+    "Shu oy qolgan:": ["Осталось в этом месяце:", "Left this month:"],
+    "Tanlangan farzand": ["Выбранный ребёнок", "Selected child"],
+    "Farzandim kela olmaydi": ["Мой ребёнок не сможет прийти", "My child can't come"],
+    "Farzandingizni tanlang:": ["Выберите ребёнка:", "Choose your child:"],
+    "Masalan:": ["Например:", "E.g.:"],
+    "Mening ishim": ["Моя работа", "My work"],
+    "Ishim": ["Работа", "Work"],
+    "Davomatingiz va mas’uliyat bahongiz — oylik shu asosda hisoblanadi.": ["Ваша посещаемость и оценка ответственности — на их основе считается зарплата.", "Your attendance and responsibility score — your salary is based on them."],
+    "o‘z vaqtida": ["вовремя", "on time"],
+    "mas’uliyat": ["ответственность", "responsibility"],
+    "Daftarlarni tekshirdi": ["Проверил тетради", "Checked notebooks"],
+    "Oylik": ["Зарплата", "Salary"],
+    "Kelishilgan": ["Согласовано", "Agreed"],
+    "oy oxirida": ["в конце месяца", "at month end"],
+    "davomat": ["посещаемость", "attendance"],
+    "Anketam": ["Моя анкета", "My profile"],
+    "o‘quvchim IELTS 7+ oldi": ["моих учеников получили IELTS 7+", "of my students got IELTS 7+"],
+    "Viloyat olimpiadasida 2 ta g‘olib": ["2 победителя областной олимпиады", "2 regional olympiad winners"],
+    "o‘quv markazi": ["учебный центр", "learning center"],
+    "maktab": ["школа", "school"],
+    "yoki 10 yoshdan kattalar": ["или от 10 лет", "or ages 10+"],
+    "ta milliy sertifikat": ["национальных сертификатов", "national certificates"],
+    "yil": ["лет", "yrs"],
+    "＋ Yutuq": ["＋ Достижение", "＋ Achievement"],
+    "Yutuq": ["Достижение", "Achievement"],
+    "o‘quvchi": ["ученик", "student"],
+    "faol": ["активно", "active"],
+    "karta": ["карта", "card"],
+    "Muhim": ["Важно", "Important"],
+    "Administrator": ["Администратор", "Administrator"],
+    "Havola": ["Ссылка действует", "The link is valid for"],
+    "amal qiladi va bir marta ishlaydi. Hech kimga yubormang.": ["и работает один раз. Никому её не пересылайте.", "and works once. Don't share it with anyone."],
+    "To‘lov kartasi": ["Карта для оплаты", "Payment card"],
+    "(ustoz)": ["(преподаватель)", "(teacher)"],
+    "Masalan: ustozlar e’tiborli, farzandim 4 oyda IELTS 7.0 oldi, har darsdan keyin botga xabar keladi...": ["Например: преподаватели внимательные, мой ребёнок за 4 месяца получил IELTS 7.0, после каждого урока приходит сообщение в бот...", "E.g.: the teachers are attentive, my child got IELTS 7.0 in 4 months, the bot sends updates after every lesson..."]
   };
   var LANG = "uz"; try{ LANG = localStorage.getItem("zm_lang") || ""; }catch(e){}
   var LNAMES = {uz: "🇺🇿 O‘zbekcha", kr: "🇺🇿 Ўзбекча", ru: "🇷🇺 Русский", en: "🇬🇧 English"};
@@ -581,7 +963,13 @@
     [/(\d+) kishi\b/g, function(m, n){ return LANG === "ru" ? n + " " + plRu(+n, "человек", "человека", "человек") : n + (+n === 1 ? " person" : " people"); }],
     [/(\d+) daqiqa\b/g, function(m, n){ return LANG === "ru" ? n + " мин" : n + " min"; }],
     [/(\d+) marta\b/g, function(m, n){ return LANG === "ru" ? n + " " + plRu(+n, "раз", "раза", "раз") : n + (+n === 1 ? " time" : " times"); }],
+    [/(\d+) ta o‘quvchi(ning)?\b/g, function(m, n){ var k = +n; return LANG === "ru" ? n + " " + plRu(k, "ученик", "ученика", "учеников") : n + (k === 1 ? " student" : " students"); }],
+    [/(\d\d\.\d\d(?:\.\d{4})?) gacha\b/g, function(m, d){ return LANG === "ru" ? "до " + d : "until " + d; }],
+    [/([А-ЯЁA-Z][а-яёa-z]+ \d{4}) uchun\b/g, function(m, x){ return LANG === "ru" ? "за " + x : "for " + x; }],
     [/(\d+) ta\b/g, "$1"],
+    [/(\d+)-([А-Яа-яЁёA-Za-z]+)gacha/g, function(m, d, mo){ if (/^[a-z‘’]+$/i.test(mo) && !/^(January|February|March|April|May|June|July|August|September|October|November|December)$/i.test(mo)) return LANG === "ru" ? "до " + d + "-го" : "by the " + d + "th"; return LANG === "ru" ? "до " + d + " " + mo.toLowerCase().replace(/[ьй]$/, "я").replace(/т$/, "та") : "by " + mo.charAt(0).toUpperCase() + mo.slice(1).toLowerCase() + " " + d; }],
+    [/(\d{4})-yildan beri\b/g, function(m, y){ return LANG === "ru" ? "с " + y + " года" : "since " + y; }],
+    [/(\d{4})-yildan\b/g, function(m, y){ return LANG === "ru" ? "с " + y + " г." : "since " + y; }],
     [/(\d+)-([a-z‘’]+)gacha\b/gi, function(m, d, mo){ return LANG === "ru" ? "до " + d + "-го" : "by the " + d + "th"; }],
     [/(\d+)–(\d+)-sinf\b/g, function(m, a, b){ return LANG === "ru" ? a + "–" + b + " классы" : "grades " + a + "–" + b; }],
     [/(\d+)-sinf\b/g, function(m, n){ return LANG === "ru" ? n + " класс" : "grade " + n; }]
@@ -741,8 +1129,9 @@
   }
   function call(k, x){
     if (DEMO) return new Promise(function(res){ setTimeout(function(){ res(demo(k, x || {})); }, 120); });
-    var b = {init: INIT, k: k}; for (var i in (x || {})) b[i] = x[i]; if (PT) b.pt = PT;
+    var b = WEB ? {ws: WS, k: k} : {init: INIT, k: k}; for (var i in (x || {})) b[i] = x[i]; if (PT) b.pt = PT;
     return fetch(API + "/api/crm", {method: "POST", headers: {"Content-Type": "text/plain"}, body: JSON.stringify(b)}).then(function(r){
+      if (r.status === 401 && WEB){ webScreen("⏳ Kirish muddati tugagan yoki boshqa joydan chiqilgan."); throw "🔐 Qayta kiring"; }
       if (r.status === 401) throw "Kirish tasdiqlanmadi — ilovani botdan qayta oching";
       if (r.status === 403) throw "Bu bo‘lim uchun ruxsat yo‘q";
       if (!r.ok) throw "Server javob bermadi (" + r.status + ")"; return r.json(); }).then(function(j){
@@ -815,7 +1204,7 @@
   var TABI = {dash: "home", students: "stu", teachers: "tch", groups: "grp", fin: "pay", today: "cal", msg: "mail", home: "home", att: "chk", pay: "pay", prof: "user", center: "school", anketa: "user", mysup: "chk"};
   var TABS = {
     admin: [["dash", "🏠", "Bosh"], ["students", "🎓", "O‘quvchilar"], ["teachers", "👨‍🏫", "Ustozlar"], ["groups", "👥", "Guruhlar"], ["fin", "💰", "To‘lovlar"]],
-    teacher: [["today", "📅", "Bugun"], ["groups", "👥", "Guruhlar"], ["students", "🎓", "O‘quvchilar"], ["msg", "✉️", "Xabar"]],
+    teacher: [["today", "📅", "Bugun"], ["groups", "👥", "Guruhlar"], ["students", "🎓", "O‘quvchilar"], ["msg", "✉️", "Xabar"], ["center", "🏫", "Markaz"]],
     student: [["home", "🏠", "Bosh"], ["att", "✅", "Davomat"], ["pay", "💳", "To‘lov"], ["center", "🏫", "Markaz"], ["prof", "👤", "Profil"]],
     applicant: [["anketa", "📋", "Anketa"]],
     guest: [["center", "🏫", "Markaz"]],
@@ -835,7 +1224,11 @@
     var d = $("dr"), r = (ME && ME.roles) || [], h = '<div class="row" style="margin-bottom:14px"><img src="zamin_logo.png" style="width:52px;height:52px"><div><b>' + esc(ME && ME.name || "") + '</b><div class="sub" style="margin:0">ZAMIN education</div></div></div>';
     if (r.length > 1) h += '<div class="sub" style="margin:6px 4px">Rolni almashtirish</div>' + r.map(function(x){ return '<button class="mi' + (x === ROLE ? " on" : "") + '" data-r="' + x + '"><span>' + {admin: "🛠", teacher: "👨‍🏫", support: "🧑‍🏫", guest: "👋", student: "🎓", parent: "👨‍👩‍👦"}[x] + '</span>' + {admin: "Administrator", teacher: "Ustoz", student: "O‘quvchi", parent: "Ota-ona", support: "Yordamchi ustoz", guest: "Mehmon"}[x] + '</button>'; }).join("");
     h += '<div class="sub" style="margin:14px 4px 6px">Sozlamalar</div>' + (r.some(function(x){ return x !== "admin"; }) ? '<button class="mi notr nolang" id="mlg"><span>🌐</span>Til · Язык · Language <small style="color:var(--mut)">· ' + (LNAMES[LANG || "uz"] || "").replace(/^\S+\s/, "") + '</small></button>' : '') + ((r.indexOf("teacher") >= 0 || r.indexOf("applicant") >= 0) ? '<button class="mi" id="mpf"><span>📋</span>Mening anketam</button>' : '') + ((r.indexOf("admin") >= 0 || r.indexOf("teacher") >= 0) ? '<button class="mi" id="mlk"><span>🔐</span>Ilova qulfi' + (ME.lock ? ' <small style="color:var(--ok)">· yoqilgan</small>' : '') + '</button>' : '') + '<button class="mi" id="mth"><span>' + (theme() === "dark" ? "☀️" : "🌙") + '</span>' + (theme() === "dark" ? "Kunduzgi rejim" : "Tungi rejim") + '</button>' +
-         (CA ? '<button class="mi" id="mca"><span>💬</span>Ma’muriyat bilan bog‘lanish</button>' : "") + '<button class="mi" id="mcl"><span>✕</span>Yopish</button>';
+         (CA ? '<button class="mi" id="mca"><span>💬</span>Ma’muriyat bilan bog‘lanish</button>' : "") +
+         (WEB ? '<div class="sub" style="margin:14px 4px 6px">Kompyuter</div><button class="mi" id="mwo"><span>🚪</span>Chiqish (shu kompyuterdan)</button><button class="mi" id="mwa"><span>🧹</span>Barcha kompyuterlardan chiqish</button>'
+              : (r.indexOf("admin") >= 0 || r.indexOf("teacher") >= 0) ? '<button class="mi" id="mweb"><span>🖥</span>Kompyuterda ochish</button>' : '') +
+         '<button class="mi" id="mae"><span>✨</span>Jonli emojilar <small style="color:var(--mut)">· ' + (AE_ON ? "Yoqilgan" : "O‘chirilgan") + '</small></button>' +
+         '<button class="mi" id="mcl"><span>✕</span>Yopish</button>';
     $("drm").innerHTML = h; d.classList.add("on");
     if ($("mlk")) $("mlk").onclick = function(){ d.classList.remove("on"); lockSheet(); };
     if ($("mpf")) $("mpf").onclick = function(){ d.classList.remove("on"); myProf(); };
@@ -844,6 +1237,10 @@
     Array.prototype.forEach.call(d.querySelectorAll("[data-r]"), function(b){ b.onclick = function(){ d.classList.remove("on"); setRole(b.dataset.r); tab(TABS[b.dataset.r][0][0]); }; });
     $("mth").onclick = function(){ theme(theme() === "dark" ? "light" : "dark"); d.classList.remove("on"); };
     if ($("mca")) $("mca").onclick = function(){ openLink(CA); };
+    if ($("mae")) $("mae").onclick = function(){ try{ localStorage.setItem("zm_ae", AE_ON ? "0" : "1"); }catch(e){} location.reload(); };
+    if ($("mweb")) $("mweb").onclick = function(){ d.classList.remove("on"); webLinkSheet(); };
+    if ($("mwo")) $("mwo").onclick = function(){ d.classList.remove("on"); confirmBox("Shu kompyuterdan chiqasizmi?", "Qayta kirish uchun botdan yangi havola olasiz.", "Chiqish", function(){ webOut(false); }); };
+    if ($("mwa")) $("mwa").onclick = function(){ d.classList.remove("on"); confirmBox("Barcha kompyuterlardan chiqilsinmi?", "Siz kirgan barcha brauzerlar yopiladi (shu kompyuter ham).", "Chiqish", function(){ webOut(true); }); };
     $("mcl").onclick = function(){ d.classList.remove("on"); };
   };
 
@@ -929,7 +1326,7 @@
         (d.own === false ? (d.can_att ? '<button class="btn" id="gatt">✅ Davomat olish</button>' : '<div class="card sub" style="margin:0 0 10px">👀 Siz bu guruhda yordamchi ustozsiz. Davomat olish huquqini katta ustoz beradi.</div>') :
         '<div class="two"><button class="btn" id="gatt">✅ Davomat</button><button class="btn gh" id="gmsg">✉️ Xabar</button></div>') +
         (g.mon ? '<div class="card row" style="' + (g.mon.done ? '' : 'border-color:#FCD34D;background:var(--wrb);') + 'gap:10px"><span style="font-size:22px">📊</span><div class="sp"><div class="nm" style="font-weight:800">' + ymName(ME.ym).split(" ")[0] + ' oylik nazorati</div><div style="font-size:12.5px;color:var(--mut)">' + (g.mon.done ? g.mon.n + ' o‘quvchi · o‘rtacha o‘zlashtirish' : 'Hali olinmagan — har oy har bir o‘quvchidan olinadi') + '</div></div>' + (g.mon.done ? '<b style="font-size:20px;color:' + (g.mon.avg >= 70 ? "var(--ok)" : g.mon.avg >= 50 ? "var(--wr)" : "var(--bad)") + '">' + g.mon.avg + '%</b>' : '<span class="bd wr">olinmagan</span>') + '</div>' : '') +
-        (d.own === false ? '' : '<div class="two"><button class="btn gh" id="ggr">📝 Test / baho</button><button class="btn gh" id="gsch">🗓 Jadval o‘zgarishi</button></div>' +
+        (d.own === false ? '' : '<div class="two"><button class="btn gh" id="ggr">📝 Test / baho</button><button class="btn gh" id="gsch">🗓 Jadval o‘zgarishi</button></div><button class="btn gh" id="gjr">📅 Oylik davomat jurnali · Excel</button>' +
           tgCard(g) + supCard(d, g)) +
         (d.own === false ? '' : adm ? '<div class="two"><button class="btn gh" id="gedit">✏️ Tahrirlash</button><button class="btn gh" id="gadd2">＋ O‘quvchi</button></div>' : '<button class="btn gh" id="gadd2">＋ O‘quvchi qo‘shish</button>');
       if (d.link && d.own !== false) h += '<div class="card" style="margin-top:12px"><div class="row"><div class="sp"><div class="nm" style="font-weight:800">🔗 Guruhga taklif havolasi</div><div class="ds" style="font-size:12px;color:var(--mut);word-break:break-all">' + esc(d.link) + '</div></div><button class="btn sm" id="glink">Nusxa</button></div></div>';
@@ -947,6 +1344,7 @@
       if ($("gmsg")) $("gmsg").onclick = function(){ vMsg({to: "group", gid: gid, gname: g.name}); };
       if ($("ggr")) $("ggr").onclick = function(){ go(function(){ vGrades(gid, g, d.members); }); };
       if ($("gsch")) $("gsch").onclick = function(){ schedForm(gid, g); };
+      if ($("gjr")) $("gjr").onclick = function(){ go(function(){ vJournal(gid, g.name); }); };
       bindGx(d, g, gid);
       if ($("gedit")) $("gedit").onclick = function(){ groupForm(g); };
       if ($("gadd2")) $("gadd2").onclick = function(){ stuNew(gid); };
@@ -973,7 +1371,7 @@
     load("students", {q: f.q || "", debt: f.debt ? 1 : 0, inc: f.inc ? 1 : 0}, function(d){
       SG = d.groups || SG;
       var h = '<div class="row"><div class="sp"><h2>' + (f.debt ? "⚠️ Qarzdorlar" : "🎓 O‘quvchilar") + '</h2><p class="sub">' + d.list.length + ' ta' + (f.debt ? " · jami " + money(d.list.reduce(function(a, x){ return a + x.debt; }, 0)) + " so‘m" : "") + '</p></div>' +
-        (ROLE === "admin" ? '<button class="btn sm" id="snew">＋ Qo‘shish</button>' : '') + '</div>' +
+        '<button class="btn sm gh" id="sxl" style="width:auto;margin-right:6px">⬇️ Excel</button>' + (ROLE === "admin" ? '<button class="btn sm" id="snew">＋ Qo‘shish</button>' : '') + '</div>' +
         '<input id="sq" placeholder="🔎 Ism yoki telefon bo‘yicha qidirish" value="' + esc(f.q || "") + '" style="margin:0 0 10px">' +
         '<div class="chips"><button class="chip' + (!f.debt && !f.inc ? " on" : "") + '" data-f="">Hammasi</button><button class="chip' + (f.debt ? " on" : "") + '" data-f="debt">💸 Qarzdorlar</button><button class="chip' + (f.inc ? " on" : "") + '" data-f="inc">⚠️ To‘liq emas</button>' + (ROLE === "admin" ? '<button class="chip" data-f="left">📉 Ketganlar ' + (d.nleft || 0) + '</button>' : '') + '</div>';
       var li = function(s){ return '<div class="li" data-s="' + s.uid + '"><div class="av">' + esc(ini(s.name)) + '</div><div class="sp"><div class="nm">' + esc(s.name) + (s.inc ? ' <span class="bd wr">⚠️</span>' : '') + '</div><div class="ds">' + esc(s.groups.join(", ")) + (s.ph ? " · " + esc(s.ph) : "") + '</div></div>' + bd(s.debt) + '</div>'; };
@@ -989,6 +1387,7 @@
       render(h);
       var t; $("sq").oninput = function(){ clearTimeout(t); var v = this.value; t = setTimeout(function(){ STACK[STACK.length - 1] = function(){ vStudentsList({q: v, debt: f.debt}); }; vStudentsList({q: v, debt: f.debt}); }, 450); };
       if ($("snew")) $("snew").onclick = function(){ stuNew(); };
+      if ($("sxl")) $("sxl").onclick = function(){ xdl(f.debt ? "debt" : "students"); };
       on("[data-f]", function(b){ if (b.dataset.f === "left") return go(vLeft); var nf = {debt: b.dataset.f === "debt", inc: b.dataset.f === "inc"}; STACK[STACK.length - 1] = function(){ vStudentsList(nf); }; vStudentsList(nf); });
       on("[data-s]", function(b){ go(function(){ vStudent(+b.dataset.s); }); });
       if ($("remt")) $("remt").onclick = function(){ confirmBox("Bugun keladigan qarzdorlarga eslatma?", TD.length + " ta o‘quvchining ota-onasiga (va o‘ziga) qarz summasi bilan xabar boradi.", "Yuborish", function(){ act({a: "remind", uids: TD.map(function(x){ return x.uid; })}); }); };
@@ -1228,7 +1627,7 @@
       '<label>Karta egasi</label><input id="t2" value="' + esc(st.owner) + '" placeholder="Familiya I."><label>Boshqa to‘lov yo‘llari</label><textarea id="t3" placeholder="Click / Payme: ... · Naqd: ma’muriyatda, 9:00–18:00">' + esc(st.payinfo) + '</textarea>' +
       '<label>Markaz telefoni</label><input id="t4" value="' + esc(st.phone) + '" placeholder="+998 70 061 60 00"><label>Manzil</label><input id="t5" value="' + esc(st.addr) + '">' +
       '<label>🧮 Oy o‘rtasida qo‘shilganlar</label><div class="chips"><button class="chip' + (st.prorate !== "0" ? " on" : "") + '" data-pv="1">Qolgan darslar bo‘yicha</button><button class="chip' + (st.prorate === "0" ? " on" : "") + '" data-pv="0">Har doim to‘liq oy</button></div><div class="sub" style="margin:4px 0 0;font-size:12px">Guruh jadvalidan oydagi darslar soni hisoblanadi: 13 ta darsdan 8 tasi qolgan bo‘lsa, oylik summaning 8/13 qismi. Keyingi oydan to‘liq.</div>' +
-      '<label>🔔 Oylik to‘lov eslatmalari</label><div class="chips"><button class="chip' + (st.payrem !== "0" ? " on" : "") + '" data-pr="1">✅ Yoqilgan</button><button class="chip' + (st.payrem === "0" ? " on" : "") + '" data-pr="0">⏸ O‘chirilgan</button></div>' +
+      '<label><input type="checkbox" id="prsw"' + (st.payrem !== "0" ? " checked" : "") + '>🔔 Oylik to‘lov eslatmalari</label>' +
       '<div class="card prs">' + [["🗓", "Oy tugashidan 3 kun oldin", "Yengil: «Yangi oy yaqinlashdi, to‘lovni unutmang»", "g"], ["💳", "1-sana", "«Yangi oy boshlandi — to‘lov vaqti keldi, 5-sanagacha to‘lang»", "g"], ["🔔", "5-sana", "To‘lamaganlarga: «To‘lov hali qabul qilinmadi»", "w"], ["⚠️", "10-sana", "Jiddiy: «Muddat o‘tdi, 3 kun ichida to‘lang» + sizga ro‘yxat", "r"], ["❗", "15-sana", "Oxirgi ogohlantirish + sizga ro‘yxat", "r"]].map(function(x){ return '<div class="prr ' + x[3] + '"><b>' + x[0] + '</b><div><div class="nm">' + x[1] + '</div><div class="ds">' + x[2] + '</div></div></div>'; }).join("") + '<p class="sub" style="margin:8px 0 0">Soat 10:00 da yuboriladi. To‘lagan o‘quvchiga eslatma bormaydi. Xabarda karta raqami va summa ko‘rsatiladi.</p></div>' +
       '<button class="btn" id="tsv">Saqlash</button><button class="btn gh" id="tpin">🔐 Ilova qulfi (PIN / chizma)</button><button class="btn gh" id="tadm">👤 Administratorlar</button><button class="btn gh" id="tcen">🏫 Markaz anketasi</button><button class="btn gh" id="tsms">📱 SMS xabarlar</button>', function(o, c){
         o.querySelector("#tsms").onclick = function(){ c(); smsSheet(); };
@@ -1237,7 +1636,7 @@
         o.querySelector("#tcen").onclick = function(){ c(); if (DEMO) return centerForm(demo("center").sets); call("center", {}).then(function(d){ centerForm(d.sets || {}); }); };
         var PR = st.payrem === "0" ? "0" : "1", PV = st.prorate === "0" ? "0" : "1";
         Array.prototype.forEach.call(o.querySelectorAll("[data-pv]"), function(b){ b.onclick = function(){ PV = b.dataset.pv; Array.prototype.forEach.call(o.querySelectorAll("[data-pv]"), function(x){ x.classList.toggle("on", x === b); }); }; });
-        Array.prototype.forEach.call(o.querySelectorAll("[data-pr]"), function(b){ b.onclick = function(){ PR = b.dataset.pr; Array.prototype.forEach.call(o.querySelectorAll("[data-pr]"), function(x){ x.classList.toggle("on", x === b); }); }; });
+        o.querySelector("#prsw").onchange = function(){ PR = this.checked ? "1" : "0"; hap("light"); };
         o.querySelector("#tsv").onclick = function(){ var v = {card: o.querySelector("#t1").value, owner: o.querySelector("#t2").value, payinfo: o.querySelector("#t3").value, phone: o.querySelector("#t4").value, addr: o.querySelector("#t5").value};
           v.payrem = PR; v.prorate = PV; act({a: "set_save", card: v.card, owner: v.owner, payinfo: v.payinfo, phone: v.phone, addr: v.addr, payrem: PR, prorate: PV}, function(){ ME.sets = Object.assign(ME.sets || {}, v); c(); }); }; });
   }
@@ -1418,8 +1817,103 @@
     });
   }
 
-  function fbForm(){
-    var CAT = "taklif", R = {};
+
+  /* --- Markaz haqida fikrlar: faqat ijobiylari ochiq, shikoyatlar rahbariyatga --- */
+  var RVF = "all";
+  function rvStars(n){ var h = ""; for (var i = 1; i <= 5; i++) h += '<i' + (i <= n ? ' class="on"' : '') + '>★</i>'; return '<span class="rvst">' + h + '</span>'; }
+  function rvCard(r, i, R){
+    return '<div class="rvc' + (r.role === "parent" ? ' par' : '') + '" data-rv="' + i + '"><div class="rvq">“</div>' + rvStars(r.stars) +
+      '<div class="rvt">' + esc(r.text) + '</div><div class="rvf"><span class="rva">' + esc((r.who || "?").charAt(0)) + '</span><div class="sp"><b>' + esc(r.who) + '</b><small>' +
+      (r.role === "parent" ? "👨‍👩‍👧 Ota-ona" : "🎓 O‘quvchi") + (r.sub ? " · " + esc(r.sub) : "") + '</small></div></div>' +
+      ((R.adm || r.me) ? '<div class="rvx">' + (R.adm ? '<button data-rh="' + r.id + '" title="Yashirish">🙈</button>' : '') + '<button data-rd="' + r.id + '" title="O‘chirish">🗑</button></div>' : '') + '</div>';
+  }
+  function rvHtml(R){
+    if (!R) return "";
+    var L = (R.list || []).filter(function(r){ return RVF === "all" || r.role === RVF; }), can = (R.can || []).length;
+    var h = '<div class="row" style="margin-top:18px"><h3 class="sp" style="margin:0">💬 Biz haqimizda fikrlar</h3>' + (R.adm && R.nhid ? '<span class="bd wr" id="rvhid" style="cursor:pointer">🔒 ' + R.nhid + ' ta yopiq</span>' : '') + '</div>';
+    if (R.n){
+      h += '<div class="rvs shine"><div class="rvn"><b>' + String(R.avg).replace(".", ",") + '</b>' + rvStars(Math.round(R.avg)) + '<small>' + R.n + ' ta fikr</small></div><div class="sp">' +
+        '<div class="rvb"><span>🎓 O‘quvchilar</span><b>' + (R.ns || 0) + '</b></div><div class="rvb"><span>👨‍👩‍👧 Ota-onalar</span><b>' + (R.np || 0) + '</b></div>' +
+        ((R.themes || []).length ? '<div class="rvth"><small>Eng ko‘p maqtashadi:</small>' + R.themes.map(function(t){ return '<span>' + esc(t) + '</span>'; }).join("") + '</div>' : '') + '</div></div>';
+      h += '<div class="chips" style="margin:10px 0 2px">' + [["all", "Hammasi"], ["student", "🎓 O‘quvchilar"], ["parent", "👨‍👩‍👧 Ota-onalar"]].map(function(x){ return '<button class="chip' + (RVF === x[0] ? " on" : "") + '" data-rvf="' + x[0] + '">' + x[1] + '</button>'; }).join("") + '</div>';
+      h += L.length ? '<div class="crsw rvw"><div class="crst">' + L.map(function(r){ return rvCard(r, R.list.indexOf(r), R); }).join("") + '</div></div>' : '<div class="card empty" style="margin-top:8px">Bu bo‘limda hali fikr yo‘q</div>';
+    } else h += '<div class="card empty" style="margin-top:8px"><div>💬</div>Hali fikr yozilmagan' + (can ? " — birinchi bo‘lib yozing!" : "") + '</div>';
+    if (can) h += '<div class="two" style="margin-top:10px"><button class="btn" id="rvw">' + (R.mine && R.mine.status === "ok" ? "✏️ Fikrimni yangilash" : "✍️ Fikr qoldirish") + '</button><button class="btn gh" id="rvm">📮 Rahbariyatga</button></div>' +
+      '<p class="sub" style="margin:6px 2px 0;font-size:12px">Shikoyat, kamchilik va takliflarni «📮 Rahbariyatga» tugmasi orqali yozing — ularni faqat rahbariyat ko‘radi.</p>';
+    else if (!R.adm) h += '<p class="sub" style="margin:8px 2px 0;font-size:12px">✍️ Fikrni markazimizda o‘qiyotgan o‘quvchilar va ularning ota-onalari qoldiradi.</p>';
+    return h;
+  }
+  function rvBind(R){
+    if (!R) return;
+    on("[data-rvf]", function(b){ RVF = b.dataset.rvf; vCenter(); });
+    on("[data-rv]", function(b, ev){ if (ev.target.closest(".rvx")) return; var r = R.list[+b.dataset.rv]; if (!r) return;
+      sheet('<div class="rvc rvbig' + (r.role === "parent" ? ' par' : '') + '"><div class="rvq">“</div>' + rvStars(r.stars) + '<div class="rvt" style="-webkit-line-clamp:unset;display:block">' + esc(r.text) + '</div><div class="rvf"><span class="rva">' + esc((r.who || "?").charAt(0)) + '</span><div class="sp"><b>' + esc(r.who) + '</b><small>' + (r.role === "parent" ? "👨‍👩‍👧 Ota-ona" : "🎓 O‘quvchi") + (r.sub ? " · " + esc(r.sub) : "") + (r.at ? " · " + new Date(r.at * 1000).toLocaleDateString("ru-RU") : "") + '</small></div></div></div>'); });
+    on("[data-rh]", function(b){ act({a: "review_hide", id: +b.dataset.rh}, function(){ vCenter(); }); });
+    on("[data-rd]", function(b){ if (!confirm("Fikr o‘chirilsinmi?")) return; act({a: "review_del", id: +b.dataset.rd}, function(){ vCenter(); }); });
+    if ($("rvhid")) $("rvhid").onclick = function(){ go(vFb); };
+    if ($("rvm")) $("rvm").onclick = function(){ fbForm("shikoyat"); };
+    if ($("rvw")) $("rvw").onclick = function(){ rvForm(R); };
+  }
+  function rvForm(R){
+    var can = R.can || [], m = R.mine && R.mine.status === "ok" ? R.mine : null, S = m ? m.stars : 0, RL = m ? m.role : can[0];
+    sheet('<h2>✍️ Markaz haqida fikringiz</h2><p class="sub">Fikringiz markaz sahifasida <b>hamma uchun</b> chiqadi — yangi o‘quvchilar va ota-onalar shunga qarab tanlashadi. Ism qisqartirib ko‘rsatiladi.</p>' +
+      (can.length > 1 ? '<label>Kim sifatida?</label><div class="chips">' + can.map(function(x){ return '<button class="chip' + (x === RL ? " on" : "") + '" data-rr="' + x + '">' + (x === "parent" ? "👨‍👩‍👧 Ota-ona" : "🎓 O‘quvchi") + '</button>'; }).join("") + '</div>' : '') +
+      '<label>Bahoyingiz</label><div class="rvpick">' + [1, 2, 3, 4, 5].map(function(i){ return '<button data-rs="' + i + '"' + (i <= S ? ' class="on"' : '') + '>★</button>'; }).join("") + '</div><div class="sub" id="rvlo" style="margin:4px 0 0;font-size:12px;min-height:16px"></div>' +
+      '<label>Fikringiz</label><textarea id="rvtx" rows="5" maxlength="600" placeholder="Masalan: ustozlar e’tiborli, farzandim 4 oyda IELTS 7.0 oldi, har darsdan keyin botga xabar keladi...">' + esc(m ? m.text : "") + '</textarea>' +
+      '<div class="card" style="font-size:12.5px;line-height:1.5;background:var(--wrb);border-color:#FCD34D;margin-top:10px">💡 Bu yer — <b>tavsiya va minnatdorchilik</b> uchun. Shikoyat yoki kamchilik bo‘lsa, «📮 Rahbariyatga» tugmasidan yozing — tezroq hal bo‘ladi. Salbiy fikrlar ochiq joylanmaydi, rahbariyatga yuboriladi.</div>' +
+      '<button class="btn" id="rvs">📨 Joylash</button><button class="btn gh" id="rvm2">📮 Shikoyat / taklif — rahbariyatga</button>', function(o, c){
+      var lo = function(){ o.querySelector("#rvlo").textContent = !S ? "" : S <= 3 ? "⚠️ 3 va undan past baho ochiq chiqmaydi — rahbariyatga yuboriladi" : ["", "", "", "", "😊 Yaxshi!", "🤩 A’lo!"][S]; };
+      Array.prototype.forEach.call(o.querySelectorAll("[data-rs]"), function(b){ b.onclick = function(){ S = +b.dataset.rs; hap("light");
+        Array.prototype.forEach.call(o.querySelectorAll("[data-rs]"), function(x){ x.classList.toggle("on", +x.dataset.rs <= S); }); lo(); }; });
+      Array.prototype.forEach.call(o.querySelectorAll("[data-rr]"), function(b){ b.onclick = function(){ RL = b.dataset.rr; Array.prototype.forEach.call(o.querySelectorAll("[data-rr]"), function(x){ x.classList.toggle("on", x === b); }); }; });
+      lo();
+      o.querySelector("#rvm2").onclick = function(){ c(); fbForm("shikoyat"); };
+      o.querySelector("#rvs").onclick = function(){ var t = o.querySelector("#rvtx").value.trim();
+        if (!S) return toast("⭐ Yulduzcha bilan baho qo‘ying"); if (t.length < 15) return toast("❗ Biroz batafsilroq yozing (kamida 15 belgi)");
+        act({a: "review_save", stars: S, text: t, role: RL}, function(r){ c(); if (r && r.pub === false) sheet('<div class="card empty"><div>📮</div><b>Fikringiz rahbariyatga yetkazildi</b><br><span style="font-size:13px">Unda e’tiroz yoki kamchilik borligi sababli ochiq joylanmadi. Rahbariyat ko‘rib chiqib, javob beradi. Rahmat!</span></div>'); vCenter(); }); };
+    });
+  }
+
+  /* --- Kompyuterda ochish (bir martalik havola) --- */
+  function webLinkSheet(){
+    sheet('<h2>🖥 Kompyuterda ochish</h2><p class="sub">Ilova kompyuter brauzerida katta ekranda — sayt kabi ochiladi: chapda menyu, keng jadvallar, Excel’ga yuklab olish.</p>' +
+      '<div class="wst"><div><b>1</b><span>Pastdagi tugmani bosing — bot sizga <b>bir martalik havola</b> yuboradi</span></div><div><b>2</b><span>Kompyuterda <b>Telegram</b>ni oching va botdagi «🖥 Brauzerda ochish» tugmasini bosing</span></div><div><b>3</b><span>PIN-kodni kiriting — tayyor. 30 kun qayta kirish shart emas</span></div></div>' +
+      '<p class="sub" style="font-size:12.5px">🔒 Havola 5 daqiqa amal qiladi va bir marta ishlaydi. Hech kimga yubormang.</p><button class="btn" id="wlk">📨 Havolani botga yuborish</button><button class="btn gh" id="wla">🧹 Barcha kompyuterlardan chiqish</button>', function(o, c){
+      o.querySelector("#wlk").onclick = function(){ act({a: "web_link"}, function(r){ c(); sheet('<div class="card empty"><div>📨</div><b>Havola botga yuborildi</b><br><span style="font-size:13px">Endi kompyuterdagi Telegram’da botni oching va «🖥 Brauzerda ochish» tugmasini bosing. 5 daqiqa ichida.</span></div>' +
+        (r && r.url ? '<button class="btn gh" id="wcp">📋 Havolani nusxalash</button>' : ''), function(o2){ if (o2.querySelector("#wcp")) o2.querySelector("#wcp").onclick = function(){ copy(r.url); }; }); try{ tg.close(); }catch(e){} }); };
+      o.querySelector("#wla").onclick = function(){ act({a: "web_out_all"}, function(){ c(); }); };
+    });
+  }
+  function xdl(kind, x){
+    if (DEMO) return toast("👀 Namunada Excel yuklanmaydi");
+    var b = {kind: kind}; for (var i in (x || {})) b[i] = x[i];
+    spin(1); call("export", b).then(function(r){ spin(0); if (!r || r.err) return toast("❗ " + ((r && r.err) || "Xato"));
+      var u = API + r.url; if (WEB){ var a = document.createElement("a"); a.href = u; a.download = r.name || "zamin.xlsx"; document.body.appendChild(a); a.click(); a.remove(); } else openLink(u);
+      toast("⬇️ " + (r.name || "Excel") + " yuklanmoqda"); }).catch(function(e){ spin(0); toast("❗ " + e); });
+  }
+  /* --- Oylik davomat jurnali (o‘quvchi × sana) --- */
+  var JST = {t: ["✅", "jt"], c: ["🟡", "jc"], y: ["❌", "jy"], k: ["—", "jk"]};
+  function vJournal(gid, gname, ym){
+    ym = ym || ME.ym;
+    load("journal", {gid: gid, ym: ym}, function(d){
+      var D = d.days || [], R = d.rows || [];
+      var h = '<div class="row"><div class="sp"><h2>📅 Davomat jurnali</h2><p class="sub">' + esc(d.g ? d.g.name : gname || "") + ' · ' + D.length + ' ta dars</p></div><button class="btn sm gh" id="jx" style="width:auto">⬇️ Excel</button></div>' +
+        '<div class="mnav"><button class="btn sm gh" id="jp">‹</button><b>' + ymName(ym) + '</b><button class="btn sm gh" id="jn"' + (ym >= ME.ym ? ' disabled style="opacity:.4"' : '') + '>›</button></div>';
+      if (!D.length) h += '<div class="card empty"><div>📅</div>Bu oyda belgilangan dars yo‘q</div>';
+      else h += '<div class="jw"><table class="jtb"><thead><tr><th class="jn">O‘quvchi</th>' + D.map(function(x){ return '<th>' + x.slice(8, 10) + '<small>' + days(String((new Date(x + "T12:00:00").getDay() + 6) % 7)) + '</small></th>'; }).join("") +
+        '<th>Keldi</th><th>Davomat</th><th>Uy v.</th></tr></thead><tbody>' + R.map(function(r){ return '<tr><td class="jn" data-s="' + r.uid + '">' + esc(r.name) + '</td>' + D.map(function(x){ var m = r.m[x], S = m ? JST[m[0]] : null;
+          return '<td class="' + (S ? S[1] : '') + '">' + (S ? S[0] : '') + (m && m[1] ? '<i>⏰</i>' : '') + '</td>'; }).join("") +
+          '<td><b>' + r.keldi + '</b>/' + r.dars + '</td><td><span class="bd ' + (r.dav == null ? "n" : r.dav >= 85 ? "ok" : r.dav >= 65 ? "wr" : "bad") + '">' + (r.dav == null ? "—" : r.dav + "%") + '</span></td><td>' + (r.uy == null ? "—" : r.uy + "%") + '</td></tr>'; }).join("") + '</tbody></table></div>' +
+        '<p class="sub" style="font-size:12px">✅ vazifa to‘liq · 🟡 chala · ❌ bajarmagan · — kelmadi · ⏰ kechikdi</p>';
+      render(h);
+      $("jx").onclick = function(){ xdl("journal", {gid: gid, ym: ym}); };
+      $("jp").onclick = function(){ STACK[STACK.length - 1] = function(){ vJournal(gid, gname, ymShift(ym, -1)); }; vJournal(gid, gname, ymShift(ym, -1)); };
+      $("jn").onclick = function(){ if (ym >= ME.ym) return; STACK[STACK.length - 1] = function(){ vJournal(gid, gname, ymShift(ym, 1)); }; vJournal(gid, gname, ymShift(ym, 1)); };
+      on("[data-s]", function(b){ go(function(){ vStudent(+b.dataset.s); }); });
+    });
+  }
+  function fbForm(c0){
+    var CAT = typeof c0 === "string" ? c0 : "taklif", R = {};
     var draw = function(cat, rk, mine){
       sheet('<h2>💬 Fikr va takliflar</h2><p class="sub">🔒 Yozganingizni <b>faqat markaz rahbariyati</b> ko‘radi. Boshqa o‘quvchilar, ota-onalar va ustozlarga ko‘rinmaydi.</p>' +
         '<label>Nima haqida?</label><div class="chips" style="flex-wrap:wrap">' + Object.keys(cat).map(function(k){ return '<button class="chip' + (k === CAT ? " on" : "") + '" data-fc="' + k + '">' + cat[k] + '</button>'; }).join("") + '</div>' +
@@ -1485,9 +1979,10 @@
           : '<div class="card empty" style="margin-top:8px"><div>🏆</div>' + (adm || ROLE === "teacher" ? "O‘quvchi sertifikat olsa — «＋ Yutuq» orqali rasmi bilan joylang, hammaga e’lon bo‘ladi" : "Tez orada o‘quvchilarimiz natijalari shu yerda") + '</div>') +
         (soc.length ? '<div class="cts">' + soc.filter(function(x){ return !/Xaritada/.test(x[1]); }).map(function(x, i){ var k = /Telegram/.test(x[1]) ? "tg" : /Instagram/.test(x[1]) ? "ig" : /Qo/.test(x[1]) ? "ph" : "st";
           return '<button class="ct ' + k + '" data-lnk="' + esc(x[2]) + '" style="animation-delay:' + (i * 80) + 'ms">' + sv(k) + x[1].replace(/^\S+\s/, "") + '</button>'; }).join("") + '</div>' : '') +
-        ((st.addr || st.hours || d.cphoto) ? '<div class="adr"><div class="aimg">' + (d.cphoto ? '<img src="' + esc(d.cphoto) + '" alt="">' : '🏫') + '<div class="acap">' + esc(ME.center || "ZAMIN education") + '</div></div><div class="ain">' +
+        ((st.addr || st.hours || d.cphoto) ? '<div class="adr"><div class="aimg">' + (d.cphoto ? '<img class="abg" src="' + esc(d.cphoto) + '" alt="" aria-hidden="true"><img class="afg" src="' + esc(d.cphoto) + '" alt="Markaz binosi">' : '🏫') + '<div class="acap">' + esc(ME.center || "ZAMIN education") + '</div></div><div class="ain">' +
           (st.addr ? '<div class="arow"><i>📍</i><div><b>Manzil</b><br>' + esc(st.addr) + '</div></div>' : '') + (st.hours ? '<div class="arow"><i>🕘</i><div><b>Ish vaqti</b><br>' + esc(st.hours) + '</div></div>' : '') +
-          (st.phone ? '<div class="arow"><i>📞</i><div><b>Telefon</b><br>' + esc(st.phone) + '</div></div>' : '') + (st.map ? '<button class="btn gh" data-lnk="' + esc(st.map) + '" style="margin-top:6px">🗺 Xaritada ko‘rish</button>' : '') + '</div></div>' : '') +
+          (st.phone ? '<div class="arow"><i>📞</i><div><b>Telefon</b><br>' + esc(st.phone) + '</div></div>' : '') + ((d.cvideo || {}).has ? '<button class="btn vbtn" id="cvid" style="margin-top:8px">🎬 Manzilni video orqali ko‘rish</button>' : '') +
+          (st.map ? '<button class="btn gh" data-lnk="' + esc(st.map) + '" style="margin-top:6px">🗺 Xaritada ko‘rish</button>' : '') + '</div></div>' : '') +
         (adm ? '<button class="btn gh" id="cedit">✏️ Markaz anketasi, rasmi va tarmoqlar</button>' : '');
       h += '<div class="row" style="margin-top:18px"><h3 class="sp" style="margin:0">📚 Mavjud kurslar</h3>' + (adm ? '<button class="btn sm" id="cadd">＋ Kurs</button>' : '') + '</div>';
       h += d.courses.length ? '<div class="crsw"><div class="crst" id="crst">' + d.courses.map(function(c, i){ var S = SUBJ(c.name); return '<div class="card crs sb" style="--a:' + S.a + ';--b:' + S.b + '"><div class="chd shine" data-ic="' + esc(S.ic) + '"><div class="row"><div class="ce">' + esc(c.emoji && c.emoji !== "📘" ? c.emoji : S.ic) + '</div><div class="sp"><div class="nm" style="font-weight:900;font-size:16px">' + esc(c.name) + '</div>' +
@@ -1502,7 +1997,8 @@
       if (d.teachers.length){ var fans = d.teachers.map(function(t){ return t.fan; }).filter(function(f, i, a){ return f && a.indexOf(f) === i; });
         h += '<h3>👨‍🏫 Ustozlarimiz</h3>' + (fans.length > 1 ? '<div class="chips">' + ["Hammasi"].concat(fans).map(function(f){ return '<button class="chip' + ((TF || "Hammasi") === f ? " on" : "") + '" data-tf="' + esc(f) + '">' + esc(f) + '</button>'; }).join("") + '</div>' : '') +
           '<div class="crsw tcar"><div class="crst">' + d.teachers.filter(function(t){ return !TF || TF === "Hammasi" || t.fan === TF; }).map(tCard).join("") + '</div></div>'; }
-      if (!adm) h += '<h3>💬 Markazga xabar</h3><div class="card"><p class="sub" style="margin:0 0 8px">Taklif, kamchilik yoki minnatdorchilik — faqat rahbariyat ko‘radi.</p><button class="btn gh" id="cfb">📝 Fikr yozish</button>' + (CA ? '<button class="btn gh" id="cca">💬 Ma’muriyat bilan yozishish</button>' : '') + '</div>';
+      h += rvHtml(d.reviews);
+      if (!adm && !((d.reviews || {}).can || []).length) h += '<h3>💬 Markazga xabar</h3><div class="card"><p class="sub" style="margin:0 0 8px">Taklif, kamchilik yoki minnatdorchilik — faqat rahbariyat ko‘radi.</p><button class="btn gh" id="cfb">📝 Fikr yozish</button>' + (CA ? '<button class="btn gh" id="cca">💬 Ma’muriyat bilan yozishish</button>' : '') + '</div>';
       render(h);
       on("[data-lnk]", function(b){ openLink(b.dataset.lnk); });
       on("[data-tf]", function(b){ TF = b.dataset.tf; vCenter(); });
@@ -1510,6 +2006,7 @@
         Array.prototype.forEach.call($("crsd").children, function(dd, j){ dd.classList.toggle("on", j === k); }); }, {passive: true});
       on("[data-tp]", function(b){ var t = d.teachers.filter(function(x){ return x.uid === +b.dataset.tp; })[0]; if (t) tProfile(t); });
       on("[data-gt]", function(b){ var t = d.teachers.filter(function(x){ return x.uid === +b.dataset.gt; })[0]; if (t) tProfile(t); else openT(+b.dataset.gt); });
+      rvBind(d.reviews);
       if ($("cfb")) $("cfb").onclick = fbForm; if ($("cca")) $("cca").onclick = function(){ openLink(CA); };
       on("[data-en]", function(b){ enrollForm(d.courses[+b.dataset.en], "me"); });
       on("[data-ef]", function(b){ enrollForm(d.courses[+b.dataset.ef], "friend"); });
@@ -1522,6 +2019,7 @@
       on("[data-cd]", function(b){ confirmBox("Kurs o‘chirilsinmi?", "", "O‘chirish", function(){ act({a: "course_del", id: +b.dataset.cd}, function(){ vCenter(); }); }); });
       if ($("cedit")) $("cedit").onclick = function(){ centerForm(st, vCenter, d.cphoto); };
       if ($("jadd")) $("jadd").onclick = function(){ joyForm(d, vCenter); };
+      if ($("cvid")) $("cvid").onclick = function(){ cvideoOpen(d); };
       on("[data-jy]", function(b){ joyOpen(d.joys[+b.dataset.jy], adm, vCenter); });
     });
   }
@@ -1535,9 +2033,13 @@
              ["addr", "📍 Manzil", "Gurlan, ..."], ["hours", "🕘 Ish vaqti", "Du–Sha, 8:00–19:00"], ["map", "🗺 Xarita havolasi", "https://maps.google.com/..."]];
     sheet('<h2>🏫 Markaz anketasi</h2><p class="sub">O‘quvchilar va ota-onalar «🏫 Markaz» bo‘limida ko‘radi. Bo‘sh maydonlar ko‘rinmaydi.</p>' +
       F.map(function(f){ return '<label>' + f[1] + '</label>' + (f[3] ? '<textarea id="cf_' + f[0] + '" rows="' + f[3] + '" maxlength="1500" placeholder="' + esc(f[2]) + '">' + esc(st[f[0]] || "") + '</textarea>' : '<input id="cf_' + f[0] + '" value="' + esc(st[f[0]] || "") + '" placeholder="' + esc(f[2]) + '">'); }).join("") +
-      '<label>🏫 Markazning old tomoni rasmi</label><label class="btn gh" style="display:flex;align-items:center;justify-content:center;cursor:pointer;height:auto;padding:12px" id="cpl"><span id="cpv">' + (cph ? '<img src="' + esc(cph) + '" style="max-height:110px;border-radius:12px">' : '📷 Rasm yuklash') + '</span><input type="file" id="cpf" accept="image/*" style="display:none"></label>' +
+      '<label>🏫 Markazning old tomoni rasmi</label><label class="btn gh" style="display:flex;align-items:center;justify-content:center;cursor:pointer;height:auto;padding:12px" id="cpl"><span id="cpv">' + (cph ? '<img src="' + esc(cph) + '" style="max-height:160px;max-width:100%;object-fit:contain;border-radius:12px">' : '📷 Rasm yuklash') + '</span><input type="file" id="cpf" accept="image/*" style="display:none"></label>' +
+      '<label>🎬 Manzil videosi</label><div class="card" style="font-size:13px;margin:6px 0 0">Markazga qanday kelishni ko‘rsatuvchi video oling (manzilni ovozda ayting). «Botga yuborish»ni bosing va videoni botga tashlang — o‘quvchilar va mehmonlar «🎬 Manzilni video orqali ko‘rish» tugmasi bilan ko‘radi.' +
+        '<div class="two" style="margin-top:8px"><button class="btn sm" id="cvw" type="button">📤 Botga yuborish</button><button class="btn sm gh" id="cvd" type="button" style="color:var(--bad)">🗑 O‘chirish</button></div></div>' +
       '<button class="btn" id="cfs">Saqlash</button>', function(o, c){
-        o.querySelector("#cpf").onchange = function(){ var f = this.files[0]; if (!f) return; imgFit(f, 1100, 380000, function(m){ act({a: "cphoto", img: m}, function(){ o.querySelector("#cpv").innerHTML = '<img src="' + m + '" style="max-height:110px;border-radius:12px">'; }); }); };
+        o.querySelector("#cvw").onclick = function(){ if (DEMO) return toast("👀 Namuna: botga o‘tib videoni yuborasiz"); act({a: "cvideo_wait"}, function(){ try { if (tg && tg.close) setTimeout(function(){ tg.close(); }, 900); } catch(e){} }); };
+        o.querySelector("#cvd").onclick = function(){ confirmBox("Manzil videosi o‘chirilsinmi?", "Tugma Markaz sahifasidan yo‘qoladi.", "🗑 O‘chirish", function(){ act({a: "cvideo_del"}); }); };
+        o.querySelector("#cpf").onchange = function(){ var f = this.files[0]; if (!f) return; imgFit(f, 1400, 380000, function(m){ act({a: "cphoto", img: m}, function(){ o.querySelector("#cpv").innerHTML = '<img src="' + m + '" style="max-height:160px;max-width:100%;object-fit:contain;border-radius:12px">'; }); }); };
         o.querySelector("#cfs").onclick = function(){ var v = {a: "set_save"}; F.forEach(function(f){ v[f[0]] = o.querySelector("#cf_" + f[0]).value; });
           act(v, function(){ c(); F.forEach(function(f){ if (ME.sets) ME.sets[f[0]] = v[f[0]]; }); if (after) after(); }); }; });
   }
@@ -1583,6 +2085,17 @@
     rd.onload = function(){ var im = new Image(); im.onload = function(){ var k = Math.min(1, max / Math.max(im.width, im.height)), cv = document.createElement("canvas"); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
         cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height); var q = .85, out = cv.toDataURL("image/jpeg", q); while (out.length > lim && q > .35){ q -= .1; out = cv.toDataURL("image/jpeg", q); } cb(out); };
       im.onerror = function(){ toast("❗ Rasmni ochib bo‘lmadi"); }; im.src = rd.result; }; rd.readAsDataURL(file); }
+  function cvideoOpen(d){
+    var cv = d.cvideo || {}, st = d.sets || {}, src = DEMO ? "" : (API ? API + "/api/cvideo?v=" + encodeURIComponent(cv.v || "0") : "");
+    sheet('<h2>🎬 Bizga qanday kelish mumkin</h2><p class="sub">' + (st.addr ? '📍 ' + esc(st.addr) : esc(ME.center || "ZAMIN education")) + '</p>' +
+      (cv.local && src ? '<video id="cvv" src="' + esc(src) + '" controls playsinline preload="metadata" style="width:100%;max-height:70vh;border-radius:18px;background:#000;display:block"></video>' +
+        '<div class="sub" id="cverr" style="display:none;margin:6px 0 0">Video bu yerda ochilmadi — Telegram orqali ko‘ring 👇</div>'
+        : '<div class="card" style="text-align:center;padding:26px 14px;background:linear-gradient(150deg,#0A1E46,#0B47A8);color:#fff;border:0"><div style="font-size:44px">🎬</div><div style="font-weight:800;margin-top:6px">' + (DEMO ? 'Namuna: haqiqiy ilovada video shu yerda ochiladi' : 'Video Telegram orqali ochiladi') + '</div></div>') +
+      '<button class="btn" id="cvt">📨 Telegramda ko‘rish</button>' + (st.map ? '<button class="btn gh" data-lnk2="' + esc(st.map) + '">🗺 Xaritada ochish</button>' : ''), function(o, c){
+        var v = o.querySelector("#cvv"); if (v) v.onerror = function(){ o.querySelector("#cverr").style.display = ""; };
+        o.querySelector("#cvt").onclick = function(){ if (DEMO) return toast("👀 Namuna: video Telegramga yuboriladi"); act({a: "cvideo_tg"}); };
+        if (o.querySelector("[data-lnk2]")) o.querySelector("[data-lnk2]").onclick = function(){ openLink(st.map); }; });
+  }
   function joyCard(j, i){ var S = SUBJ(j.subject);
     return '<div class="joy" data-jy="' + i + '" style="--a:' + S.a + ';--b:' + S.b + ';animation-delay:' + (i * 60) + 'ms"><div class="ph">' + (j.thumb ? '<img src="' + esc(j.thumb) + '" alt="">' : S.ic) + '<span class="rb">🏆 ' + esc(j.result) + '</span></div>' +
       '<div class="jb"><div class="jn">' + esc(j.sname) + '</div><div class="jr">' + (j.subject ? S.ic + ' ' + esc(j.subject) : '🎓 Natija') + '</div>' + (j.teacher ? '<div class="jt">👨‍🏫 Ustozi: ' + esc(j.teacher) + '</div>' : '') + '</div></div>'; }
@@ -1604,20 +2117,21 @@
     for (var i = 0; i < 140; i++) P.push({x: W / 2, y: H * .45, vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4, s: 4 + Math.random() * 6, c: C[i % C.length], r: Math.random() * 6});
     var t = 0; (function f(){ x.clearRect(0, 0, W, H); P.forEach(function(p){ p.vy += .35; p.x += p.vx; p.y += p.vy; p.r += .2; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); });
       if (++t < 140) requestAnimationFrame(f); else cv.remove(); })(); }
-  function joyForm(d, after){
+  function joyForm(d, after, opt){ opt = opt || {};
     var subj = ((d.sets || {}).subjects || "").split(/[,\n]/).map(function(x){ return x.trim(); }).filter(Boolean), SB = "", TH = "", IM = "";
     sheet('<h2>🎉 Yangi yutuq</h2><p class="sub">Sertifikat, olimpiada yoki imtihon natijasi. Markaz sahifasida «Quvonchimizga sherik bo‘ling» bo‘limida va e’lonlarda chiqadi, xohlasangiz hammaga rasm bilan yuboriladi.</p>' +
       '<label class="btn gh" style="display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;height:auto;padding:14px" id="jpl"><span id="jpv">📷 Sertifikat yoki ustoz bilan rasm (ixtiyoriy)</span><input type="file" id="jpf" accept="image/*" style="display:none"></label>' +
       '<label>O‘quvchi ism-familiyasi *</label><input id="jsn" maxlength="80" placeholder="Karimov Aziz">' +
       (subj.length ? '<label>Fan</label><div class="sj" style="margin:0">' + subj.map(function(x){ var S2 = SUBJ(x); return '<span data-js="' + esc(x) + '" style="--a:' + S2.a + ';--b:' + S2.b + ';cursor:pointer;opacity:.55"><i>' + S2.ic + '</i>' + esc(x) + '</span>'; }).join("") + '</div>' : '<label>Fan</label><input id="jsb" maxlength="40" placeholder="Ingliz tili">') +
       '<label>Natija *</label><input id="jrs" maxlength="80" placeholder="IELTS 7.5 · Milliy sertifikat A+ · Viloyat olimpiadasi 1-o‘rin">' +
-      '<label>Ustozi</label><select id="jtc"><option value="">—</option>' + (d.teachers || []).map(function(t){ return '<option>' + esc(t.name) + '</option>'; }).join("") + '</select>' +
+      (ROLE === "admin" ? '<label>Ustozi (natija ustoz anketasida ham chiqadi)</label><select id="jtc"><option value="">—</option>' + (d.teachers || []).map(function(t){ return '<option value="' + t.uid + '"' + (opt.tuid === t.uid ? " selected" : "") + '>' + esc(t.name) + (t.kind === "support" ? " (yordamchi)" : "") + '</option>'; }).join("") + '</select>'
+        : '<div class="sub" style="font-size:12px">👨‍🏫 Natija sizning anketangizdagi «O‘quvchilarim natijalari» bo‘limida ham chiqadi.</div>') +
       '<label>Izoh</label><textarea id="jnt" rows="2" maxlength="400" placeholder="Masalan: 4 oyda 5.5 dan 7.5 gacha!"></textarea>' +
       '<label class="ckl"><input type="checkbox" id="jsd" checked> 📨 Hammaga (o‘quvchi, ota-ona, ustoz) rasm bilan yuborish</label><button class="btn ok" id="jsv">🎉 Joylash</button>', function(o, c){
         Array.prototype.forEach.call(o.querySelectorAll("[data-js]"), function(b){ b.onclick = function(){ SB = b.dataset.js; Array.prototype.forEach.call(o.querySelectorAll("[data-js]"), function(x){ x.style.opacity = x === b ? 1 : .55; }); }; });
         o.querySelector("#jpf").onchange = function(){ var f = this.files[0]; if (!f) return; imgFit(f, 520, 110000, function(t){ TH = t; o.querySelector("#jpv").innerHTML = '<img src="' + t + '" style="max-height:120px;border-radius:12px">'; }); imgFit(f, 1280, 650000, function(m){ IM = m; }); };
         o.querySelector("#jsv").onclick = function(){ var sn = o.querySelector("#jsn").value.trim(), rs = o.querySelector("#jrs").value.trim(); if (sn.length < 3 || rs.length < 2) return toast("❗ O‘quvchi ismi va natijani yozing");
-          act({a: "joy_add", sname: sn, result: rs, subject: SB || (o.querySelector("#jsb") ? o.querySelector("#jsb").value : ""), teacher: o.querySelector("#jtc").value, note: o.querySelector("#jnt").value, thumb: TH, img: IM, send: o.querySelector("#jsd").checked ? 1 : 0},
+          act({a: "joy_add", sname: sn, result: rs, subject: SB || (o.querySelector("#jsb") ? o.querySelector("#jsb").value : ""), tuid: o.querySelector("#jtc") ? +o.querySelector("#jtc").value || 0 : 0, teacher: o.querySelector("#jtc") && o.querySelector("#jtc").value ? o.querySelector("#jtc").selectedOptions[0].textContent.replace(" (yordamchi)", "") : "", news: o.querySelector("#jsd").checked ? 1 : 0, note: o.querySelector("#jnt").value, thumb: TH, img: IM, send: o.querySelector("#jsd").checked ? 1 : 0},
             function(){ c(); confetti(); if (after) after(); }); }; });
   }
   function tCard(t, i){ var p = t.prof || {}, yrs = p.since ? (new Date().getFullYear() - p.since) : 0;
@@ -1638,12 +2152,36 @@
     $("pgo").onclick = function(){ profForm(0, ME.myprof || {}, function(np, bio, sc){ ME.myprof = Object.assign(ME.myprof || {}, {prof: np, bio: bio, score: sc || 100}); ME.need_prof = false;
       tb.style.display = ""; document.body.style.paddingBottom = ""; toast("✅ Rahmat! Endi ilovadan to‘liq foydalanasiz"); tab(TABS[ROLE][0][0]); setTimeout(moveInd, 60); }); };
   }
+  function tResFill(o, t, closeP){
+    var box = o.querySelector("#tresb"); if (!box) return;
+    var draw = function(r){ var M = r.max || 5, L = (r.list || []).slice(0, M), can = r.can, full = L.length >= M;
+      if (!L.length && !can) return;
+      var tg = r.tg ? (/^https?:/.test(r.tg) ? r.tg : "https://t.me/" + String(r.tg).replace(/^@/, "")) : "";
+      var tail = L.length ? '<div class="tmore tmtg" id="trtg"><b>✈️</b><small><span style="font-weight:800;font-size:13px">Natijalar ko‘p!</span><br>Qolganlarini Telegram kanalimizda ko‘ring' + (tg ? ' ›' : '') + '</small></div>' : '';
+      box.innerHTML = '<div class="tsec"><h4><i>🏆</i><span class="sp">O‘quvchilari natijalari' + (can && L.length ? ' <span class="bd ' + (full ? 'wr' : 'ok') + '">' + L.length + '/' + M + '</span>' : '') + '</span>' + (can ? '<button class="btn sm" id="tradd" style="width:auto;margin:0' + (full ? ';opacity:.55' : '') + '">＋ Natija</button>' : '') + '</h4>' +
+        (L.length ? '<div class="crsw trw"><div class="crst">' + L.map(joyCard).join("") + tail + '</div></div>'
+          : '<div class="sub" style="margin:0">Hali natija joylanmagan. Eng yaxshi ' + M + ' ta natijani rasmi bilan «＋ Natija» orqali qo‘shing.</div>') +
+        (can && L.length ? '<div class="sub" style="margin:8px 0 0;font-size:12px">' + (full ? '⚠️ ' + M + ' ta joy to‘lgan. Yangisini qo‘yish uchun natija ustiga bosib eskisini o‘chiring.' : 'Profilda eng ko‘pi ' + M + ' ta natija turadi. Yana ' + (M - L.length) + ' ta qo‘sha olasiz.') + '</div>' : '') + '</div>';
+      Array.prototype.forEach.call(box.querySelectorAll("[data-jy]"), function(b){ b.onclick = function(){ joyOpen(L[+b.dataset.jy], can, function(){ closeP(); tProfile(t); }); }; });
+      var tt = box.querySelector("#trtg"); if (tt) tt.onclick = function(){ if (tg) openLink(tg); else toast("Telegram kanal havolasi hali kiritilmagan (Markaz → Tahrirlash)"); };
+      if (box.querySelector("#tradd")) box.querySelector("#tradd").onclick = function(){
+        if (full) return toast("⚠️ " + M + " ta natija bor. Avval eskisidan birini o‘chiring", "e");
+        var go2 = function(cd){ joyForm(cd, function(){ closeP(); tProfile(t); }, {tuid: t.uid}); };
+        if (DEMO) return go2(demo("center"));
+        call("center").then(go2).catch(function(){ go2({teachers: [t], sets: {}}); }); };
+    };
+    if (DEMO){ var subs = ["IELTS 7.5", "IELTS 8.0", "CEFR C1", "IELTS 7.0", "Milliy sertifikat A+", "IELTS 6.5", "CEFR B2", "IELTS 7.5"], nm = ["Tursunov Jasur", "Rahimova Malika", "Ismoilov Bekzod", "Karimova Dilnoza", "Olimov Sardor", "Yusupova Madina", "Qodirov Javohir", "Sobirova Nilufar"];
+      return draw({can: ROLE === "admin" || ROLE === "teacher", max: 5, tg: "@zamin_education", list: (t.res_n === 0 ? [] : nm).map(function(n, i){ return {id: 0, sname: n, subject: t.fan || "Ingliz tili", result: subs[i], teacher: t.name, thumb: "", at: Date.now() / 1000 - i * 86400 * 9}; })}); }
+    if (!t.res_n && !(ROLE === "admin" || ME.uid === t.uid)) return;
+    call("tres", {uid: t.uid}).then(draw).catch(function(){});
+  }
   function tProfile(t){
     var p = t.prof || {}, yrs = p.since ? (new Date().getFullYear() - p.since) : 0;
     var S = function(ic, ti, body){ return body ? '<div class="tsec"><h4><i>' + ic + '</i>' + ti + '</h4>' + body + '</div>' : ''; };
     var empty = !p.toifa && !t.bio;
     sheet('<div class="tpv"><div class="av">' + avIn(t) + '</div><h2>' + esc(t.name) + '</h2><div class="tf">' + (t.kind === "support" ? '🧑‍🏫 Yordamchi ustoz' + (t.fan ? ' · ' + esc(t.fan) : '') : esc(t.fan || "") + ' ustozi') + ' · ZAMIN education</div>' + (p.toifa ? '<div class="tt">🏅 ' + esc(p.toifa) + (p.edu ? ' · ' + esc(p.edu) : '') + '</div>' : '') + '</div>' +
       '<div class="tpk2">' + [[p.first ? "🌱" : (p.exp ? p.exp + "+" : "—"), p.first ? "yosh mutax." : "yil tajriba"], [p.students ? money(p.students) + "+" : (t.nst || "—"), "o‘quvchi"], [(p.certs || []).length || "—", "sertifikat"], [yrs > 0 ? yrs + " yil" : (p.since ? "yangi" : "—"), "markazda"]].map(function(x){ return '<div><b>' + esc(x[0]) + '</b><small>' + x[1] + '</small></div>'; }).join("") + '</div>' +
+      '<div id="tresb"></div>' +
       (t.bio ? S("💬", "O‘zi haqida", '<div class="quote">' + esc(t.bio) + '</div>') : '') +
       S("🏅", "Sertifikatlar", (p.certs || []).length ? p.certs.map(function(c){ return '<span class="medal">🏅 ' + esc(c) + '</span>'; }).join("") : '') +
       S("🏆", "Erishgan natijalari", (p.results || []).length ? '<div class="tpl">' + p.results.map(function(x){ return '<div class="ok2"><span>✓</span>' + esc(x) + '</div>'; }).join("") + '</div>' : '') +
@@ -1651,7 +2189,7 @@
       S("💼", "Ish tajribasi", (p.first || (p.jobs || []).length) ? '<div class="tl">' + (p.first ? '<div>🌱 <b>ZAMIN education</b> — birinchi ish joyi</div>' : '<div><b>ZAMIN education</b>' + (p.since ? ' — ' + p.since + '-yildan' : '') + '</div>') + (p.jobs || []).map(function(j){ return '<div>' + esc(j) + '</div>'; }).join("") + '</div>' : '') +
       S("📚", "Qanday darslar", ((p.levels || []).length || p.age || (p.langs || []).length) ? '<div class="abg">' + (p.levels || []).map(function(x){ return '<span class="bd n">' + esc(x) + '</span>'; }).join("") + '</div>' + (p.age ? '<div class="tpx">👥 ' + esc(p.age) + '</div>' : '') + ((p.langs || []).length ? '<div class="tpx">🗣 Dars tili: ' + esc(p.langs.join(", ")) + '</div>' : '') : '') +
       ((t.groups || []).length ? S("👥", "Guruhlari", '<div class="abg">' + t.groups.map(function(g){ return '<span class="bd n">' + esc(g) + '</span>'; }).join("") + '</div>') : '') +
-      (empty ? '<div class="card empty" style="margin-top:12px">Ustoz hali anketasini to‘ldirmagan</div>' : ''), function(){});
+      (empty ? '<div class="card empty" style="margin-top:12px">Ustoz hali anketasini to‘ldirmagan</div>' : ''), function(o, c){ tResFill(o, t, c); });
   }
   function openT(uid){ if (DEMO){ var T = demo("center").teachers.filter(function(x){ return x.uid === uid; })[0]; return T ? tProfile(T) : toast("Ma’lumot yo‘q"); }
     call("tprof", {uid: uid}).then(function(t){ if (t.err) return toast("❗ " + t.err); tProfile(t); }); }
@@ -1826,7 +2364,7 @@
   function msgOne(sid, nm, hasPar){
     var TPL = ["Farzandingiz bugun darsga kelmadi. Sababini bilsak bo‘ladimi?", "Farzandingiz ketma-ket darslarni qoldiryapti. Iltimos, biz bilan bog‘laning.", "Farzandingiz uyga vazifani muntazam bajarmayapti. Iltimos, nazorat qiling.", "Farzandingiz darslarda faol, natijasi yaxshi. Barakalla! 👏"];
     sheet('<h2>✉️ Xabar yozish</h2><p class="sub">' + esc(nm) + (hasPar ? '' : ' — ⚠️ ota-onasi Telegramga ulanmagan, qo‘ng‘iroq qiling') + '</p><label>Kimga</label><div class="chips" id="mto">' + [["par", "👨‍👩‍👦 Ota-onaga"], ["stu", "🎓 O‘quvchiga"], ["both", "Ikkalasiga"]].map(function(x, i){ return '<button class="chip' + (i ? "" : " on") + '" data-to="' + x[0] + '">' + x[1] + '</button>'; }).join("") + '</div>' +
-      '<label>Tayyor matnlar</label><div class="chips" style="flex-wrap:wrap">' + TPL.map(function(t, i){ return '<button class="chip" data-tp="' + i + '" style="text-align:left;white-space:normal">' + esc(t.slice(0, 38)) + '…</button>'; }).join("") + '</div>' +
+      '<label>Tayyor matnlar</label><div class="chips" style="flex-wrap:wrap">' + TPL.map(function(t, i){ return '<button class="chip" data-tp="' + i + '" style="text-align:left;white-space:normal">' + esc(trText(t).slice(0, 40)) + '…</button>'; }).join("") + '</div>' +
       '<label>Xabar</label><textarea id="mtx" maxlength="2000" rows="5" placeholder="Xabaringizni yozing..."></textarea><button class="btn" id="mgo">📨 Yuborish</button>', function(o, c){
         var to = "par";
         Array.prototype.forEach.call(o.querySelectorAll("[data-to]"), function(b){ b.onclick = function(){ to = b.dataset.to; Array.prototype.forEach.call(o.querySelectorAll("[data-to]"), function(x){ x.classList.toggle("on", x === b); }); }; });
@@ -1857,6 +2395,13 @@
             o.querySelector("#cs").onclick = function(){ act({a: "abs_call", uid: r.uid, day: d.day, note: o.querySelector("#cn").value}, function(){ c(); vAbsent(); }); }; }); });
     });
   }
+  function absView(r){
+    var a = r.absi || {}, dt = a.at ? new Date(a.at * 1000) : null;
+    sheet('<h2>📝 Darsga kela olmaydi</h2><div class="card row" style="gap:12px"><div class="av">' + esc(ini(r.name)) + '</div><div class="sp"><div class="nm" style="font-weight:800">' + esc(r.name) + '</div><div class="ds" style="color:var(--mut);font-size:12.5px">Oldindan sabab bildirilgan</div></div></div>' +
+      '<label>Sababi</label><div class="card absq">' + esc(a.note || r.abs || "Sabab yozilmagan") + '</div>' +
+      '<div class="card" style="font-size:13.5px;line-height:1.6"><div>✍️ Kim yozdi: <b>' + esc(a.who || "—") + '</b>' + (a.wname ? ' · ' + esc(a.wname) : '') + '</div>' + (dt ? '<div>🕒 Qachon: <b>' + dt.toLocaleDateString("ru-RU") + ' ' + dt.toTimeString().slice(0, 5) + '</b></div>' : '') + '</div>' +
+      '<p class="sub" style="font-size:12.5px">O‘quvchi avtomatik «kelmadi» deb belgilangan. Agar baribir kelgan bo‘lsa — ismi ustiga bosib «keldi» qiling.</p><button class="btn" id="abk">Tushunarli</button>', function(o, c){ o.querySelector("#abk").onclick = c; });
+  }
   function vLesson(gid, day){
     load("lesson", {gid: gid, day: day || ""}, function(d){
       var P = {}, W = {}, K = {}, HW = d.hw || "", HW0 = d.done ? HW : "", MODE = "all", HWQ = true, STEP = d.done ? 3 : 1, fresh = d.rows.every(function(r){ return !r.st; });
@@ -1873,7 +2418,9 @@
           var nl = d.rows.filter(function(r){ return P[r.uid] && K[r.uid]; }).length;
           h += '<div class="card atop"><div class="ring" style="background:conic-gradient(var(--ok) ' + deg + 'deg,rgba(220,38,38,.18) 0)"><b>' + c + '</b><small>/' + tot + '</small></div><div class="sp"><div style="font-weight:800;font-size:16px">' + (c === tot ? "Hamma keldi 🎉" : (tot - c) + " kishi kelmadi") + (nl ? ' · ⏰ ' + nl : '') + '</div><div class="ds" style="color:var(--mut);font-size:12.5px;margin-top:4px">O‘quvchini bosib holatini almashtiring:</div><div class="lgd"><span class="g">🟢 keldi</span>→<span class="y">🟡 kechikdi</span>→<span class="r">🔴 kelmadi</span></div></div></div>' +
             '<div class="stg">' + d.rows.map(function(r){ var on = P[r.uid], lt = on && K[r.uid]; return '<div class="stt' + (on ? (lt ? " late" : "") : " no") + '" data-p="' + r.uid + '"><div class="sa">' + (on ? (lt ? "⏰" : esc(ini(r.name))) : "🚫") + '</div><div class="sn">' + esc(first(r.name)) + '</div><div class="ss">' + (on ? (lt ? "kechikdi" : "keldi") : "kelmadi") + '</div>' +
-              (r.abs ? '<div class="sab" title="' + esc(r.abs) + '">📝 sababli</div>' : '') + '</div>'; }).join("") + '</div>' +
+              (r.abs ? '<button class="sab" data-ab="' + r.uid + '" type="button">📝 Sabab</button>' : '') + '</div>'; }).join("") + '</div>' +
+            (function(){ var A = d.rows.filter(function(r){ return r.abs; }); return A.length ? '<div class="card abl"><div class="nm" style="font-weight:800;margin-bottom:6px">📝 Oldindan sabab bildirganlar (' + A.length + ')</div>' +
+              A.map(function(r){ return '<div class="abr" data-ab="' + r.uid + '"><b>' + esc(r.name) + '</b><span>' + esc(r.abs) + '</span><small>' + esc((r.absi || {}).who || "") + ' ›</small></div>'; }).join("") + '</div>' : ''; })() +
             '<button class="btn" id="nx">Davom etish → Uyga vazifa</button>';
         } else if (STEP === 2) {
           var cl = came(), nb = cl.filter(function(r){ return W[r.uid] !== "t"; }).length;
@@ -1895,7 +2442,8 @@
         render(h);
         if ($("lhw")) $("lhw").oninput = function(){ HW = this.value; };
         on("[data-step]", function(b){ STEP = +b.dataset.step; draw(); });
-        on("[data-p]", function(b){ var u = b.dataset.p;                 // keldi → kechikdi → kelmadi → keldi
+        on("[data-ab]", function(b, ev){ ev.stopPropagation(); var r = d.rows.filter(function(x){ return String(x.uid) === b.dataset.ab; })[0]; if (r) absView(r); });
+        on("[data-p]", function(b, ev){ if (ev && ev.target.closest(".sab")) return; var u = b.dataset.p;                 // keldi → kechikdi → kelmadi → keldi
           if (P[u] && !K[u]) K[u] = 1; else if (P[u]) { P[u] = false; K[u] = 0; } else { P[u] = true; K[u] = 0; }
           hap("light"); draw(); });
         on("[data-w]", function(b){ W[b.dataset.w] = b.dataset.v; hap("light"); draw(); });
@@ -1952,7 +2500,7 @@
       sheet('<h2>📱 SMS xabarlar</h2><p class="sub">Telegramga ulanmagan ota-onalarga xabarlar markaz telefonidagi SIM-kartadan SMS bo‘lib ketadi. Telefon o‘chiq bo‘lsa yoki SMS ketmasa — Telegram xabarlari baribir odatdagidek boradi.</p>' +
         '<div class="two"><div class="card" style="margin:0"><small class="sub">Bugun</small><div style="font-size:22px;font-weight:900">' + d.today + ' / ' + d.limit + '</div></div><div class="card" style="margin:0"><small class="sub">Shu oy</small><div style="font-size:22px;font-weight:900">' + d.month + '</div></div></div>' +
         '<div class="card" style="font-size:13.5px">👨‍👩‍👦 Telegramda yo‘q ota-onalar: <b>' + d.notg + '</b> · raqami borlari: <b>' + d.notg_ph + '</b>' + (d.queue ? '<br>⏳ Navbatda: <b>' + d.queue + '</b>' : '') + (d.errs ? '<br><span style="color:var(--bad)">⚠️ Oxirgi kunda xato: ' + d.errs + '</span>' : '') + '</div>' +
-        '<div class="chips"><button class="chip' + (ON ? " on" : "") + '" data-on="1">✅ Yoqilgan</button><button class="chip' + (ON ? "" : " on") + '" data-on="0">⏸ O‘chirilgan</button></div>' +
+        '<label><input type="checkbox" id="smsw"' + (ON ? " checked" : "") + '>📱 SMS orqali yuborish</label>' +
         '<label>Qaysi xabarlar SMS bilan ketsin</label><div class="chips" style="flex-wrap:wrap">' + Object.keys(d.allkinds).map(function(k){ return '<button class="chip' + (K.indexOf(k) >= 0 ? " on" : "") + '" data-k="' + k + '">' + esc(d.allkinds[k]) + '</button>'; }).join("") + '</div>' +
         '<div class="two"><div><label>Kunlik chegara</label><input id="slim" inputmode="numeric" value="' + d.limit + '"></div><div><label>SMS boshida</label><input id="ssig" maxlength="20" value="' + esc(d.sign) + '"></div></div>' +
         '<details class="ldg"' + (d.user ? '' : ' open') + '><summary>🔧 Telefonni ulash (bir marta)</summary><div style="font-size:13.5px;line-height:1.55;margin-top:8px">' +
@@ -1963,7 +2511,7 @@
         '<label>🧪 Sinov SMS</label><div class="row" style="gap:8px"><input id="stph" inputmode="tel" placeholder="90 123 45 67" style="flex:1"><button class="btn sm" id="stst" style="width:auto">Yuborish</button></div>' +
         (d.last.length ? '<details class="ldg"><summary>Oxirgi SMSlar</summary>' + d.last.map(function(x){ var t = stc[x.st] || ["n", x.st]; return '<div class="card" style="font-size:12.5px;margin:6px 0"><div class="row"><b class="sp mn">' + esc(x.ph) + '</b><span class="bd ' + t[0] + '">' + t[1] + '</span></div><div style="margin-top:4px">' + esc(x.text) + '</div>' + (x.err ? '<div style="color:var(--bad);margin-top:3px">' + esc(x.err) + '</div>' : '') + '</div>'; }).join("") + '</details>' : ''),
         function(o, c){
-          Array.prototype.forEach.call(o.querySelectorAll("[data-on]"), function(b){ b.onclick = function(){ ON = b.dataset.on === "1"; Array.prototype.forEach.call(o.querySelectorAll("[data-on]"), function(x){ x.classList.toggle("on", x === b); }); }; });
+          o.querySelector("#smsw").onchange = function(){ ON = this.checked; hap("light"); };
           Array.prototype.forEach.call(o.querySelectorAll("[data-k]"), function(b){ b.onclick = function(){ var i = K.indexOf(b.dataset.k); if (i >= 0) K.splice(i, 1); else K.push(b.dataset.k); b.classList.toggle("on", i < 0); }; });
           o.querySelector("#ssv").onclick = function(){ var u = o.querySelector("#susr").value.trim(), pw = o.querySelector("#spw").value;
             if (ON && !u) return toast("❗ Avval login va parolni kiriting");
@@ -2408,7 +2956,18 @@
     }
     var G = DM.G, S = DM.S, ym = (ME && ME.ym) || "2026-12";
     function grow(g){ var m = S.filter(function(s){ return s.gid === g.id; }); return {mon: g.id === 1 ? {done: true, n: 5, avg: 82} : {done: false}, id: g.id, name: g.name, days: g.days, time: g.time, room: g.room, price: g.price, n: m.length, teacher: g.teacher, tid: g.tid, code: "ab12", pend: g.id === 1 ? 1 : 0, att: 86 + g.id, active: 1}; }
-    if (k === "center") return {joys: [{id: 0, sname: "Tursunov Jasur", subject: "Ingliz tili", result: "IELTS 7.5", teacher: "Saidova Kamola", note: "4 oyda 5.5 dan 7.5 gacha!", thumb: "", at: Date.now() / 1000 - 86400},
+    if (k === "journal"){ var dd = ["2026-12-01", "2026-12-03", "2026-12-05", "2026-12-08"], st = ["t", "t", "c", "k", "y", "t", "t"];
+      return {g: {id: x.gid, name: "Ingliz tili A1"}, ym: x.ym, days: dd, rows: ["Tursunov Jasur", "Rahimova Malika", "Ismoilov Bekzod", "Karimova Dilnoza", "Olimov Sardor"].map(function(n, i){ var m = {};
+        dd.forEach(function(x2, j){ m[x2] = [st[(i + j) % 7], (i + j) % 5 === 0 ? 1 : 0]; }); var kel = dd.filter(function(x2){ return m[x2][0] !== "k"; }).length;
+        return {uid: 10 + i, name: n, m: m, keldi: kel, dars: dd.length, dav: Math.round(100 * kel / dd.length), uy: 60 + i * 8, kech: 1}; })}; }
+    if (k === "center") return {reviews: {n: 7, avg: 4.9, ns: 4, np: 3, themes: ["👨‍🏫 Ustozlar", "🏆 Natijalar", "📲 Ota-onaga xabar", "🏫 Muhit"], adm: ROLE === "admin", nhid: ROLE === "admin" ? 2 : 0,
+        can: ROLE === "student" ? ["student"] : ROLE === "parent" ? ["parent"] : [], mine: null, list: [
+        {id: 1, role: "parent", who: "Jasurning ota-onasi", sub: "", stars: 5, text: "Farzandim 4 oyda IELTS 7.5 oldi. Har darsdan keyin botga davomat va uyga vazifa haqida xabar keladi — juda qulay!", at: Date.now() / 1000 - 86400 * 2},
+        {id: 2, role: "student", who: "Malika R.", sub: "IELTS Intensive", stars: 5, text: "Ustozlar juda e’tiborli, tushunmagan mavzuni qayta tushuntirishadi. Muhit ham zo‘r.", at: Date.now() / 1000 - 86400 * 4},
+        {id: 3, role: "student", who: "Bekzod I.", sub: "Matematika", stars: 5, text: "Milliy sertifikatga tayyorlanyapman, har oy nazorat testi bo‘ladi — o‘sishimni ko‘rib turaman.", at: Date.now() / 1000 - 86400 * 6},
+        {id: 4, role: "parent", who: "Dilnozaning ota-onasi", sub: "", stars: 5, text: "Intizom yaxshi, to‘lov va natijalar ilovada ko‘rinib turadi. Rahmat ZAMIN jamoasiga!", at: Date.now() / 1000 - 86400 * 9},
+        {id: 5, role: "student", who: "Sardor O.", sub: "CEFR B2", stars: 4, text: "Darslar qiziqarli, uyga vazifalar foydali. Do‘stlarimga ham tavsiya qildim.", at: Date.now() / 1000 - 86400 * 12}]},
+        cvideo: {has: true, local: false, v: "1"}, joys: [{id: 0, sname: "Tursunov Jasur", subject: "Ingliz tili", result: "IELTS 7.5", teacher: "Saidova Kamola", note: "4 oyda 5.5 dan 7.5 gacha!", thumb: "", at: Date.now() / 1000 - 86400},
         {id: 0, sname: "Rahimova Malika", subject: "Matematika", result: "Milliy sertifikat A+", teacher: "Olimov Rustam", thumb: "", at: Date.now() / 1000 - 400000},
         {id: 0, sname: "Ismoilov Bekzod", subject: "Kimyo", result: "Viloyat olimpiadasi 1-o‘rin", teacher: "", thumb: "", at: Date.now() / 1000 - 900000}], cphoto: "",
       n: {students: 18, teachers: 2, groups: 4}, sets: {why: "Tajribali, sertifikatli ustozlar\nKichik guruhlar — har bir o‘quvchiga e’tibor\nHar oy nazorat testi va ota-onaga PDF hisobot\nBepul sinov darsi", faq: "Necha yoshdan qabul qilasiz? | 7 yoshdan katta barcha o‘quvchilar.\nSinov darsi bepulmi? | Ha, birinchi dars bepul.\nTo‘lov qanday? | Har oyning 1–5-sanasida, naqd yoki karta orqali.", founded: "2016", subjects: "Ingliz tili, Matematika, Rus tili, Fizika, Kimyo", wins: "300+ IELTS sertifikati (6.5+)\n120 ta milliy sertifikat A+\nViloyat olimpiadasi g‘oliblari — 2023, 2024", about: "ZAMIN education — 2016-yildan beri Gurlanda faoliyat yuritayotgan o‘quv markazi. 1500+ bitiruvchi, 300+ IELTS va milliy sertifikat sohiblari.", tg: "@zamin_education", insta: "@zamin.education", phone: "+998 70 061 60 00", addr: "Gurlan sh., Mustaqillik ko‘chasi 12", hours: "Du–Sha, 8:00–19:00"},
@@ -2472,7 +3031,7 @@
         others: [{uid: 12, name: "Olimov Rustam"}], free: G.filter(function(g){ return T.groups.every(function(x){ return x.id !== g.id; }); }).map(function(g){ return {id: g.id, name: g.name, teacher: g.teacher || "Markaz"}; })}; }
     if (k === "report") return {ym: x.ym || ym, income: 6150000, expected: 8350000, exp: 1900000, sal: 2150000, profit: 2100000, joined: 4, left: 1, reasons: {"Vaqt to‘g‘ri kelmadi": 1}, att: {pct: 87, hw: 79}, leads: {"Yangi": 4, "Sinov darsi": 1, "Guruhga qo‘shildi": 2},
       groups: G.map(function(g){ return {name: g.name, n: 4 + g.id % 2, att: 84 + g.id, hw: 75 + g.id, income: g.price * 3, expected: g.price * 5}; })};
-    if (k === "lesson"){ var gg = G.filter(function(z){ return z.id === x.gid; })[0] || G[0]; return {gid: gg.id, g: gg.name, day: x.day || new Date().toISOString().slice(0, 10), lid: 1, done: false, hw: "", rows: S.filter(function(s){ return s.gid === gg.id; }).map(function(s, i){ return {uid: s.uid, name: s.name, st: i < 2 ? "t" : null, kech: 0, abs: i === 3 ? "🤒 Kasal" : ""}; })}; }
+    if (k === "lesson"){ var gg = G.filter(function(z){ return z.id === x.gid; })[0] || G[0]; return {gid: gg.id, g: gg.name, day: x.day || new Date().toISOString().slice(0, 10), lid: 1, done: false, hw: "", rows: S.filter(function(s){ return s.gid === gg.id; }).map(function(s, i){ return {uid: s.uid, name: s.name, st: i < 2 ? "t" : null, kech: 0, abs: i === 3 ? "🤒 Kasal, isitmasi bor. Ertaga kelamiz" : "", absi: i === 3 ? {note: "🤒 Kasal, isitmasi bor. Ertaga kelamiz", who: "Ota-onasi", wname: "Tursunova Gulnora", at: Date.now() / 1000 - 3600 * 3} : null}; })}; }
     if (k === "today") return {list: [{gid: 2, g: "Matematika 7-sinf", t: "15:30", room: "105", n: 5, marked: 3, done: false, abs: 1}, {gid: 3, g: "IELTS 6+", t: "17:00", room: "202", n: 4, marked: 0, done: false}]};
     return {};
   }
@@ -2514,7 +3073,29 @@
     if ($("dshow")) $("dshow").onclick = function(){ tb.style.display = ""; document.body.style.paddingBottom = ""; start(); };
   }
   var DEMO_FORCE = false; try{ DEMO_FORCE = localStorage.getItem("zm_demo") === "1"; }catch(e){}
-  if (DEMO && !DEMO_FORCE) offline(); else start();
+  function webScreen(why){
+    WS = ""; try{ localStorage.removeItem("zm_ws"); }catch(e){}
+    tb.style.display = "none"; document.body.style.paddingBottom = "20px"; document.documentElement.classList.add("weblogin");
+    app.innerHTML = '<div class="card wlg"><img src="zamin_logo.png"><h2>🖥 ZAMIN — kompyuterda kirish</h2>' + (why ? '<div class="card" style="background:var(--wrb);border-color:#FCD34D;font-size:13.5px">' + esc(why) + '</div>' : '') +
+      '<div class="wst"><div><b>1</b><span>Telegram’da <b>ZAMIN</b> botini oching</span></div><div><b>2</b><span>«<b>🖥 Kompyuterda ochish</b>» tugmasini bosing<br><small>yoki /kompyuter deb yozing</small></span></div>' +
+      '<div><b>3</b><span>Bot yuborgan «🖥 Brauzerda ochish» tugmasini <b>shu kompyuterdagi</b> Telegram’da bosing</span></div></div>' +
+      '<p class="sub" style="font-size:12.5px;line-height:1.5">🔒 Havola 5 daqiqa amal qiladi va bir marta ishlaydi. Kirgandan keyin shu kompyuterda 30 kun qayta kirish shart emas. Bu imkoniyat faqat administrator va ustozlar uchun.</p></div>';
+  }
+  function webOut(all){
+    var fin = function(){ WS = ""; try{ localStorage.removeItem("zm_ws"); sessionStorage.removeItem("zm_pt"); }catch(e){} webScreen("✅ Siz tizimdan chiqdingiz."); };
+    if (all) act({a: "web_out_all"}, fin); else fetch(API + "/api/crm", {method: "POST", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({ws: WS, k: "webout"})}).then(fin, fin);
+  }
+  if (WL){
+    try{ var U = new URL(location.href); U.searchParams.delete("wl"); history.replaceState(null, "", U.toString()); }catch(e){}
+    if (INIT || !API){ start(); }
+    else { app.innerHTML = '<div class="empty"><div>🔐</div>Kirilmoqda…</div>';
+      fetch(API + "/api/crm", {method: "POST", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({k: "weblogin", wl: WL})}).then(function(r){ return r.json(); }).then(function(j){
+        if (!j.ws) return webScreen(j.err || "Havola ishlamadi");
+        WS = j.ws; WEB = true; try{ localStorage.setItem("zm_ws", WS); }catch(e){} start();
+      }).catch(function(){ webScreen("Server bilan aloqa yo‘q. Birozdan keyin qayta urinib ko‘ring."); }); }
+  }
+  else if (!INIT && API && !WS && !DEMO_FORCE && !(tg && tg.platform && tg.platform !== "unknown")) webScreen("");
+  else if (DEMO && !DEMO_FORCE) offline(); else start();
 })();
 </script>
 </body>
