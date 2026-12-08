@@ -875,7 +875,7 @@
     "Namuna rejimi: o‘zgarish saqlanmaydi": ["Демо-режим: изменения не сохраняются", "Demo mode: changes are not saved"],
     "Saqlash": ["Сохранить", "Save"], "Saqlandi": ["Сохранено", "Saved"], "Bekor qilish": ["Отмена", "Cancel"], "Yuborish": ["Отправить", "Send"], "Orqaga": ["Назад", "Back"],
     "Davom etish": ["Далее", "Continue"], "Tahrirlash": ["Изменить", "Edit"], "Tahrir": ["Изменить", "Edit"], "O‘chirish": ["Удалить", "Delete"], "Qo‘shish": ["Добавить", "Add"],
-    "To‘ldirish": ["Заполнить", "Fill in"], "Nusxa": ["Копировать", "Copy"], "Nusxa olindi": ["Скопировано", "Copied"], "Qayta urinish": ["Повторить", "Retry"], "Yaxshi": ["Хорошо", "OK"],
+    "To‘ldirish": ["Заполнить", "Fill in"], "Nusxa": ["Копировать", "Copy"], "Nusxa olindi": ["Скопировано", "Copied"], "Qayta urinish": ["Повторить", "Retry"], "Yaxshi": ["Хорошо", "Good"],
     "Ma’lumot yo‘q": ["Нет данных", "No data"], "yo‘q": ["нет", "none"], "Yo‘q": ["Нет", "No"], "Ha": ["Да", "Yes"],
     "Kirish tasdiqlanmadi — ilovani botdan qayta oching": ["Вход не подтверждён — откройте приложение заново из бота", "Sign-in not confirmed — reopen the app from the bot"],
     "Bu bo‘lim uchun ruxsat yo‘q": ["Нет доступа к этому разделу", "You don't have access to this section"],
@@ -1581,7 +1581,15 @@
     "davomat oladi": ["отмечает посещаемость", "takes attendance"],
     "✅ Vaqtida": ["✅ Вовремя", "✅ On time"],
     "Canva": ["Canva", "Canva"],
-    "Copywriting": ["Копирайтинг", "Copywriting"]
+    "Copywriting": ["Копирайтинг", "Copywriting"],
+    "Markazimiz ichidan": ["Внутри нашего центра", "Inside our center"],
+    "🏫 Markazimiz ichidan": ["🏫 Внутри нашего центра", "🏫 Inside our center"],
+    "Dars xonalari, sharoitlar va o‘quv muhiti": ["Классы, условия и учебная атмосфера", "Classrooms, facilities and learning environment"],
+    "Markaz atmosferasi": ["Атмосфера центра", "Center atmosphere"],
+    "Videoda ko‘ring — dars xonalari va muhit": ["Смотрите на видео — классы и атмосфера", "Watch the video — classrooms and atmosphere"],
+    "Darsda telefondan ko‘p foydalandi": ["Много пользовался телефоном на уроке", "Used the phone a lot in class"],
+    "35 o‘quvchim IELTS 7+ oldi\nViloyat olimpiadasida 2 ta g‘olib": ["35 моих учеников получили IELTS 7+\n2 победителя областной олимпиады", "35 of my students got IELTS 7+\n2 regional olympiad winners"],
+    "Hammasi «Yaxshi» turibdi — faqat ajralib turganlarni o‘zgartiring. Baholar ota-onaning oylik diagnostikasida ijobiy ohangda ko‘rinadi.": ["У всех стоит «Хорошо» — измените только тех, кто выделяется. Родители увидят оценки в ежемесячной диагностике в позитивном тоне.", "Everyone is set to \"Good\" — change only the exceptions. Parents see the marks in the monthly report, in a positive tone."]
   };
   var LANG = "uz"; try{ LANG = localStorage.getItem("zm_lang") || ""; }catch(e){}
   var LNAMES = {uz: "🇺🇿 O‘zbekcha", kr: "🇺🇿 Ўзбекча", ru: "🇷🇺 Русский", en: "🇬🇧 English"};
@@ -1593,24 +1601,26 @@
   function trOn(){ return LANG && LANG !== "uz" && ROLE && ROLE !== "admin"; }
   function plRu(n, a, b, c){ n = Math.abs(n) % 100; var m = n % 10; return n > 10 && n < 20 ? c : m === 1 ? a : m >= 2 && m <= 4 ? b : c; }
   var RULES = [
+    [/(\d+) ta guruhda o‘qiydi/g, function(m, n){ return LANG === "ru" ? "учится в " + n + " группах" : "studies in " + n + " groups"; }],
+    [/(\d+) ta o‘quvchining ota-onasiga/g, function(m, n){ return LANG === "ru" ? "родителям " + n + " " + plRu(+n, "ученика", "учеников", "учеников") : "to the parents of " + n + " students"; }],
     /* oylik diagnostika (serverdan keladigan dinamik gaplar) */
     [/^Bu oy birorta ham darsni qoldirmadi — (\d+) ta darsning hammasida bo‘ldi\. Barakalla!$/, function(m, n){ return LANG === "ru" ? "В этом месяце не пропустил ни одного урока — был на всех " + n + ". Молодец!" : "Didn't miss a single lesson this month — attended all " + n + ". Well done!"; }],
     [/^Darslarga juda muntazam qatnashdi — (\d+) (?:ta )?darsdan faqat (\d+) tasini qoldirdi\.$/, function(m, n, k){ return LANG === "ru" ? "Очень регулярно посещал уроки — из " + n + " пропустил только " + k + "." : "Attended very regularly — missed only " + k + " of " + n + " lessons."; }],
     [/^Darslarning ko‘pchiligida qatnashdi \((\d+) \/ (\d+)\)\.$/, function(m, a, b){ return LANG === "ru" ? "Посетил большинство уроков (" + a + " / " + b + ")." : "Attended most lessons (" + a + " / " + b + ")."; }],
     [/^Uyga vazifalarni mas’uliyat bilan bajardi \((\d+)%\)\.$/, function(m, x){ return LANG === "ru" ? "Ответственно выполнял домашние задания (" + x + "%)." : "Did homework responsibly (" + x + "%)."; }],
-    [/^«([^»]+)» bo‘yicha natijasi o‘tgan oyga nisbatan \+(\d+)% oshdi \((\d+)% → (\d+)%\)\.$/, function(m, g, d, a, b){ return LANG === "ru" ? "По «" + g + "» результат вырос на +" + d + "% по сравнению с прошлым месяцем (" + a + "% → " + b + "%)." : "\"" + g + "\" result rose +" + d + "% vs last month (" + a + "% → " + b + "%)."; }],
-    [/^«([^»]+)» bo‘yicha kelgan paytiga nisbatan \+(\d+)% o‘sdi \((\d+)% → (\d+)%\)\.$/, function(m, g, d, a, b){ return LANG === "ru" ? "По «" + g + "» вырос на +" + d + "% с момента поступления (" + a + "% → " + b + "%)." : "\"" + g + "\" improved +" + d + "% since joining (" + a + "% → " + b + "%)."; }],
-    [/^«([^»]+)» oylik nazoratida yuqori natija ko‘rsatdi — (\d+)%\.$/, function(m, g, x){ return LANG === "ru" ? "Высокий результат в ежемесячном тесте по «" + g + "» — " + x + "%." : "High score on the \"" + g + "\" monthly test — " + x + "%."; }],
+    [/^«([^»]+)» bo‘yicha natijasi o‘tgan oyga nisbatan \+(\d+)% oshdi \((\d+)% → (\d+)%\)\.$/, function(m, g, d, a, b){ return LANG === "ru" ? "По «" + trLatin(g) + "» результат вырос на +" + d + "% по сравнению с прошлым месяцем (" + a + "% → " + b + "%)." : "\"" + trLatin(g) + "\" result rose +" + d + "% vs last month (" + a + "% → " + b + "%)."; }],
+    [/^«([^»]+)» bo‘yicha kelgan paytiga nisbatan \+(\d+)% o‘sdi \((\d+)% → (\d+)%\)\.$/, function(m, g, d, a, b){ return LANG === "ru" ? "По «" + trLatin(g) + "» вырос на +" + d + "% с момента поступления (" + a + "% → " + b + "%)." : "\"" + trLatin(g) + "\" improved +" + d + "% since joining (" + a + "% → " + b + "%)."; }],
+    [/^«([^»]+)» oylik nazoratida yuqori natija ko‘rsatdi — (\d+)%\.$/, function(m, g, x){ return LANG === "ru" ? "Высокий результат в ежемесячном тесте по «" + trLatin(g) + "» — " + x + "%." : "High score on the \"" + trLatin(g) + "\" monthly test — " + x + "%."; }],
     [/^(.+) markazimizda muntazam o‘qishni davom ettirmoqda — har bir dars uni maqsadiga yaqinlashtiradi\.$/, function(m, n){ return LANG === "ru" ? n + " продолжает регулярно заниматься — каждый урок приближает к цели." : n + " keeps studying regularly — every lesson brings the goal closer."; }],
     [/^Darslarga muntazam kelish — bu oy (\d+) ta dars qoldirildi\. Har bir dars yangi mavzu, qoldirilsa keyingisi qiyinlashadi\.$/, function(m, n){ return LANG === "ru" ? "Регулярно посещать уроки — в этом месяце пропущено " + n + ". Каждый урок — новая тема, пропуск усложняет следующие." : "Attend regularly — " + n + " lessons were missed this month. Each lesson is a new topic; missing one makes the next harder."; }],
-    [/^Darsga vaqtida kelish \((\d+) marta kechikdi\)\.$/, function(m, n){ return LANG === "ru" ? "Приходить вовремя (опозданий: " + n + ")." : "Arrive on time (late " + n + " times)."; }],
+    [/^Darsga vaqtida kelish \((\d+) marta kechikdi\)\.$/, function(m, n){ return LANG === "ru" ? "Приходить вовремя (опозданий: " + n + ")." : "Arrive on time (late " + (n === "1" ? "once" : n + " times") + ")."; }],
     [/^Uyga vazifani to‘liq bajarish \(hozir (\d+)%\)\.$/, function(m, n){ return LANG === "ru" ? "Полностью выполнять домашние задания (сейчас " + n + "%)." : "Complete homework fully (now " + n + "%)."; }],
-    [/^Darsda telefonni chetga qo‘yish \(bu oy (\d+) marta eslatildi\)\.$/, function(m, n){ return LANG === "ru" ? "Откладывать телефон на уроке (в этом месяце напоминали " + n + " раз)." : "Put the phone away in class (reminded " + n + " times this month)."; }],
-    [/^«([^»]+)» bo‘yicha mavzularni mustahkamlash — ustoz qo‘shimcha mashqlar beradi\.$/, function(m, g){ return LANG === "ru" ? "Закрепить темы по «" + g + "» — учитель даст дополнительные упражнения." : "Reinforce \"" + g + "\" topics — the teacher will give extra exercises."; }],
+    [/^Darsda telefonni chetga qo‘yish \(bu oy (\d+) marta eslatildi\)\.$/, function(m, n){ return LANG === "ru" ? "Откладывать телефон на уроке (в этом месяце напоминали " + n + " раз)." : "Put the phone away in class (reminded " + (n === "1" ? "once" : n + " times") + " this month)."; }],
+    [/^«([^»]+)» bo‘yicha mavzularni mustahkamlash — ustoz qo‘shimcha mashqlar beradi\.$/, function(m, g){ return LANG === "ru" ? "Закрепить темы по «" + trLatin(g) + "» — учитель даст дополнительные упражнения." : "Reinforce \"" + trLatin(g) + "\" topics — the teacher will give extra exercises."; }],
     [/^(\S+) bu oy juda yaxshi natija ko‘rsatdi!$/, function(m, n){ return LANG === "ru" ? n + " показал(а) отличный результат в этом месяце!" : n + " did great this month!"; }],
     [/^(\S+) to‘g‘ri yo‘lda — barqaror o‘sib bormoqda\.$/, function(m, n){ return LANG === "ru" ? n + " на верном пути — стабильно растёт." : n + " is on the right track — growing steadily."; }],
     [/^(\S+) o‘sish yo‘lida — birgalikda yanada yaxshi natijaga erishamiz\.$/, function(m, n){ return LANG === "ru" ? n + " в процессе роста — вместе добьёмся ещё лучших результатов." : n + " is growing — together we'll reach even better results."; }],
-    [/^Kelgan paytiga nisbatan \+(\d+)% o‘sdi$/, function(m, n){ return LANG === "ru" ? "Рост +" + n + "% с момента поступления" : "+" + n + "% since joining"; }],
+    [/Kelgan paytiga nisbatan \+(\d+)% o‘sdi/, function(m, n){ return LANG === "ru" ? "Рост +" + n + "% с момента поступления" : "+" + n + "% since joining"; }],
     [/(\d+) ta baho/g, function(m, n){ return LANG === "ru" ? n + " " + plRu(+n, "оценка", "оценки", "оценок") : n + " ratings"; }],
     [/(\d+) tasi 4–5 yulduz/g, function(m, n){ return LANG === "ru" ? n + " — на 4–5 звёзд" : n + " with 4–5 stars"; }],
     [/(\d+) kun dam olish belgilandi/g, function(m, n){ return LANG === "ru" ? "Отмечено выходных дней: " + n : n + " day(s) off set"; }],
@@ -1634,9 +1644,11 @@
     [/(\d+)–(\d+)-sinf\b/g, function(m, a, b){ return LANG === "ru" ? a + "–" + b + " классы" : "grades " + a + "–" + b; }],
     [/(\d+)-sinf\b/g, function(m, n){ return LANG === "ru" ? n + " класс" : "grade " + n; }]
   ];
+  var TR_EXACT = {"ta": ["чел.", "ppl"], "Fan": ["Предмет", "Subject"], "Sana": ["Дата", "Date"]};
   function trLatin(s){
-    var li = LANG === "ru" ? 0 : 1, keep = [], st = s.trim();
-    if (st && I18N.hasOwnProperty(st)) return s.replace(st, I18N[st][li]);          // to'liq gap — avval aynan tarjimasi
+    var li = LANG === "ru" ? 0 : 1, keep = [], st = s.trim(), orig = s;
+    if (st && I18N.hasOwnProperty(st)) return s.replace(st, I18N[st][li]);
+    if (st && TR_EXACT.hasOwnProperty(st)) return s.replace(st, TR_EXACT[st][li]);          // to'liq gap — avval aynan tarjimasi
     RULES.forEach(function(r){ s = s.replace(r[0], function(){ var v = typeof r[1] === "string" ? r[1].replace("$1", arguments[1]) : r[1].apply(null, arguments); keep.push(v); return "\u0001" + (keep.length - 1) + "\u0002"; }); });
     for (var i = 0; i < I18K.length; i++){
       var k = I18K[i], from = 0, p;
@@ -1647,6 +1659,10 @@
         s = s.slice(0, p) + tok + s.slice(p + k.length); from = p + tok.length;
       }
     }
+    // Hammasi yoki hech narsa: gapda tarjimasiz o'zbekcha so'z qolsa — aralash («Новый лет munosabati») chiqmasin, asl matn qoladi
+    var left = s.replace(/\u0001\d+\u0002/g, " ").replace(/(https?:\/\/|www\.|@|t\.me\/)\S*/g, " ").replace(/\b(education|max|mock|min)\b/g, " ");
+    if (keep.length && /(^|[^A-Za-z‘’ʻʼ'`])([a-z][a-z‘’ʻʼ'`]+|[A-Z][a-z]*[‘’ʻʼ][a-z‘’ʻʼ']*)/.test(left)){ if (window.__TRL) window.__TRL[st] = 1; return orig; }
+    if (!keep.length && window.__TRL && /[a-z]{2}/.test(st)) window.__TRL[st] = 1;
     return s.replace(/\u0001(\d+)\u0002/g, function(m, n){ return keep[+n]; }).replace(/\s+([.,])/g, "$1");
   }
   // --- lotin -> kirill (botdagi lang.py bilan bir xil qoidalar)
@@ -3879,7 +3895,7 @@
       d.rows.forEach(function(r){ R[r.uid] = {uid: r.uid, note: r.note}; keys.forEach(function(k){ R[r.uid][k[0]] = r[k[0]] || (k[0] === "t" && r.phone >= 3 ? 1 : 2); }); });
       var draw = function(){
         var h = '<div class="row"><div class="sp"><h2 style="margin:0">🧭 Tarbiya bahosi</h2><p class="sub" style="margin:2px 0 0">' + esc(d.g || gname) + ' · ' + ymName(d.ym) + '</p></div><button class="btn sm gh" id="bhp" style="width:auto">‹</button><button class="btn sm gh" id="bhn" style="width:auto;margin-left:6px"' + (ym >= ME.ym ? " disabled" : "") + '>›</button></div>' +
-          '<div class="card" style="font-size:12.5px;color:var(--mut)">Hammasi «Yaxshi» turibdi — faqat <b style="color:var(--tx)">ajralib turganlarni</b> o‘zgartiring. Baholar ota-onaning oylik diagnostikasida ijobiy ohangda ko‘rinadi.</div>' +
+          '<div class="card" style="font-size:12.5px;color:var(--mut)">Hammasi «Yaxshi» turibdi — faqat ajralib turganlarni o‘zgartiring. Baholar ota-onaning oylik diagnostikasida ijobiy ohangda ko‘rinadi.</div>' +
           (d.rows.length ? d.rows.map(function(r){ var x = R[r.uid];
             return '<div class="card bhc"><div class="row"><div class="av">' + esc(ini(r.name)) + '</div><div class="sp nm" style="font-weight:800">' + esc(r.name) + '</div>' + (r.phone ? '<span class="bd wr">📱 ' + r.phone + '</span>' : '') + (r.set ? '<span class="bd ok" style="margin-left:4px">✓</span>' : '') + '</div>' +
               keys.map(function(k){ return '<div class="bhr"><span>' + esc(k[1]) + '</span><div class="seg bhs">' + [3, 2, 1].map(function(v){ return '<button data-bh="' + r.uid + ':' + k[0] + ':' + v + '" class="b' + v + (x[k[0]] === v ? " on" : "") + '">' + esc(V[v] || V[String(v)]) + '</button>'; }).join("") + '</div></div>'; }).join("") +
