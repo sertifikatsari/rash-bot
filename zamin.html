@@ -451,8 +451,8 @@
   .jtb tbody tr:hover td{filter:brightness(.97)}
   /* --- Kompyuter (brauzer) uchun katta ekran: chap menyu, keng sahifa --- */
   @media (min-width:1000px){
-    html.web body{max-width:none;margin:0;padding:0 0 30px 256px;box-shadow:none;min-height:100vh}
-    html.web header{position:fixed;left:0;top:0;bottom:0;width:256px;flex-direction:column;align-items:flex-start;gap:10px;border-radius:0;padding:22px 18px;box-sizing:border-box;z-index:25}
+    html.web body{max-width:none;margin:0;padding:0 256px 30px 0;box-shadow:none;min-height:100vh}
+    html.web header{position:fixed;left:auto;right:0;top:0;bottom:0;width:256px;flex-direction:column;align-items:flex-start;gap:10px;border-radius:0;padding:22px 18px;box-sizing:border-box;z-index:25}
     html.web header img{width:56px;height:56px;border-radius:16px}
     html.web header .tt{flex:none}html.web header .tt b{font-size:18px}
     html.web header #mb{position:absolute;bottom:18px;left:18px;right:18px;width:auto;border-radius:14px;height:42px}
@@ -463,7 +463,7 @@
     html.web header .wxc b{display:block;font-size:20px;font-weight:800;line-height:1.1}html.web header .wxc small{display:block;font-size:12px;opacity:.85;margin-top:2px}
     html.web header #rfb,html.web header #pvb{bottom:72px}
     html.web header #back{position:absolute;top:22px;right:16px}
-    html.web nav#tb{position:fixed;left:14px;right:auto;top:150px;bottom:auto;width:228px;transform:none;flex-direction:column;gap:4px;padding:8px;border-radius:20px;z-index:26;overflow:visible}
+    html.web nav#tb{position:fixed;left:auto;right:14px;top:150px;bottom:auto;width:228px;transform:none;flex-direction:column;gap:4px;padding:8px;border-radius:20px;z-index:26;overflow:visible}
     html.web nav#tb .ind{display:none}
     html.web nav#tb button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:14.5px;padding:12px 14px;border-radius:14px;text-align:left}
     html.web nav#tb button.on{background:rgba(11,71,168,.12)!important}html[data-th=dark].web nav#tb button.on{background:rgba(120,170,255,.16)!important}
@@ -478,7 +478,7 @@
     html.web #toast{left:calc(50% + 128px);max-width:560px}
     html.web .jw{max-height:calc(100vh - 230px)}
     html.web .jtb{font-size:14px}html.web .jtb th,html.web .jtb td{padding:9px 10px}
-    html.web.weblogin body{padding-left:0}html.web.weblogin header{display:none}
+    html.web.weblogin body{padding-left:0;padding-right:0}html.web.weblogin header{display:none}
     /* chap menyu: kartasiz, tekis — yon panelning o‘zi bilan bir butun */
     html.web nav#tb{top:168px!important;background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;border-radius:0!important}
     html.web nav#tb::before,html.web nav#tb::after{display:none!important}
@@ -638,7 +638,7 @@
   /* aylantirganda menyu ixchamlashadi (iOS kabi), yuqoriga qaytganda kattalashadi */
   nav#tb.mini{left:22%!important;right:22%!important;padding:5px!important}
   nav#tb.mini button{font-size:0!important;padding:7px 2px!important;gap:0}nav#tb.mini button svg{width:22px;height:22px}
-  @media (min-width:1000px){html.web nav#tb.mini{left:14px!important;right:auto!important;padding:8px!important}html.web nav#tb.mini button{font-size:14.5px!important;gap:12px;padding:12px 14px!important}}
+  @media (min-width:1000px){html.web nav#tb.mini{left:auto!important;right:14px!important;padding:8px!important}html.web nav#tb.mini button{font-size:14.5px!important;gap:12px;padding:12px 14px!important}}
   @media (min-width:700px) and (max-width:999px){nav#tb.mini{left:50%!important;right:auto!important;width:360px!important}}
   /* tepa panel: ko'k shisha — kontent ostidan ko'rinib o'tadi */
   header{background:linear-gradient(135deg,rgba(2,57,138,.58),rgba(11,71,168,.40) 55%,rgba(59,130,246,.34))!important;
@@ -743,8 +743,12 @@
   @keyframes slr{from{transform:translateX(34px);opacity:.4}}
 
   /* iPhone: o‘rnatilgan ilovada tepadagi soat/antenna/zaryad ostiga kirib ketmasin (xavfsiz hudud) */
-  html:not(.web) header{padding-top:calc(10px + env(safe-area-inset-top,0px))}
-  .dr>div{top:calc(10px + env(safe-area-inset-top,0px))!important}
+  @media (max-width:999px){
+    header{padding-top:calc(10px + env(safe-area-inset-top,0px))!important}
+    .dr>div{top:calc(10px + env(safe-area-inset-top,0px))!important}
+  }
+  /* kompyuter: ☰ menyu paneldan chap tomonda ochiladi (yon panel o‘ng tomonda) */
+  @media (min-width:1000px){ html.web .dr>div{right:266px!important} html.web header #back{right:auto;left:16px} }
 </style>
 </head>
 <body>
