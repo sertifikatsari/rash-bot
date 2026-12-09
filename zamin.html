@@ -749,6 +749,20 @@
   }
   /* kompyuter: ☰ menyu paneldan chap tomonda ochiladi (yon panel o‘ng tomonda) */
   @media (min-width:1000px){ html.web .dr>div{right:266px!important} html.web header #back{right:auto;left:16px} }
+  /* telefon: sarlavha ixcham, ob-havo ikkinchi qatorda */
+  @media (max-width:999px){
+    header{flex-wrap:wrap;row-gap:6px;column-gap:8px;padding-bottom:8px!important}
+    header img{width:34px;height:34px;border-radius:10px}
+    header .tt b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    header .tt small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+    header .hb{width:34px!important;height:34px!important;min-width:34px;font-size:15px;padding:0!important}
+    header .hb svg{width:17px;height:17px}
+    header .wxc{order:9;flex:0 0 100%;display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:12px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+    header .wxc .wi{font-size:16px;line-height:1}
+    header .wxc>div{display:flex;align-items:baseline;gap:8px;min-width:0}
+    header .wxc b{font-size:14px;font-weight:800;color:#fff}
+    header .wxc small{font-size:11.5px;opacity:.9;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  }
 </style>
 </head>
 <body>
@@ -791,7 +805,7 @@
   function toast(t){ var e = document.getElementById("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function(){ e.classList.remove("on"); }, 2600); }
   function spin(on){ document.getElementById("spin").classList.toggle("on", !!on); }
   function hap(t){ try{ tg.HapticFeedback.impactOccurred(t || "light"); }catch(e){} }
-  function openLink(u){ if (!u) return; if (/^tel:/.test(u)){ location.href = u; return; } try{ if (/^https:\/\/t\.me\//.test(u) && tg.openTelegramLink) return tg.openTelegramLink(u); if (tg.openLink) return tg.openLink(u); }catch(e){} window.open(u, "_blank"); }
+  function openLink(u){ if (!u) return; if (/^tel:/.test(u)){ try{ return callSheet(decodeURIComponent(u.slice(4)), ""); }catch(e){ location.href = u; return; } } try{ if (/^https:\/\/t\.me\//.test(u) && tg.openTelegramLink) return tg.openTelegramLink(u); if (tg.openLink) return tg.openLink(u); }catch(e){} window.open(u, "_blank"); }
   function digits(x){ return String(x || "").replace(/\D/g, ""); }
   function okPhone(x){ var d = digits(x); if (d.length === 9) d = "998" + d; return d.length === 12 && d.indexOf("998") === 0 ? d : ""; }
   function checkPerson(n, ph, pn, pph){
@@ -2165,15 +2179,15 @@
     });
   }
   var GFAN = "";
-  var SUBJ = [[/matem|algebr|geometr/i, "Matematika", "📐", 215], [/ingliz|english|ielts|toefl|cefr/i, "Ingliz tili", "🇬🇧", 350], [/\brus\b|russian/i, "Rus tili", "🇷🇺", 265], [/turk|turkiy/i, "Turk tili", "🇹🇷", 8],
+  var GSUBJ = [[/matem|algebr|geometr/i, "Matematika", "📐", 215], [/ingliz|english|ielts|toefl|cefr/i, "Ingliz tili", "🇬🇧", 350], [/\brus\b|russian/i, "Rus tili", "🇷🇺", 265], [/turk|turkiy/i, "Turk tili", "🇹🇷", 8],
     [/nemis|german/i, "Nemis tili", "🇩🇪", 45], [/fransuz|french/i, "Fransuz tili", "🇫🇷", 230], [/koreys|korean/i, "Koreys tili", "🇰🇷", 330], [/arab/i, "Arab tili", "🕌", 150], [/tarix|history/i, "Tarix", "🏛", 28],
     [/geograf/i, "Geografiya", "🌍", 150], [/fizika|physics/i, "Fizika", "⚛️", 250], [/kimyo|chem/i, "Kimyo", "🧪", 170], [/biolog/i, "Biologiya", "🧬", 120], [/ona tili|adabiyot/i, "Ona tili", "📖", 320],
     [/\bit\b|dastur|kompyuter|informatika|python/i, "IT", "💻", 195], [/iqtisod|biznes|buxgalter/i, "Iqtisod", "📊", 40], [/psixolog/i, "Psixologiya", "🧠", 285], [/rasm|chizma|dizayn/i, "Dizayn", "🎨", 300],
     [/musiqa|vokal|gitara|piano/i, "Musiqa", "🎵", 310], [/sport|futbol|shaxmat|taekvondo|karate/i, "Sport", "🏅", 15], [/tayyorlov|maktabgacha|boshlang/i, "Tayyorlov", "🧸", 140]];
   function fanH(f){ var h = 0; for (var i = 0; i < f.length; i++) h = (h * 31 + f.charCodeAt(i)) % 360; return h; }
   function subj(g){ var f = String(g.fan || "").trim(), i;
-    if (f){ for (i = 0; i < SUBJ.length; i++) if (SUBJ[i][0].test(f)) return {n: f, ic: SUBJ[i][2], h: SUBJ[i][3]}; }
-    for (i = 0; i < SUBJ.length; i++) if (SUBJ[i][0].test(g.name || "")) return {n: f || SUBJ[i][1], ic: SUBJ[i][2], h: SUBJ[i][3]};
+    if (f){ for (i = 0; i < GSUBJ.length; i++) if (GSUBJ[i][0].test(f)) return {n: f, ic: GSUBJ[i][2], h: GSUBJ[i][3]}; }
+    for (i = 0; i < GSUBJ.length; i++) if (GSUBJ[i][0].test(g.name || "")) return {n: f || GSUBJ[i][1], ic: GSUBJ[i][2], h: GSUBJ[i][3]};
     return f ? {n: f, ic: "📚", h: fanH(f)} : null; }
   function fanTag(sj){ return sj ? '<span class="gfan" style="--fh:' + sj.h + '">' + esc(sj.n) + '</span>' : ""; }
   function vGroups(){
@@ -2226,25 +2240,27 @@
   function vGroup(gid){
     load("group", {gid: gid}, function(d){
       var g = d.g, adm = ROLE === "admin";
-      var h = '<div class="card" style="background:linear-gradient(135deg,var(--p2),var(--p));color:#fff;border:0"><div class="row"><div class="sp"><div style="font-size:20px;font-weight:900">' + esc(g.name) + '</div>' +
-        '<div style="opacity:.85;font-size:13px;margin-top:3px">' + (g.fan ? '📚 ' + esc(g.fan) + '<br>' : '') + '👨‍🏫 ' + esc(g.teacher || "Markaz") + '<br>🗓 ' + days(g.days) + (g.time ? " · " + esc(g.time) : "") + (g.room ? " · 🚪 " + esc(g.room) : "") + '<br>💰 ' + (g.price ? money(g.price) + " so‘m/oy" : "narx belgilanmagan") + '</div></div>' +
-        '<div style="text-align:center"><div style="font-size:28px;font-weight:900">' + g.n + '</div><small style="opacity:.8">o‘quvchi</small></div></div></div>' +
-        (d.own === false ? (d.can_att ? '<button class="btn" id="gatt">✅ Davomat olish</button>' : '<div class="card sub" style="margin:0 0 10px">👀 Siz bu guruhda yordamchi ustozsiz. Davomat olish huquqini katta ustoz beradi.</div>') :
-        '<div class="two"><button class="btn" id="gatt">✅ Davomat</button><button class="btn gh" id="gmsg">✉️ Xabar</button></div>') +
-        (g.mon ? '<div class="card row" style="' + (g.mon.done ? '' : 'border-color:#FCD34D;background:var(--wrb);') + 'gap:10px"><span style="font-size:22px">📊</span><div class="sp"><div class="nm" style="font-weight:800">' + ymName(ME.ym).split(" ")[0] + ' oylik nazorati</div><div style="font-size:12.5px;color:var(--mut)">' + (g.mon.done ? g.mon.n + ' o‘quvchi · o‘rtacha o‘zlashtirish' : 'Hali olinmagan — har oy har bir o‘quvchidan olinadi') + '</div></div>' + (g.mon.done ? '<b style="font-size:20px;color:' + (g.mon.avg >= 70 ? "var(--ok)" : g.mon.avg >= 50 ? "var(--wr)" : "var(--bad)") + '">' + g.mon.avg + '%</b>' : '<span class="bd wr">olinmagan</span>') + '</div>' : '') +
-        (d.own === false ? '' : '<div class="two"><button class="btn gh" id="ggr">📝 Test / baho</button><button class="btn gh" id="gsch">🗓 Jadval o‘zgarishi</button></div><button class="btn gh" id="gjr">📅 Oylik davomat jurnali · Excel</button><button class="btn gh" id="gbh">🧭 Oylik tarbiya bahosi</button>' +
-          tgCard(g) + supCard(d, g)) +
-        (d.own === false ? '' : adm ? '<div class="two"><button class="btn gh" id="gedit">✏️ Tahrirlash</button><button class="btn gh" id="gadd2">＋ O‘quvchi</button></div>' : '<button class="btn gh" id="gadd2">＋ O‘quvchi qo‘shish</button>');
-      if (d.link && d.own !== false) h += '<div class="card" style="margin-top:12px"><div class="row"><div class="sp"><div class="nm" style="font-weight:800">🔗 Guruhga taklif havolasi</div><div class="ds" style="font-size:12px;color:var(--mut);word-break:break-all">' + esc(d.link) + '</div></div><button class="btn sm" id="glink">Nusxa</button></div></div>';
-      if (d.plink && d.own !== false) h += '<div class="card"><div class="row"><div class="sp"><div class="nm" style="font-weight:800">👨‍👩‍👦 Ota-onalar havolasi</div><div class="ds" style="font-size:12px;color:var(--mut);word-break:break-all">' + esc(d.plink) + '</div></div><button class="btn sm" id="plink">Nusxa</button></div>' +
-        '<div class="sub" style="font-size:12px;margin:6px 0 8px">Ota-ona havolani bosib Telegram raqamini tasdiqlaydi. Raqam o‘quvchi yozgan ota-ona raqamiga mos kelsa — avtomatik ulanadi, mos kelmasa — sizga tasdiqlash uchun keladi.</div>' +
-        '<button class="btn gh" id="gpost">📋 Telegram guruhga tayyor e’lon matni</button></div>';
+      var own = d.own !== false, bt = 'margin:0;padding-left:8px;padding-right:8px';
+      var h = '<div class="card" style="background:linear-gradient(135deg,var(--p2),var(--p));color:#fff;border:0;padding:11px 14px;margin-bottom:8px"><div class="row" style="gap:8px"><div class="sp"><div style="font-size:17px;font-weight:900;line-height:1.2">' + esc(g.name) + '</div>' +
+        '<div style="opacity:.9;font-size:12.5px;margin-top:3px;line-height:1.45">' + (g.fan ? '📚 ' + esc(g.fan) + ' · ' : '') + '👨‍🏫 ' + esc(g.teacher || "Markaz") + '<br>🗓 ' + days(g.days) + (g.time ? " · " + esc(g.time) : "") + (g.room ? " · 🚪 " + esc(g.room) : "") + ' · 💰 ' + (g.price ? money(g.price) : "—") + '</div></div>' +
+        '<div style="text-align:center;line-height:1"><div style="font-size:24px;font-weight:900">' + g.n + '</div><small style="opacity:.8;font-size:11px">o‘quvchi</small></div></div></div>' +
+        (!own ? (d.can_att ? '<button class="btn" id="gatt">✅ Davomat olish</button>' : '<div class="card sub" style="margin:0 0 10px">👀 Siz bu guruhda yordamchi ustozsiz. Davomat olish huquqini katta ustoz beradi.</div>') :
+        '<div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;margin-bottom:8px"><button class="btn" id="gatt" style="' + bt + '">✅ Davomat</button><button class="btn gh" id="gmsg" style="' + bt + '">✉️ Xabar</button><button class="btn gh" id="ggr" style="' + bt + '">📝 Baho</button></div>') +
+        (g.mon ? '<div class="card row" style="' + (g.mon.done ? '' : 'border-color:#FCD34D;background:var(--wrb);') + 'gap:8px;padding:8px 12px;margin-bottom:8px"><span style="font-size:18px">📊</span><div class="sp" style="min-width:0"><div class="nm" style="font-weight:800;font-size:13.5px">' + ymName(ME.ym).split(" ")[0] + ' oylik nazorati</div>' + (g.mon.done ? '<div style="font-size:12px;color:var(--mut)">' + g.mon.n + ' o‘quvchi · o‘rtacha o‘zlashtirish</div>' : '') + '</div>' + (g.mon.done ? '<b style="font-size:17px;color:' + (g.mon.avg >= 70 ? "var(--ok)" : g.mon.avg >= 50 ? "var(--wr)" : "var(--bad)") + '">' + g.mon.avg + '%</b>' : '<span class="bd wr">olinmagan</span>') + '</div>' : '');
       if (d.pending.length) h += '<h3>⏳ Qo‘shilish so‘rovlari</h3><div class="card">' + d.pending.map(function(p){ return '<div class="li"><div class="av">' + esc(ini(p.name)) + '</div><div class="sp"><div class="nm">' + esc(p.name) + '</div></div><button class="btn sm ok" data-ok="' + p.uid + '">✓</button><button class="btn sm red" data-no="' + p.uid + '" style="margin-left:6px">✕</button></div>'; }).join("") + '</div>';
-      h += '<h3>🎓 O‘quvchilar (' + d.members.length + ')</h3><div class="card">' + (d.members.length ? d.members.map(function(m){
-        return '<div class="li" data-s="' + m.uid + '"><div class="av">' + esc(ini(m.name)) + '</div><div class="sp"><div class="nm">' + esc(m.name) + (m.uid < 0 ? ' <span class="bd n">TG yo‘q</span>' : "") + '</div>' + ((m.other || []).length ? '<div class="ds"><span class="bd mg" title="' + esc("Boshqa guruh: " + m.other.join(", ")) + '">🔁 Yana: ' + esc(m.other.join(", ")) + '</span></div>' : '') + '<div class="ds">✅ ' + (m.att == null ? "—" : m.att + "%") + ' · 📝 ' + (m.hw == null ? "—" : m.hw + "%") + (diTag(m.di, m.disc) ? " · " + diTag(m.di, m.disc) : "") + (m.par ? "" : " · 👨‍👩‍👦 ulanmagan") + (m.inc ? " · ⚠️ to‘liq emas" : "") + '</div></div>' + (g.price ? bd(m.debt) : "") + '</div>'; }).join("")
+      h += '<div class="row" style="margin:10px 0 6px"><h3 style="margin:0;flex:1">🎓 O‘quvchilar (' + d.members.length + ')</h3>' + (own ? '<button class="btn sm" id="gadd2" style="margin:0">＋ Qo‘shish</button>' : '') + '</div><div class="card" style="padding:4px 10px">' + (d.members.length ? d.members.map(function(m){
+        return '<div class="li" data-s="' + m.uid + '" style="padding:7px 0"><div class="av" style="width:36px;height:36px;font-size:13px">' + esc(ini(m.name)) + '</div><div class="sp"><div class="nm" style="font-size:14.5px">' + esc(m.name) + (m.uid < 0 ? ' <span class="bd n">TG yo‘q</span>' : "") + '</div>' + ((m.other || []).length ? '<div class="ds"><span class="bd mg" title="' + esc("Boshqa guruh: " + m.other.join(", ")) + '">🔁 Yana: ' + esc(m.other.join(", ")) + '</span></div>' : '') + '<div class="ds" style="font-size:12px">✅ ' + (m.att == null ? "—" : m.att + "%") + ' · 📝 ' + (m.hw == null ? "—" : m.hw + "%") + (diTag(m.di, m.disc) ? " · " + diTag(m.di, m.disc) : "") + (m.par ? "" : " · 👨‍👩‍👦 ulanmagan") + (m.inc ? " · ⚠️ to‘liq emas" : "") + '</div></div>' + (g.price ? bd(m.debt) : "") + '</div>'; }).join("")
         : '<div class="empty" style="padding:10px">Hali o‘quvchi yo‘q — taklif havolasini yuboring yoki qo‘lda qo‘shing.</div>') + '</div>';
-      if (d.lessons.length) h += '<h3>📋 Oxirgi darslar</h3><div class="card">' + d.lessons.map(function(l){ return '<div class="li" data-day="' + l.day + '"><div class="av">' + fday(l.day) + '</div><div class="sp"><div class="nm">' + (l.done ? "Yakunlangan" : "Belgilanmoqda") + '</div><div class="ds">' + l.n + ' belgilangan · ' + l.k + ' kelmadi</div></div>' + (l.done ? '<span class="bd ok">✓</span>' : '<span class="bd wr">…</span>') + '</div>'; }).join("") + '</div>';
-      if (adm) h += '<button class="btn red" id="gclose" style="margin-top:18px">Guruhni yopish</button>';
+      if (d.lessons.length) h += '<h3 style="margin:12px 0 6px">📋 Oxirgi darslar</h3><div class="card" style="padding:4px 10px">' + d.lessons.map(function(l){ return '<div class="li" data-day="' + l.day + '" style="padding:6px 0"><div class="av" style="width:36px;height:36px;font-size:12px">' + fday(l.day) + '</div><div class="sp"><div class="nm" style="font-size:14px">' + (l.done ? "Yakunlangan" : "Belgilanmoqda") + '</div><div class="ds" style="font-size:12px">' + l.n + ' belgilangan · ' + l.k + ' kelmadi</div></div>' + (l.done ? '<span class="bd ok">✓</span>' : '<span class="bd wr">…</span>') + '</div>'; }).join("") + '</div>';
+      if (own){
+        var mh = '<div class="two"><button class="btn gh" id="gsch">🗓 Jadval o‘zgarishi</button><button class="btn gh" id="gbh">🧭 Tarbiya bahosi</button></div><button class="btn gh" id="gjr">📅 Oylik davomat jurnali · Excel</button>' + (adm ? '<button class="btn gh" id="gedit">✏️ Guruhni tahrirlash</button>' : '') + tgCard(g) + supCard(d, g);
+        if (d.link) mh += '<div class="card" style="margin-top:8px"><div class="row"><div class="sp"><div class="nm" style="font-weight:800">🔗 Guruhga taklif havolasi</div><div class="ds" style="font-size:12px;color:var(--mut);word-break:break-all">' + esc(d.link) + '</div></div><button class="btn sm" id="glink">Nusxa</button></div></div>';
+        if (d.plink) mh += '<div class="card"><div class="row"><div class="sp"><div class="nm" style="font-weight:800">👨‍👩‍👦 Ota-onalar havolasi</div><div class="ds" style="font-size:12px;color:var(--mut);word-break:break-all">' + esc(d.plink) + '</div></div><button class="btn sm" id="plink">Nusxa</button></div>' +
+          '<div class="sub" style="font-size:12px;margin:6px 0 8px">Ota-ona havolani bosib Telegram raqamini tasdiqlaydi. Raqam o‘quvchi yozgan ota-ona raqamiga mos kelsa — avtomatik ulanadi, mos kelmasa — sizga tasdiqlash uchun keladi.</div>' +
+          '<button class="btn gh" id="gpost">📋 Telegram guruhga tayyor e’lon matni</button></div>';
+        if (adm) mh += '<button class="btn red" id="gclose" style="margin-top:10px">Guruhni yopish</button>';
+        h += '<details class="more"><summary><span>Boshqa amallar</span><small>jadval, jurnal, havolalar</small></summary>' + mh + '</details>';
+      }
       render(h);
       if ($("gatt")) $("gatt").onclick = function(){ go(function(){ vLesson(gid); }); };
       if ($("gmsg")) $("gmsg").onclick = function(){ vMsg({to: "group", gid: gid, gname: g.name}); };
@@ -3498,14 +3514,14 @@
   }
 
   function callSheet(ph, nm){
-    var num = String(ph).replace(/[^\d+]/g, "");
-    sheet('<div style="text-align:center"><div style="font-size:44px">📞</div><h2 style="margin:6px 0 2px">' + esc(ph) + '</h2>' + (nm ? '<p class="sub">' + esc(nm) + '</p>' : '') + '</div>' +
-      '<button class="btn ok big" id="cl1">📲 Chatga yuborish — bosib qo‘ng‘iroq qilasiz</button><button class="btn gh" id="cl2">📋 Raqamni nusxalash</button><a class="btn gh" id="cl3" href="tel:' + esc(num) + '" style="text-decoration:none;display:flex;align-items:center;justify-content:center">📞 To‘g‘ridan-to‘g‘ri qo‘ng‘iroq</a>' +
-      '<p class="sub" style="text-align:center;font-size:12px">iPhone’da Telegram ilova ichidan to‘g‘ridan qo‘ng‘iroqqa ruxsat bermaydi — raqam chatga kontakt bo‘lib keladi, uni bosib qo‘ng‘iroq qilasiz.</p>',
+    var num = String(ph).replace(/[^\d+]/g, ""), ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) && !!(window.Telegram && Telegram.WebApp && Telegram.WebApp.initData);
+    sheet('<div style="text-align:center;padding-top:2px"><div style="font-size:30px;line-height:1">📞</div><h2 style="margin:4px 0 0">' + esc(ph) + '</h2>' + (nm ? '<p class="sub" style="margin:2px 0 0">' + esc(nm) + '</p>' : '') + '</div>' +
+      '<div class="two" style="margin-top:14px">' + (ios ? '<button class="btn ok" id="cl1">📲 Chatga yuborish</button>' : '<a class="btn ok" id="cl3" href="tel:' + esc(num) + '" style="text-decoration:none;display:flex;align-items:center;justify-content:center">📞 Qo‘ng‘iroq</a>') + '<button class="btn gh" id="cl2">📋 Nusxalash</button></div>' +
+      '<p class="sub" style="text-align:center;font-size:11.5px;margin:10px 0 2px">' + (ios ? 'Raqam chatga kontakt bo‘lib keladi — uni bosib qo‘ng‘iroq qilasiz.' : 'Ishlamasa — «Nusxalash»ni bosib, telefon terishga qo‘ying.') + '</p>',
       function(o, c){
-        o.querySelector("#cl1").onclick = function(){ if (DEMO) return toast("Namuna rejimi"); act({a: "call_num", phone: num, name: nm || ""}, function(){ c(); try{ tg.close(); }catch(e){} }); };
+        if (o.querySelector("#cl1")) o.querySelector("#cl1").onclick = function(){ if (DEMO) return toast("Namuna rejimi"); act({a: "call_num", phone: num, name: nm || ""}, function(){ c(); try{ tg.close(); }catch(e){} }, function(){ copy(num); }); };
         o.querySelector("#cl2").onclick = function(){ copy(num); };
-        o.querySelector("#cl3").dataset.direct = "1";
+        if (o.querySelector("#cl3")) o.querySelector("#cl3").dataset.direct = "1";
       });
   }
   document.addEventListener("click", function(ev){
