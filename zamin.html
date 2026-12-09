@@ -618,6 +618,15 @@
   header .hb{background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.10))!important;border:1px solid rgba(255,255,255,.45)!important;
     box-shadow:inset 1px 1px 0 rgba(255,255,255,.6),0 6px 14px -8px rgba(0,0,0,.35)!important;-webkit-backdrop-filter:blur(10px) saturate(200%);backdrop-filter:blur(10px) saturate(200%);border-radius:50%!important}
   html.web header{background:linear-gradient(170deg,rgba(2,57,138,.78),rgba(11,71,168,.62) 60%,rgba(59,130,246,.55))!important}
+  /* kompyuter: pastki tugmalar bitta ixcham qatorda — [☰ Menyu va sozlamalar] [👻] */
+  @media (min-width:1000px){
+    html.web header #mb,html.web header #pvb{bottom:16px;height:40px;border-radius:12px!important;display:flex;align-items:center;justify-content:center}
+    html.web header #mb{left:16px;right:64px;gap:6px;font-size:15px}
+    html.web header #mb::after{font-size:13px;font-weight:700;letter-spacing:.1px}
+    html.web header #pvb{position:absolute;left:auto;right:16px;width:40px;margin:0;padding:0;font-size:17px}
+    html.web header #mb:hover{scale:1.02}
+    html.web header:has(#pvb[style*="none"]) #mb{right:16px}
+  }
   /* yon menyu (☰): suzib turuvchi shisha panel */
   .dr{background:rgba(8,18,38,.22)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
   .dr>div{top:10px!important;bottom:10px!important;left:10px!important;border-radius:30px!important;background:var(--lg-bg),rgba(238,243,251,.62)!important;
