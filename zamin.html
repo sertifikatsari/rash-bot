@@ -389,6 +389,8 @@
     .mi:hover{translate:4px 0;scale:1.01}
     nav#tb button:hover{translate:0 -2px;scale:1.06}html.web nav#tb button:hover{translate:4px 0;scale:1.02}
     .hb:hover{scale:1.1}
+  @keyframes rfsp{to{transform:rotate(360deg)}}
+  .hb.rot .pi,.hb.rot{animation:rfsp .7s linear}
     .k:hover,.card[data-l]:hover,.card[data-g]:hover,.nwc:hover,.wg>div:hover{translate:0 -4px;scale:1.015;box-shadow:0 22px 40px -22px rgba(11,40,100,.55)}
     .joy:hover,.tcx:hover,.crs:hover,.rvc:hover,.tmore:hover{translate:0 -6px;scale:1.025;box-shadow:0 26px 44px -22px rgba(11,40,100,.55)}
     .ct:hover{translate:0 -4px;scale:1.06;filter:brightness(1.08)}
@@ -618,15 +620,6 @@
   header .hb{background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.10))!important;border:1px solid rgba(255,255,255,.45)!important;
     box-shadow:inset 1px 1px 0 rgba(255,255,255,.6),0 6px 14px -8px rgba(0,0,0,.35)!important;-webkit-backdrop-filter:blur(10px) saturate(200%);backdrop-filter:blur(10px) saturate(200%);border-radius:50%!important}
   html.web header{background:linear-gradient(170deg,rgba(2,57,138,.78),rgba(11,71,168,.62) 60%,rgba(59,130,246,.55))!important}
-  /* kompyuter: pastki tugmalar bitta ixcham qatorda — [☰ Menyu va sozlamalar] [👻] */
-  @media (min-width:1000px){
-    html.web header #mb,html.web header #pvb{bottom:16px;height:40px;border-radius:12px!important;display:flex;align-items:center;justify-content:center}
-    html.web header #mb{left:16px;right:64px;gap:6px;font-size:15px}
-    html.web header #mb::after{font-size:13px;font-weight:700;letter-spacing:.1px}
-    html.web header #pvb{position:absolute;left:auto;right:16px;width:40px;margin:0;padding:0;font-size:17px}
-    html.web header #mb:hover{scale:1.02}
-    html.web header:has(#pvb[style*="none"]) #mb{right:16px}
-  }
   /* yon menyu (☰): suzib turuvchi shisha panel */
   .dr{background:rgba(8,18,38,.22)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
   .dr>div{top:10px!important;bottom:10px!important;left:10px!important;border-radius:30px!important;background:var(--lg-bg),rgba(238,243,251,.62)!important;
@@ -714,7 +707,7 @@
 </head>
 <body>
 <div id="bgfx"></div>
-<header><button class="hb" id="back">‹</button><img src="zamin_logo.png" alt=""><div class="tt"><b>ZAMIN education</b><small id="hsub">O‘quv markazi</small></div><button class="hb" id="pvb" style="display:none" title="Summalarni ko‘rsatish">👻</button><button class="hb" id="mb">☰</button></header>
+<header><button class="hb" id="back">‹</button><img src="zamin_logo.png" alt=""><div class="tt"><b>ZAMIN education</b><small id="hsub">O‘quv markazi</small></div><button class="hb" id="rfb" title="Yangilash">🔄</button><button class="hb" id="pvb" style="display:none" title="Summalarni ko‘rsatish">👻</button><button class="hb" id="mb">☰</button></header>
 <main id="app"><div class="empty"><div>⏳</div>Yuklanmoqda…</div></main>
 <nav id="tb"></nav>
 <div class="dr" id="dr"><div id="drm"></div></div>
@@ -1924,6 +1917,7 @@
   function go(fn){ STACK.push(fn); fn(); backBtn(); }
   function back(){ STACK.pop(); var f = STACK[STACK.length - 1]; if (f) f(); else tab(TAB); backBtn(); }
   setTimeout(function(){ var b = $("pvb"); if (b) b.onclick = function(){ pvSet(!PV); }; }, 0);
+  setTimeout(function(){ var b = $("rfb"); if (!b) return; b.onclick = function(){ hap("light"); b.classList.remove("rot"); void b.offsetWidth; b.classList.add("rot"); setTimeout(function(){ b.classList.remove("rot"); }, 750); if (DEMO) return toast("👀 Namuna rejimi"); toast("🔄 Yangilanmoqda…"); reload(); }; }, 0);
   function backBtn(){ var b = STACK.length > 1; $("back").classList.toggle("on", b); sheetSync(); }
   $("back").onclick = back; try{ tg.BackButton.onClick(function(){ var sh = document.querySelectorAll(".sheet"); if (sh.length){ sh[sh.length - 1].remove(); sheetSync(); return; } back(); }); }catch(e){}
   function sheetSync(){ var n = document.querySelectorAll(".sheet").length; try{ if (n || STACK.length > 1) tg.BackButton.show(); else tg.BackButton.hide(); }catch(e){} }
@@ -2396,12 +2390,12 @@
       '<label>Summa (so‘m)</label><input id="pa" inputmode="numeric" placeholder="' + money(g0.due) + '"><div class="chips" style="margin-top:8px"><button class="chip" id="pfull">To‘liq: ' + money(g0.due) + '</button>' + (g0.debt ? '<button class="chip" id="pdebt">Butun qarz: ' + money(g0.debt) + '</button>' : "") + '</div>' +
       '<label>To‘lov turi</label><div class="chips" id="pt">' + [["naqd", "💵 Naqd"], ["karta", "💳 Karta"], ["click", "Click"], ["payme", "Payme"], ["bank", "🏦 Bank"]].map(function(x, i){ return '<button class="chip' + (i ? "" : " on") + '" data-m="' + x[0] + '">' + x[1] + '</button>'; }).join("") + '</div>' +
       '<label>📅 To‘lov qilingan sana</label><input type="date" id="pdt" value="' + ME.today + '" max="' + ME.today + '"><div class="sub" style="margin:4px 0 0;font-size:12px">O‘quvchi qaysi kuni to‘lagan bo‘lsa, shu kunni tanlang (standart — bugun).</div>' +
-      '<label>Izoh</label><input id="pn" maxlength="120" placeholder="ixtiyoriy"><button class="btn ok" id="ps">✓ Qabul qilish va chek yuborish</button>', function(o, c){
+      '<label>Izoh</label><input id="pn" maxlength="120" placeholder="ixtiyoriy"><label style="margin-top:10px"><input type="checkbox" id="psil">🔕 Chek yubormasdan (oldin to‘langan pulni faqat yozib qo‘yish)</label><button class="btn ok" id="ps">✓ Qabul qilish</button>', function(o, c){
         o.querySelector("#pfull").onclick = function(){ o.querySelector("#pa").value = g0.due; };
         if (o.querySelector("#pdebt")) o.querySelector("#pdebt").onclick = function(){ o.querySelector("#pa").value = g0.debt; };
         Array.prototype.forEach.call(o.querySelectorAll("[data-m]"), function(b){ b.onclick = function(){ Array.prototype.forEach.call(o.querySelectorAll("[data-m]"), function(x){ x.classList.toggle("on", x === b); }); }; });
         o.querySelector("#pg").onchange = function(){ var gg = gs.filter(function(x){ return x.gid === +o.querySelector("#pg").value; })[0]; c(); payForm(s, gg); };
-        o.querySelector("#ps").onclick = function(){ var m = o.querySelector("[data-m].on"); act({a: "pay_add", uid: s.uid, gid: +o.querySelector("#pg").value, ym: o.querySelector("#pm").value, date: o.querySelector("#pdt").value, amount: o.querySelector("#pa").value, method: m ? m.dataset.m : "naqd", note: o.querySelector("#pn").value}, function(){ c(); if (TAB === "fin" && STACK.length === 1) vFin(); else vStudent(s.uid); }); };
+        o.querySelector("#ps").onclick = function(){ var m = o.querySelector("[data-m].on"); act({a: "pay_add", uid: s.uid, gid: +o.querySelector("#pg").value, ym: o.querySelector("#pm").value, date: o.querySelector("#pdt").value, amount: o.querySelector("#pa").value, method: m ? m.dataset.m : "naqd", note: o.querySelector("#pn").value, silent: o.querySelector("#psil").checked ? 1 : 0}, function(){ c(); if (TAB === "fin" && STACK.length === 1) vFin(); else vStudent(s.uid); }); };
       });
   }
   var FYM = "", FT = "pays";
@@ -2457,6 +2451,8 @@
       '<label>Karta egasi</label><input id="t2" value="' + esc(st.owner) + '" placeholder="Familiya I."><label>Boshqa to‘lov yo‘llari</label><textarea id="t3" placeholder="Click / Payme: ... · Naqd: ma’muriyatda, 9:00–18:00">' + esc(st.payinfo) + '</textarea>' +
       '<label>Markaz telefoni</label><input id="t4" value="' + esc(st.phone) + '" placeholder="+998 70 061 60 00"><label>Manzil</label><input id="t5" value="' + esc(st.addr) + '">' +
       '<label>🧮 Oy o‘rtasida qo‘shilganlar</label><div class="chips"><button class="chip' + (st.prorate !== "0" ? " on" : "") + '" data-pv="1">Qolgan darslar bo‘yicha</button><button class="chip' + (st.prorate === "0" ? " on" : "") + '" data-pv="0">Har doim to‘liq oy</button></div><div class="sub" style="margin:4px 0 0;font-size:12px">Guruh jadvalidan oydagi darslar soni hisoblanadi: 13 ta darsdan 8 tasi qolgan bo‘lsa, oylik summaning 8/13 qismi. Keyingi oydan to‘liq.</div>' +
+      '<div class="card" style="margin-top:8px"><b>📌 Hozirgi o‘quvchilar — shu oy to‘liq</b><div class="sub" style="margin:4px 0 8px;font-size:12px">Botga yangi kiritilgan, lekin oyning 1-sanasidan beri o‘qiyotgan o‘quvchilar kunlarga bo‘linmasdan o‘z oylik summasini (300 000, 400 000 va h.k.) to‘laydi. Shundan KEYIN qo‘shilganlar esa qolgan darslar bo‘yicha hisoblanadi.</div>' +
+      '<div id="prcs" class="sub" style="margin:0 0 8px"></div><button class="btn gh" id="prcb"></button></div>' +
       '<label><input type="checkbox" id="prsw"' + (st.payrem !== "0" ? " checked" : "") + '>🔔 Oylik to‘lov eslatmalari</label>' +
       '<div class="card prs">' + [["🗓", "Oy tugashidan 3 kun oldin", "Yengil: «Yangi oy yaqinlashdi, to‘lovni unutmang»", "g"], ["💳", "1-sana", "«Yangi oy boshlandi — to‘lov vaqti keldi, 5-sanagacha to‘lang»", "g"], ["🔔", "5-sana", "To‘lamaganlarga: «To‘lov hali qabul qilinmadi»", "w"], ["⚠️", "10-sana", "Jiddiy: «Muddat o‘tdi, 3 kun ichida to‘lang» + sizga ro‘yxat", "r"], ["❗", "15-sana", "Oxirgi ogohlantirish + sizga ro‘yxat", "r"]].map(function(x){ return '<div class="prr ' + x[3] + '"><b>' + x[0] + '</b><div><div class="nm">' + x[1] + '</div><div class="ds">' + x[2] + '</div></div></div>'; }).join("") + '<p class="sub" style="margin:8px 0 0">Soat 10:00 da yuboriladi. To‘lagan o‘quvchiga eslatma bormaydi. Xabarda karta raqami va summa ko‘rsatiladi.</p></div>' +
       '<button class="btn" id="tsv">Saqlash</button><button class="btn gh" id="tpin">🔐 Ilova qulfi (PIN / chizma)</button><button class="btn gh" id="tadm">👤 Administratorlar</button><button class="btn gh" id="tcen">🏫 Markaz anketasi</button><button class="btn gh" id="tsms">📱 SMS xabarlar</button>', function(o, c){
@@ -2466,6 +2462,12 @@
         o.querySelector("#tcen").onclick = function(){ c(); if (DEMO) return centerForm(demo("center").sets); call("center", {}).then(function(d){ centerForm(d.sets || {}); }); };
         var PR = st.payrem === "0" ? "0" : "1", PV = st.prorate === "0" ? "0" : "1";
         Array.prototype.forEach.call(o.querySelectorAll("[data-pv]"), function(b){ b.onclick = function(){ PV = b.dataset.pv; Array.prototype.forEach.call(o.querySelectorAll("[data-pv]"), function(x){ x.classList.toggle("on", x === b); }); }; });
+        var CUT = st.prcut || "";
+        function cutShow(){ var b = o.querySelector("#prcb"), t = o.querySelector("#prcs");
+          if (CUT) { var dt = new Date(+CUT * 1000); t.innerHTML = '✅ Yoqilgan: <b>' + ("0" + dt.getDate()).slice(-2) + '.' + ("0" + (dt.getMonth() + 1)).slice(-2) + '.' + dt.getFullYear() + '</b> gacha qo‘shilganlar to‘liq oy to‘laydi'; b.textContent = "O‘chirish"; }
+          else { t.textContent = "Hozircha o‘chiq"; b.textContent = "📌 Hozirgi o‘quvchilarni to‘liq oyga o‘tkazish"; } }
+        cutShow();
+        o.querySelector("#prcb").onclick = function(){ act({a: "pr_cut", on: CUT ? 0 : 1}, function(r){ CUT = (r && r.prcut) || ""; st.prcut = CUT; ME.sets = Object.assign(ME.sets || {}, {prcut: CUT}); cutShow(); }); };
         o.querySelector("#prsw").onchange = function(){ PR = this.checked ? "1" : "0"; hap("light"); };
         o.querySelector("#tsv").onclick = function(){ var v = {card: o.querySelector("#t1").value, owner: o.querySelector("#t2").value, payinfo: o.querySelector("#t3").value, phone: o.querySelector("#t4").value, addr: o.querySelector("#t5").value};
           v.payrem = PR; v.prorate = PV; act({a: "set_save", card: v.card, owner: v.owner, payinfo: v.payinfo, phone: v.phone, addr: v.addr, payrem: PR, prorate: PV}, function(){ ME.sets = Object.assign(ME.sets || {}, v); c(); }); }; });
