@@ -741,6 +741,10 @@
   /* ☰ menyu o‘ng tomondan ochiladi */
   .dr>div{left:auto!important;right:10px!important;animation:slr .24s var(--ez)}
   @keyframes slr{from{transform:translateX(34px);opacity:.4}}
+
+  /* iPhone: o‘rnatilgan ilovada tepadagi soat/antenna/zaryad ostiga kirib ketmasin (xavfsiz hudud) */
+  html:not(.web) header{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+  .dr>div{top:calc(10px + env(safe-area-inset-top,0px))!important}
 </style>
 </head>
 <body>
