@@ -1,0 +1,17 @@
+{
+  "name": "ZAMIN education",
+  "short_name": "ZAMIN",
+  "description": "ZAMIN education o‘quv markazi: o‘quvchilar, davomat, to‘lovlar",
+  "lang": "uz",
+  "start_url": "zamin.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F6FD",
+  "theme_color": "#02398A",
+  "icons": [
+    {"src": "zamin_192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "zamin_512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "zamin_maskable_512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

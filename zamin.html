@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>ZAMIN education</title>
+<script>try{var n=navigator,m=n.deviceMemory,c=n.hardwareConcurrency,q=/lite=0/.test(location.search);if(!q&&(/lite=1/.test(location.search)||(m&&m<=4)||(c&&c<=4)||(/Android/i.test(n.userAgent)&&c&&c<=6)))document.documentElement.classList.add("lite")}catch(e){}</script>
+<link rel="manifest" href="manifest-zamin.webmanifest">
+<meta name="theme-color" content="#02398A">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ZAMIN"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="zamin_apple_180.png">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -116,7 +121,7 @@
   .prr.g>b{background:rgba(34,197,94,.14)}.prr.w>b{background:rgba(245,158,11,.16)}.prr.r>b{background:rgba(239,68,68,.14)}.prr .nm{font-weight:800;font-size:13.5px}.prr .ds{font-size:12px;color:var(--mut)}
   #pinx{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#0A1E46,#02398A 55%,#0B47A8);color:#fff;animation:fin .35s ease}
   #pinx.ok{animation:fout .42s ease forwards}@keyframes fin{from{opacity:0}}@keyframes fout{to{opacity:0;transform:scale(1.06)}}
-  #pinx::before{content:"";position:absolute;inset:-20%;background:radial-gradient(35% 30% at 20% 15%,rgba(59,130,246,.5),transparent 70%),radial-gradient(30% 28% at 85% 80%,rgba(14,165,233,.35),transparent 70%);filter:blur(30px);animation:drift 20s ease-in-out infinite alternate}
+  #pinx::before{content:"";position:absolute;inset:-20%;background:radial-gradient(35% 30% at 20% 15%,rgba(59,130,246,.5),transparent 70%),radial-gradient(30% 28% at 85% 80%,rgba(14,165,233,.35),transparent 70%);filter:blur(30px)}
   .pinb{position:relative;width:100%;max-width:340px;padding:24px;text-align:center}.pinl{width:74px;height:74px;border-radius:22px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);margin-bottom:16px}
   .pint{font-size:21px;font-weight:800;letter-spacing:-.02em}.pins{font-size:13px;opacity:.75;margin:6px 0 22px;min-height:34px}
   .pind{display:flex;gap:18px;justify-content:center;margin-bottom:10px}.pind i{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.7);transition:all .2s var(--spr)}.pind i.on{background:#fff;transform:scale(1.15);border-color:#fff}
@@ -317,6 +322,7 @@
   .bai2{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex:none}.bai2 svg{width:24px;height:24px}
   .crli{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none;background:linear-gradient(135deg,var(--a),var(--b));color:#fff}
   .gfan{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;padding:1px 8px;border-radius:99px;margin:0;white-space:nowrap;color:hsl(var(--fh),55%,32%);background:hsla(var(--fh),75%,55%,.16);border:1px solid hsla(var(--fh),60%,50%,.28)}html[data-th=dark] .gfan{color:hsl(var(--fh),80%,78%);background:hsla(var(--fh),70%,55%,.20)}
+  html.web .crst,html.web .nwt,html.web .chips,html.web .gflt,html.web .gxs{cursor:grab}
   .gflt{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;margin:0 -2px;scrollbar-width:none}.gflt::-webkit-scrollbar{display:none}.gflt .chip{flex:none;white-space:nowrap}
   .gtch{font-size:13px;font-weight:700;color:var(--p);margin:2px 0 1px;display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px}html[data-th=dark] .gtch{color:#A9C8FF}
   .kp + .chips,.k + .chips{margin-top:14px!important}
@@ -506,16 +512,15 @@
   .vbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:shn 3.5s ease-in-out infinite}
   .prc{background:linear-gradient(135deg,rgba(34,197,94,.10),rgba(59,130,246,.08))!important;font-size:13.5px}
   /* ================= LIQUID GLASS ================= */
-  :root{--glass:rgba(255,255,255,.56);--glass2:rgba(255,255,255,.34);--gb:rgba(255,255,255,.78);--blur:saturate(180%) blur(24px);--ez:cubic-bezier(.22,1,.36,1);--spr:cubic-bezier(.34,1.56,.64,1)}
+  :root{--glass:rgba(255,255,255,.56);--glass2:rgba(255,255,255,.34);--gb:rgba(255,255,255,.78);--blur:saturate(150%) blur(12px);--ez:cubic-bezier(.22,1,.36,1);--spr:cubic-bezier(.34,1.56,.64,1)}
   html[data-th=dark]{--glass:rgba(20,34,66,.52);--glass2:rgba(20,34,66,.32);--gb:rgba(255,255,255,.10)}
   body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
        text-rendering:optimizeLegibility;letter-spacing:-.011em;background:#E8EFFB}
   html[data-th=dark] body{background:#060E20}
   h2{letter-spacing:-.025em;font-weight:800}.k b,.mn{font-feature-settings:"tnum"}
-  #bgfx{position:fixed;inset:-25%;z-index:-1;pointer-events:none;filter:blur(46px);opacity:.95;
+  #bgfx{position:fixed;inset:-25%;z-index:-1;pointer-events:none;opacity:.95;
         background:radial-gradient(38% 30% at 18% 12%,rgba(59,130,246,.55),transparent 70%),radial-gradient(32% 28% at 86% 22%,rgba(14,165,233,.40),transparent 70%),
-                   radial-gradient(36% 30% at 70% 78%,rgba(99,102,241,.38),transparent 70%),radial-gradient(30% 26% at 12% 84%,rgba(2,57,138,.30),transparent 70%);
-        animation:drift 26s ease-in-out infinite alternate}
+                   radial-gradient(36% 30% at 70% 78%,rgba(99,102,241,.38),transparent 70%),radial-gradient(30% 26% at 12% 84%,rgba(2,57,138,.30),transparent 70%)}
   html[data-th=dark] #bgfx{opacity:.55}
   @keyframes drift{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(-3%,2%,0) rotate(6deg)}100%{transform:translate3d(3%,-2%,0) rotate(-5deg)}}
   .card,.k,.qa button,.chip,.sheet>div,.dr>div,input,select,textarea,.exq{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--gb);
@@ -554,7 +559,7 @@
   .anim .li,.anim .kp>*,.anim .qa>*{animation:rise .5s var(--ez) both}
   .anim .li:nth-child(2),.anim .kp>*:nth-child(2),.anim .qa>*:nth-child(2){animation-delay:.05s}.anim .li:nth-child(3),.anim .kp>*:nth-child(3),.anim .qa>*:nth-child(3){animation-delay:.1s}
   .anim .li:nth-child(4),.anim .kp>*:nth-child(4),.anim .qa>*:nth-child(4){animation-delay:.15s}.anim .li:nth-child(n+5),.anim .kp>*:nth-child(n+5),.anim .qa>*:nth-child(n+5){animation-delay:.2s}
-  @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+  @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
   .sheet{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);background:rgba(8,18,38,.35)}
   .sheet>div{border-radius:30px 30px 0 0;animation:sup .5s var(--spr)}@keyframes sup{from{transform:translateY(60%);opacity:.3}}
   #toast{background:rgba(10,30,70,.78);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid rgba(255,255,255,.18);border-radius:18px;transition:.45s var(--spr)}
@@ -715,6 +720,12 @@
 .pcn{border-color:rgba(245,158,11,.45);background:var(--wrb)}.pcs{display:flex;flex-direction:column;gap:9px}.pst{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.4}
 .pst b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
 .pcs ~ .two a.btn,.sheet .two a.btn{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;text-align:center;line-height:1.2;margin:0}
+
+  /* Kuchsiz telefonlar uchun yengil rejim: oynasimon xiralik (blur) o‘chadi, fon quyuqroq — telefon qizimaydi */
+  html.lite *,html.lite *::before,html.lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html.lite{--glass:rgba(255,255,255,.9);--glass2:rgba(255,255,255,.7);--gb:rgba(255,255,255,.9);--blur:none}
+  html.lite[data-th=dark]{--glass:rgba(20,34,66,.94);--glass2:rgba(20,34,66,.8);--gb:rgba(255,255,255,.10)}
+  html.lite #bgfx{display:none}
 </style>
 </head>
 <body>
@@ -1868,6 +1879,40 @@
   }
   function lockNow(){ if (!PT || document.getElementById("pinx")) return; PT = ""; try{ sessionStorage.removeItem("zm_pt"); }catch(e){} pinScreen("need", function(){}, LOCK.kind); }
   ["pointerdown", "keydown", "scroll", "touchstart"].forEach(function(ev){ document.addEventListener(ev, function(){ LOCK.last = Date.now(); }, {passive: true, capture: true}); });
+  // Surib o‘tish: (1) ekranni chapga/o‘ngga surib bo‘limlarni almashtirish; (2) kompyuterda sichqoncha bilan sudrab yon ro‘yxatlarni (kurslar, yangiliklar, tugmalar qatori) aylantirish
+  (function(){
+    function hscroller(el){ while (el && el !== document.body && el.nodeType === 1){ if (el.scrollWidth > el.clientWidth + 4){ var ox = getComputedStyle(el).overflowX; if (ox === "auto" || ox === "scroll") return el; } el = el.parentElement; } return null; }
+    var sx = 0, sy = 0, st = 0, ok = false;
+    document.addEventListener("touchstart", function(e){
+      ok = false; if (e.touches.length !== 1) return; var t = e.target;
+      if (document.querySelector(".sheet, #pinx, .lbx, .galx") || !tb || tb.querySelectorAll("button").length < 2 || STACK.length > 1) return;
+      if (t.closest && t.closest("input,textarea,select,canvas,[data-noswipe]")) return;
+      if (hscroller(t)) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); ok = true;
+    }, {passive: true});
+    document.addEventListener("touchend", function(e){
+      if (!ok) return; ok = false; var c = e.changedTouches[0], dx = c.clientX - sx, dy = c.clientY - sy;
+      if (Date.now() - st > 800 || Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+      var bs = Array.prototype.slice.call(tb.querySelectorAll("button")), i = -1;
+      bs.forEach(function(b, j){ if (b.classList.contains("on")) i = j; });
+      var n = i + (dx < 0 ? 1 : -1); if (i < 0 || n < 0 || n >= bs.length) return;
+      hap(); bs[n].click();
+    }, {passive: true});
+    var drag = null, moved = false, lastDrag = 0;
+    document.addEventListener("mousedown", function(e){
+      if (e.button !== 0 || (e.target.closest && e.target.closest("input,textarea,select"))) return;
+      var s = hscroller(e.target); if (!s) return; drag = {s: s, x: e.clientX, l: s.scrollLeft}; moved = false;
+    });
+    document.addEventListener("mousemove", function(e){
+      if (!drag) return; var dx = e.clientX - drag.x;
+      if (!moved && Math.abs(dx) > 5){ moved = true; drag.s.style.scrollSnapType = "none"; drag.s.style.cursor = "grabbing"; drag.s.style.userSelect = "none"; }
+      if (moved){ drag.s.scrollLeft = drag.l - dx; e.preventDefault(); }
+    });
+    function dend(){ if (!drag) return; var s = drag.s; if (moved){ lastDrag = Date.now(); setTimeout(function(){ s.style.scrollSnapType = ""; s.style.cursor = ""; s.style.userSelect = ""; }, 30); } drag = null; moved = false; }
+    document.addEventListener("mouseup", dend); document.addEventListener("mouseleave", dend);
+    document.addEventListener("click", function(e){ if (Date.now() - lastDrag < 250){ e.stopPropagation(); e.preventDefault(); } }, true);
+    document.addEventListener("dragstart", function(e){ if (hscroller(e.target)) e.preventDefault(); });
+  })();
   setInterval(function(){ if (LOCK.after > 0 && PT && Date.now() - LOCK.last > LOCK.after * 1000) lockNow(); }, 3000);
   function lockSheet(){
     var lk = (ME && ME.lock) || null, adm = ROLE === "admin" || (ME.roles || []).indexOf("admin") >= 0, K = lk ? lk.kind : "pin", A = lk ? lk.after : 0;
@@ -1998,13 +2043,27 @@
   function tab(t){ TAB = t; STACK = []; Array.prototype.forEach.call(tb.querySelectorAll("button"), function(b){ b.classList.toggle("on", b.dataset.t === t); }); moveInd();
     var f = {dash: vDash, groups: vGroups, students: vStudents, fin: vFin, more: vMore, teachers: vTeachers, today: vToday, msg: function(){ vMsg(); }, home: vHome, att: vAtt, pay: vPay, prof: vProf, center: function(){ vCenter(); }, courses: vCourses, gjob: vGJob, anketa: vAnketa, mysup: vMySup}[t];
     if (f) go(f); }
+  /* --- ilova qilib o‘rnatish (PWA) --- */
+  var PWA_EV = null, PWA_ON = false;
+  try{ PWA_ON = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; }catch(e){}
+  window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); PWA_EV = e; });
+  window.addEventListener("appinstalled", function(){ PWA_EV = null; PWA_ON = true; toast("✅ Ilova o‘rnatildi"); });
+  function pwaInstall(){
+    if (PWA_EV){ PWA_EV.prompt(); PWA_EV.userChoice.then(function(){ PWA_EV = null; }); return; }
+    var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    sheet('<h2>📲 Ilova qilib o‘rnatish</h2><p class="sub" style="line-height:1.6">' + (ios
+      ? 'Safari’da pastdagi <b>Ulashish</b> (⬆️) tugmasini bosing → <b>«Bosh ekranga qo‘shish»</b>.'
+      : 'Brauzer menyusini (<b>⋮</b>) oching → <b>«Ilovani o‘rnatish»</b> yoki <b>«Bosh ekranga qo‘shish»</b>ni tanlang. Kompyuterda Chrome/Edge manzil satri o‘ng tomonida ham o‘rnatish belgisi chiqadi.') +
+      '</p><p class="sub" style="font-size:12.5px">O‘rnatilgach ilova o‘z belgisi bilan, to‘liq ekranda ochiladi.</p>', function(o, c){});
+  }
+  if ("serviceWorker" in navigator && location.protocol === "https:" && !INIT) { try{ navigator.serviceWorker.register("sw-zamin.js"); }catch(e){} }
   /* --- menyu (☰) --- */
   $("mb").onclick = function(){
     var d = $("dr"), r = (ME && ME.roles) || [], h = '<div class="row" style="margin-bottom:14px"><img src="zamin_logo.png" style="width:52px;height:52px"><div><b>' + esc(ME && ME.name || "") + '</b><div class="sub drs">ZAMIN education</div></div></div>';
     if (r.length > 1) h += '<div class="sub" style="margin:6px 4px">Rolni almashtirish</div>' + r.map(function(x){ return '<button class="mi' + (x === ROLE ? " on" : "") + '" data-r="' + x + '"><span>' + {admin: "🛠", teacher: "👨‍🏫", support: "🧑‍🏫", guest: "👋", student: "🎓", parent: "👨‍👩‍👦"}[x] + '</span>' + {admin: "Administrator", teacher: "Ustoz", student: "O‘quvchi", parent: "Ota-ona", support: "Yordamchi ustoz", guest: "Mehmon"}[x] + '</button>'; }).join("");
     h += '<div class="sub" style="margin:14px 4px 6px">Sozlamalar</div>' + (!r.length || ROLE === "guest" || r.some(function(x){ return x !== "admin"; }) ? '<button class="mi notr nolang" id="mlg"><span>🌐</span>Til · Язык <small style="color:var(--mut)">' + (LNAMES[LANG || "uz"] || "").replace(/^\S+\s/, "") + '</small></button>' : '') + ((r.indexOf("teacher") >= 0 || r.indexOf("applicant") >= 0) ? '<button class="mi" id="mpf"><span>📋</span>Mening anketam</button>' : '') + ((r.indexOf("admin") >= 0 || r.indexOf("teacher") >= 0) ? '<button class="mi" id="mlk"><span>🔐</span>Ilova qulfi' + (ME.lock ? ' <small style="color:var(--ok)">· yoqilgan</small>' : '') + '</button>' : '') + '<button class="mi" id="mth"><span>' + (theme() === "dark" ? "☀️" : "🌙") + '</span>' + (theme() === "dark" ? "Kunduzgi rejim" : "Tungi rejim") + '</button>' +
          (CA ? '<button class="mi" id="mca"><span>💬</span>Ma’muriyat bilan bog‘lanish</button>' : "") +
-         (WEB ? '<div class="sub" style="margin:14px 4px 6px">Kompyuter</div><button class="mi" id="mwo"><span>🚪</span>Chiqish (shu kompyuterdan)</button><button class="mi" id="mwa"><span>🧹</span>Barcha kompyuterlardan chiqish</button>'
+         (WEB ? '<div class="sub" style="margin:14px 4px 6px">Kompyuter</div>' + (PWA_ON ? '' : '<button class="mi" id="mpw"><span>📲</span>Ilova qilib o‘rnatish</button>') + '<button class="mi" id="mwo"><span>🚪</span>Chiqish (shu kompyuterdan)</button><button class="mi" id="mwa"><span>🧹</span>Barcha kompyuterlardan chiqish</button>'
               : (r.indexOf("admin") >= 0 || r.indexOf("teacher") >= 0) ? '<button class="mi" id="mweb"><span>🖥</span>Kompyuterda ochish</button>' : '') +
          '<button class="mi" id="mcl"><span>✕</span>Yopish</button>';
     $("drm").innerHTML = h; d.classList.add("on");
@@ -2017,6 +2076,7 @@
     if ($("mca")) $("mca").onclick = function(){ openLink(CA); };
     if ($("mae")) $("mae").onclick = function(){ try{ localStorage.setItem("zm_ae", AE_ON ? "0" : "1"); }catch(e){} location.reload(); };
     if ($("mweb")) $("mweb").onclick = function(){ d.classList.remove("on"); webLinkSheet(); };
+    if ($("mpw")) $("mpw").onclick = function(){ d.classList.remove("on"); pwaInstall(); };
     if ($("mwo")) $("mwo").onclick = function(){ d.classList.remove("on"); confirmBox("Shu kompyuterdan chiqasizmi?", "Qayta kirish uchun botdan yangi havola olasiz.", "Chiqish", function(){ webOut(false); }); };
     if ($("mwa")) $("mwa").onclick = function(){ d.classList.remove("on"); confirmBox("Barcha kompyuterlardan chiqilsinmi?", "Siz kirgan barcha brauzerlar yopiladi (shu kompyuter ham).", "Chiqish", function(){ webOut(true); }); };
     $("mcl").onclick = function(){ d.classList.remove("on"); };
