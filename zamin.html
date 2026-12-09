@@ -121,15 +121,15 @@
   .prr.g>b{background:rgba(34,197,94,.14)}.prr.w>b{background:rgba(245,158,11,.16)}.prr.r>b{background:rgba(239,68,68,.14)}.prr .nm{font-weight:800;font-size:13.5px}.prr .ds{font-size:12px;color:var(--mut)}
   #pinx{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#0A1E46,#02398A 55%,#0B47A8);color:#fff;animation:fin .35s ease}
   #pinx.ok{animation:fout .42s ease forwards}@keyframes fin{from{opacity:0}}@keyframes fout{to{opacity:0;transform:scale(1.06)}}
-  #pinx::before{content:"";position:absolute;inset:-20%;background:radial-gradient(35% 30% at 20% 15%,rgba(59,130,246,.5),transparent 70%),radial-gradient(30% 28% at 85% 80%,rgba(14,165,233,.35),transparent 70%);filter:blur(30px)}
+  #pinx::before{content:"";position:absolute;inset:-20%;background:radial-gradient(35% 30% at 20% 15%,rgba(59,130,246,.5),transparent 70%),radial-gradient(30% 28% at 85% 80%,rgba(14,165,233,.35),transparent 70%);}
   .pinb{position:relative;width:100%;max-width:340px;padding:24px;text-align:center}.pinl{width:74px;height:74px;border-radius:22px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);margin-bottom:16px}
   .pint{font-size:21px;font-weight:800;letter-spacing:-.02em}.pins{font-size:13px;opacity:.75;margin:6px 0 22px;min-height:34px}
   .pind{display:flex;gap:18px;justify-content:center;margin-bottom:10px}.pind i{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.7);transition:all .2s var(--spr)}.pind i.on{background:#fff;transform:scale(1.15);border-color:#fff}
   .pind.sh{animation:shake .38s}@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
   .pine{min-height:20px;font-size:13px;color:#FCA5A5;font-weight:700;margin-bottom:14px}
   .pink{display:grid;grid-template-columns:repeat(3,76px);gap:16px 22px;justify-content:center}.pink button{width:76px;height:76px;border-radius:50%;font-size:30px;font-weight:500;color:#fff;
-    background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s,background .15s}
-  .pink button:active{transform:scale(.9);background:rgba(255,255,255,.34)}.pink button.del{background:transparent;border-color:transparent;box-shadow:none;font-size:26px}
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);transition:transform .08s,background .08s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+  .pink button.dn,.pink button:active{transform:scale(.9);background:rgba(255,255,255,.34)}.pink button.del{background:transparent;border-color:transparent;box-shadow:none;font-size:26px}
   .pinf{font-size:12px;opacity:.65;margin-top:22px}
   .stars{display:flex;gap:4px}.stars button{font-size:24px;padding:0 2px;background:none;border:0;filter:grayscale(1);opacity:.35;transition:transform .2s var(--spr)}.stars button.on{filter:none;opacity:1;transform:scale(1.1)}
   .rtr{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--gb)}.rtr span{font-size:13.5px;font-weight:600}
@@ -1875,8 +1875,16 @@
       req.then(function(r){ busy = 0; if (r.err) return err(r.err + (r.left ? " · " + r.left + " ta urinish qoldi" : "")); if (setup) toast(r.msg || "🔐 Qulf o‘rnatildi"); finish(r.pt, r.after); })
         .catch(function(){ busy = 0; err("Aloqa xatosi"); });
     };
-    Array.prototype.forEach.call(o.querySelectorAll("[data-n]"), function(b){ b.onclick = function(){ if (busy) return; var n = b.dataset.n; hap("light");
-      if (n === "⌫"){ val = val.slice(0, -1); return ui(); } if (val.length >= 4) return; val += n; ui(); if (val.length === 4) setTimeout(submit, 160); }; });
+    var press = function(n){ if (busy || !n) return; hap("light");
+      if (n === "⌫"){ val = val.slice(0, -1); return ui(); } if (val.length >= 4) return; val += n; ui(); if (val.length === 4) setTimeout(submit, 120); };
+    Array.prototype.forEach.call(o.querySelectorAll("[data-n]"), function(b){ b.style.touchAction = "manipulation";
+      b.addEventListener("pointerdown", function(ev){ ev.preventDefault(); b.classList.add("dn"); press(b.dataset.n); });
+      var up = function(){ b.classList.remove("dn"); }; b.addEventListener("pointerup", up); b.addEventListener("pointerleave", up); b.addEventListener("pointercancel", up);
+      b.addEventListener("click", function(ev){ ev.preventDefault(); }); });
+    if (kind !== "pat"){ var kd = function(ev){ if (!document.body.contains(o)){ document.removeEventListener("keydown", kd, true); return; }
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      var k = ev.key; if (/^[0-9]$/.test(k)) press(k); else if (k === "Backspace" || k === "Delete") press("⌫"); else return; ev.preventDefault(); ev.stopPropagation(); };
+      document.addEventListener("keydown", kd, true); }
     // chizma (pattern)
     var clearPat = function(){}, svgEl = o.querySelector("#pts");
     if (kind === "pat"){
