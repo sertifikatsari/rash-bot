@@ -2073,10 +2073,12 @@
   window.addEventListener("appinstalled", function(){ PWA_EV = null; PWA_ON = true; toast("✅ Ilova o‘rnatildi"); });
   function pwaInstall(){
     if (PWA_EV){ PWA_EV.prompt(); PWA_EV.userChoice.then(function(){ PWA_EV = null; }); return; }
-    var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent), dsk = !ios && !/Android/i.test(navigator.userAgent);
     sheet('<h2>📲 Ilova qilib o‘rnatish</h2><p class="sub" style="line-height:1.6">' + (ios
       ? 'Safari’da pastdagi <b>Ulashish</b> (⬆️) tugmasini bosing → <b>«Bosh ekranga qo‘shish»</b>.'
-      : 'Brauzer menyusini (<b>⋮</b>) oching → <b>«Ilovani o‘rnatish»</b> yoki <b>«Bosh ekranga qo‘shish»</b>ni tanlang. Kompyuterda Chrome/Edge manzil satri o‘ng tomonida ham o‘rnatish belgisi chiqadi.') +
+      : dsk
+      ? '1) Manzil satrining <b>o‘ng chetidagi o‘rnatish belgisi</b>ni (⊕ yoki 🖥) bosing.<br>2) Yoki Chrome menyusi (<b>⋮</b>) → <b>«Uzatish, saqlash va ulashish»</b> → <b>«Sahifani ilova sifatida o‘rnatish»</b>.<br>3) Bunday band yo‘q bo‘lsa, ilova <b>allaqachon o‘rnatilgan</b>: Windows qidiruvidan <b>«ZAMIN»</b> ni topib oching.'
+      : 'Brauzer menyusini (<b>⋮</b>) oching → <b>«Ilovani o‘rnatish»</b> yoki <b>«Bosh ekranga qo‘shish»</b>ni tanlang.') +
       '</p><p class="sub" style="font-size:12.5px">O‘rnatilgach ilova o‘z belgisi bilan, to‘liq ekranda ochiladi.</p>', function(o, c){});
   }
   if ("serviceWorker" in navigator && location.protocol === "https:" && !INIT) { try{ navigator.serviceWorker.register("sw-zamin.js"); }catch(e){} }
@@ -2521,7 +2523,7 @@
       var h = '<div class="row"><button class="btn sm gh" id="fp">‹</button><div class="sp" style="text-align:center"><h2 style="margin:0">💰 ' + ymName(d.ym) + '</h2></div><button class="btn sm gh" id="fn"' + (d.ym >= ME.ym ? " disabled" : "") + '>›</button></div>' +
         '<div class="kp" style="margin-top:12px"><div class="k hero"><small>Sof foyda</small><b class="mn">' + M(d.profit) + ' so‘m</b><i>Tushum ' + M(d.income) + ' − xarajat ' + M(d.exp) + ' − maosh ' + M(d.sal) + '</i></div>' +
         '<div class="k"><small>📥 Kassaga tushdi</small><b class="mn" style="font-size:18px">' + M(d.income) + '</b><i>Shu oy uchun: ' + M(d.for_month) + ' / ' + M(d.expected) + '</i></div>' +
-        '<div class="k"><small>⚠️ Umumiy qarz</small><b class="mn" style="font-size:18px;color:var(--bad)">' + money(d.debt) + '</b><i>' + d.debtors.length + ' ta qarzdor</i></div></div>' +
+        '<div class="k"><small>⚠️ Umumiy qarz</small><b class="mn" style="font-size:18px;color:var(--bad)">' + M(d.debt) + (PV && pvOn() ? '' : ' <span style="font-size:11px">so‘m</span>') + '</b><i>' + C(d.debtors.length) + ' ta qarzdor</i></div></div>' +
         '<div class="chips">' + [["pays", "🧾 To‘lovlar"], ["debt", "⚠️ Qarzdorlar"], ["exp", "📤 Xarajatlar"], ["sal", "👨‍🏫 Maoshlar"], ["sup", "🧑‍🏫 Yordamchilar"]].map(function(x){ return '<button class="chip' + (FT === x[0] ? " on" : "") + '" data-ft="' + x[0] + '">' + x[1] + '</button>'; }).join("") + '</div>';
       if (FT === "pays") h += '<button class="btn" id="fadd" style="margin:0 0 12px">＋ To‘lov qabul qilish</button><div class="card">' + (d.pays.length ? d.pays.map(function(p){ return '<div class="li" data-s="' + p.uid + '"><div class="av">💳</div><div class="sp"><div class="nm">' + esc(p.uname || p.uid) + '</div><div class="ds">' + esc(p.gname) + ' · ' + esc(p.method) + ' · ' + fdt(p.at) + '</div></div><b class="mn">' + money(p.amount) + '</b></div>'; }).join("") : '<div class="empty">Bu oy uchun to‘lov yo‘q</div>') + '</div>';
       if (FT === "debt") h += (d.debtors.length ? '<button class="btn" id="frem" style="margin:0 0 12px">🔔 Hammasiga eslatma yuborish</button>' : "") + '<div class="card">' + (d.debtors.length ? d.debtors.map(function(x){ return '<div class="li" data-s="' + x.uid + '"><div class="av">' + esc(ini(x.name)) + '</div><div class="sp"><div class="nm">' + esc(x.name) + '</div><div class="ds">' + esc(x.g) + (x.ph ? ' · <a class="tel" href="tel:' + esc(x.ph) + '">' + esc(x.ph) + '</a>' : "") + '</div></div>' + bd(x.debt) + '</div>'; }).join("") : '<div class="empty"><div>🎉</div>Qarzdor yo‘q</div>') + '</div>';
