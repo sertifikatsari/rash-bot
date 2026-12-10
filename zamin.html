@@ -811,14 +811,40 @@
   function openLink(u){ if (!u) return; if (/^tel:/.test(u)){ try{ return callSheet(decodeURIComponent(u.slice(4)), ""); }catch(e){ location.href = u; return; } } try{ if (/^https:\/\/t\.me\//.test(u) && tg.openTelegramLink) return tg.openTelegramLink(u); if (tg.openLink) return tg.openLink(u); }catch(e){} window.open(u, "_blank"); }
   function digits(x){ return String(x || "").replace(/\D/g, ""); }
   function okPhone(x){ var d = digits(x); if (d.length === 9) d = "998" + d; return d.length === 12 && d.indexOf("998") === 0 ? d : ""; }
-  function checkPerson(n, ph, pn, pph){
+  function checkPerson(n, ph, pn, pph, nf){
+    nf = nf || {};
     var w = String(n || "").trim().split(/\s+/).filter(Boolean);
     if (w.length < 2 || /\d/.test(n)) return "Familiya va ismni to‘liq yozing (masalan: Karimov Aziz)";
-    if (!okPhone(ph)) return "O‘quvchining telefon raqamini to‘g‘ri yozing (masalan 90 123 45 67)";
-    if (String(pn || "").trim().length < 3 || /\d/.test(pn)) return "Ota-onaning ismini yozing";
-    if (!okPhone(pph)) return "Ota-onaning telefon raqamini to‘g‘ri yozing";
-    if (okPhone(ph) === okPhone(pph)) return "Ota-onaning raqami o‘quvchinikidan farq qilishi kerak";
+    if (!nf.nophone && !okPhone(ph)) return "O‘quvchining telefon raqamini to‘g‘ri yozing (masalan 90 123 45 67) yoki «📵 O‘quvchida telefon yo‘q» ni belgilang";
+    if (String(pn || "").trim().length < 3 || /\d/.test(pn)) return "Ota-onaning (yoki vasiyning) ismini yozing";
+    if (!nf.nopp && !okPhone(pph)) return "Ota-onaning telefon raqamini to‘g‘ri yozing yoki «📵 Ota-onada telefon yo‘q» ni belgilang";
+    if (okPhone(ph) && okPhone(ph) === okPhone(pph)) return "Ota-onaning raqami o‘quvchinikidan farq qilishi kerak";
+    if (nf.nophone && nf.nopp && !okPhone(nf.alt)) return "Ikkalasida ham telefon yo‘q — yaqin kishining (aka, opa, qo‘shni) raqamini yozing";
     return "";
+  }
+  /* telefonsiz o'quvchi: P — o'quvchi telefoni maydoni id si, R — ota-ona telefoni maydoni id si */
+  function nopS(P, on){ return '<label class="ckl"><input type="checkbox" id="' + P + 'x"' + (on ? " checked" : "") + '> 📵 O‘quvchida telefon yo‘q</label>'; }
+  function nopP(P, R, on, alt){ var a = String(alt || "").split(" · ");
+    return '<label class="ckl"><input type="checkbox" id="' + R + 'x"' + (on ? " checked" : "") + '> 📵 Ota-onada telefon yo‘q</label>' +
+      '<div id="' + P + 'alt" class="card" style="display:none;margin-top:8px"><b>⚠️ Ikkalasida ham telefon yo‘q</b><div class="sub" style="margin:2px 0 6px">Markaz bog‘lana olishi uchun yaqin kishining (aka, opa, qo‘shni) raqamini yozing.</div>' +
+      '<label>Yaqin kishi raqami *</label><input id="' + P + 'a1" inputmode="tel" value="' + esc(a[0] || "") + '" placeholder="90 123 45 67"><label>Kim bo‘ladi?</label><input id="' + P + 'a2" maxlength="40" value="' + esc(a[1] || "") + '" placeholder="Masalan: akasi Bobur"></div>'; }
+  function nopBind(o, P, R){ var f = function(){ var a = o.querySelector("#" + P + "x").checked, b = o.querySelector("#" + R + "x").checked;
+      o.querySelector("#" + P).disabled = a; o.querySelector("#" + R).disabled = b; if (a) o.querySelector("#" + P).value = ""; if (b) o.querySelector("#" + R).value = "";
+      o.querySelector("#" + P + "alt").style.display = a && b ? "" : "none"; };
+    o.querySelector("#" + P + "x").onchange = f; o.querySelector("#" + R + "x").onchange = f; f(); }
+  function nopGet(o, P, R){ var a = o.querySelector("#" + P + "x").checked, b = o.querySelector("#" + R + "x").checked;
+    return {nophone: a ? 1 : 0, nopp: b ? 1 : 0, alt: a && b ? o.querySelector("#" + P + "a1").value : "", altn: a && b ? o.querySelector("#" + P + "a2").value : ""}; }
+  /* o'quvchi o'z ro'yxatdan o'tish ma'lumotini o'zi to'g'rilaydi */
+  function meForm(){
+    var draw = function(p){
+      sheet('<h2>✏️ Ma’lumotlarimni tahrirlash</h2><div class="card" style="background:var(--wr,#fff8e6)"><b>⚠️ Diqqat</b><div class="sub" style="margin-top:4px">Raqamlarni <b>to‘g‘ri</b> yozing. Ota-onangizning raqami haqiqiy ota-onangizniki bo‘lishi shart — natijalaringiz va davomatingiz shu raqamga SMS bo‘ladi. O‘zgartirishlar ustozingizga ham ko‘rinadi.</div></div>' +
+        '<label>Familiya va ism *</label><input id="mn" maxlength="60" value="' + esc(p.name || "") + '"><label>Telefon raqamingiz *</label><input id="mp" inputmode="tel" value="' + esc(p.ph || "") + '" placeholder="90 123 45 67">' +
+        '<label>Ota-onangizning ismi *</label><input id="mq" maxlength="60" value="' + esc(p.pname || "") + '" placeholder="Karimova Nodira"><label>Ota-onangizning telefoni *</label><input id="mr" inputmode="tel" value="' + esc(p.pph || "") + '" placeholder="91 765 43 21">' +
+        '<div class="sub" style="margin:8px 2px">👨‍👩‍👦 Ota-onangizning <b>o‘z Telegram akkaunti</b> ulangan: ' + (p.parents ? "✅ ha" : "❌ yo‘q — «Ota-onani ulash» orqali havolani yuboring") + '</div><button class="btn" id="ms">Saqlash</button>',
+        function(o, c){ o.querySelector("#ms").onclick = function(){ var bad = checkPerson(o.querySelector("#mn").value, o.querySelector("#mp").value, o.querySelector("#mq").value, o.querySelector("#mr").value, {nophone: (p.nop || "").indexOf("s") >= 0 && !okPhone(o.querySelector("#mp").value), nopp: (p.nop || "").indexOf("p") >= 0 && !okPhone(o.querySelector("#mr").value), alt: "998000000000"}); if (bad) return toast("❗ " + bad);
+          act({a: "me_edit", name: o.querySelector("#mn").value, phone: o.querySelector("#mp").value, pname: o.querySelector("#mq").value, pphone: o.querySelector("#mr").value}, function(){ c(); if (ME) ME.name = o.querySelector("#mn").value; }); }; }); };
+    if (DEMO) return draw({name: "Karimov Aziz", ph: "+998 90 123 45 67", pname: "Karimova Nodira", pph: "+998 91 765 43 21", parents: 0, nop: ""});
+    call("do", {d: {a: "me_prof"}}).then(function(r){ if (r && r.err) throw r.err; draw(r); }).catch(function(e){ toast("❗ " + (typeof e === "string" ? e : "Aloqa xatosi")); });
   }
   function copy(t){ try{ navigator.clipboard.writeText(t); toast("📋 Nusxa olindi"); }catch(e){ prompt("Nusxa oling:", t); } }
   /* --- tema --- */
@@ -2111,7 +2137,7 @@
   $("mb").onclick = function(){
     var d = $("dr"), r = (ME && ME.roles) || [], h = '<div class="row" style="margin-bottom:14px"><img src="zamin_logo.png" style="width:52px;height:52px"><div><b>' + esc(ME && ME.name || "") + '</b><div class="sub drs">ZAMIN education</div></div></div>';
     if (r.length > 1) h += '<div class="sub" style="margin:6px 4px">Rolni almashtirish</div>' + r.map(function(x){ return '<button class="mi' + (x === ROLE ? " on" : "") + '" data-r="' + x + '"><span>' + {admin: "🛠", teacher: "👨‍🏫", support: "🧑‍🏫", guest: "👋", student: "🎓", parent: "👨‍👩‍👦"}[x] + '</span>' + {admin: "Administrator", teacher: "Ustoz", student: "O‘quvchi", parent: "Ota-ona", support: "Yordamchi ustoz", guest: "Mehmon"}[x] + '</button>'; }).join("");
-    h += '<div class="sub" style="margin:14px 4px 6px">Sozlamalar</div>' + (r.indexOf("admin") >= 0 ? '<button class="mi" id="mset"><span>⚙️</span>Markaz sozlamalari</button>' : '') + (!r.length || ROLE === "guest" || r.some(function(x){ return x !== "admin"; }) ? '<button class="mi notr nolang" id="mlg"><span>🌐</span>Til · Язык <small style="color:var(--mut)">' + (LNAMES[LANG || "uz"] || "").replace(/^\S+\s/, "") + '</small></button>' : '') + ((r.indexOf("teacher") >= 0 || r.indexOf("applicant") >= 0) ? '<button class="mi" id="mpf"><span>📋</span>Mening anketam</button>' : '') + ((r.indexOf("admin") >= 0 || r.indexOf("teacher") >= 0) ? '<button class="mi" id="mlk"><span>🔐</span>Ilova qulfi' + (ME.lock ? ' <small style="color:var(--ok)">· yoqilgan</small>' : '') + '</button>' : '') + '<button class="mi" id="mth"><span>' + (theme() === "dark" ? "☀️" : "🌙") + '</span>' + (theme() === "dark" ? "Kunduzgi rejim" : "Tungi rejim") + '</button>' +
+    h += '<div class="sub" style="margin:14px 4px 6px">Sozlamalar</div>' + (r.indexOf("admin") >= 0 ? '<button class="mi" id="mset"><span>⚙️</span>Markaz sozlamalari</button>' : '') + (!r.length || ROLE === "guest" || r.some(function(x){ return x !== "admin"; }) ? '<button class="mi notr nolang" id="mlg"><span>🌐</span>Til · Язык <small style="color:var(--mut)">' + (LNAMES[LANG || "uz"] || "").replace(/^\S+\s/, "") + '</small></button>' : '') + ((r.indexOf("teacher") >= 0 || r.indexOf("applicant") >= 0) ? '<button class="mi" id="mpf"><span>📋</span>Mening anketam</button>' : '') + (r.indexOf("student") >= 0 ? '<button class="mi" id="mme"><span>✏️</span>Ma’lumotlarimni tahrirlash</button>' : '') + ((r.indexOf("admin") >= 0 || r.indexOf("teacher") >= 0) ? '<button class="mi" id="mlk"><span>🔐</span>Ilova qulfi' + (ME.lock ? ' <small style="color:var(--ok)">· yoqilgan</small>' : '') + '</button>' : '') + '<button class="mi" id="mth"><span>' + (theme() === "dark" ? "☀️" : "🌙") + '</span>' + (theme() === "dark" ? "Kunduzgi rejim" : "Tungi rejim") + '</button>' +
          '<button class="mi" id="mwx"><span>🌦</span>Ob-havo effekti <small style="color:var(--mut)">' + (wxOn() ? "yoqilgan" : "o‘chirilgan") + '</small></button>' +
          (CA ? '<button class="mi" id="mca"><span>💬</span>Ma’muriyat bilan bog‘lanish</button>' : "") +
          (WEB ? '<div class="sub" style="margin:14px 4px 6px">Kompyuter</div>' + (PWA_ON ? '' : '<button class="mi" id="mpw"><span>📲</span>Ilova qilib o‘rnatish</button>') + '<button class="mi" id="mwo"><span>🚪</span>Chiqish (shu kompyuterdan)</button><button class="mi" id="mwa"><span>🧹</span>Barcha kompyuterlardan chiqish</button>'
@@ -2119,6 +2145,7 @@
          '<button class="mi" id="mcl"><span>✕</span>Yopish</button>';
     $("drm").innerHTML = h; d.classList.add("on");
     if ($("mset")) $("mset").onclick = function(){ d.classList.remove("on"); setForm(); };
+    if ($("mme")) $("mme").onclick = function(){ d.classList.remove("on"); meForm(); };
     if ($("mlk")) $("mlk").onclick = function(){ d.classList.remove("on"); lockSheet(); };
     if ($("mpf")) $("mpf").onclick = function(){ d.classList.remove("on"); myProf(); };
     if ($("mlg")) $("mlg").onclick = function(){ d.classList.remove("on"); langSheet(); };
@@ -2225,14 +2252,21 @@
   }
   function groupForm(g){
     var tl = []; var after = function(){ var D = (ME && ME.days) || [];
+      var cur = g ? (g.fan_own || g.fan || "") : "", FANS = ["Matematika", "Fizika", "Kimyo", "Biologiya", "Ingliz tili", "Rus tili", "Ona tili", "Tarix", "IT / dasturlash"].concat(String(((ME || {}).sets || {}).subjects || "").split(/[,\n]/).map(function(x){ return x.trim(); }), tl.map(function(t){ return t.fan; })).map(function(x){ return String(x || "").trim(); }).filter(function(x, i, a){ return x && a.map(function(y){ return y.toLowerCase(); }).indexOf(x.toLowerCase()) === i; });
       sheet('<h2>' + (g ? "✏️ Guruhni tahrirlash" : "＋ Yangi guruh") + '</h2><label>Guruh nomi</label><input id="fn" maxlength="40" value="' + esc(g ? g.name : "") + '" placeholder="Masalan: Ingliz tili A1">' +
         '<label>Dars kunlari</label><div class="chips dch" id="fd">' + D.map(function(x, i){ return '<button class="chip' + (g && g.days.indexOf(String(i)) >= 0 ? " on" : "") + '" data-d="' + i + '">' + x + '</button>'; }).join("") + '</div>' +
         '<div class="two"><div><label>Vaqti</label><input id="ft" type="time" value="' + esc(g ? g.time : "") + '"></div><div><label>Xona</label><input id="fr" maxlength="30" value="' + esc(g ? g.room : "") + '" placeholder="203-xona"></div></div>' +
         '<label>Oylik narx (so‘m)</label><input id="fp" inputmode="numeric" value="' + (g && g.price ? g.price : "") + '" placeholder="500000">' +
-        '<label>Fan</label><input id="ff" maxlength="30" list="ffl" value="' + esc(g ? (g.fan_own || g.fan || "") : "") + '" placeholder="Masalan: Matematika"><datalist id="ffl">' + ["Matematika", "Fizika", "Kimyo", "Biologiya", "Ingliz tili", "Rus tili", "Ona tili", "Tarix", "IT / dasturlash"].concat(tl.map(function(t){ return t.fan; }).filter(Boolean)).map(function(f){ return '<option value="' + esc(f) + '">'; }).join("") + '</datalist><div class="sub" style="margin:2px 2px 6px;font-size:12px">Bo‘sh qoldirsangiz, ustozning fani olinadi.</div>' +
+        '<label>Fan *</label><div class="chips" id="ffc" style="flex-wrap:wrap">' + FANS.map(function(f){ return '<button type="button" class="chip' + (cur && cur.toLowerCase() === f.toLowerCase() ? " on" : "") + '" data-ff="' + esc(f) + '">' + esc(f) + '</button>'; }).join("") + '<button type="button" class="chip' + (cur && !FANS.some(function(f){ return f.toLowerCase() === cur.toLowerCase(); }) ? " on" : "") + '" data-ff="">✏️ Boshqa</button></div>' +
+        '<input id="ff" maxlength="30" value="' + esc(cur) + '" placeholder="Fan nomini yozing" style="margin-top:8px;' + (cur && !FANS.some(function(f){ return f.toLowerCase() === cur.toLowerCase(); }) ? "" : "display:none") + '"><div class="sub" style="margin:2px 2px 6px;font-size:12px">Bo‘sh qoldirsangiz, ustozning fani olinadi.</div>' +
         '<label>Ustoz</label><select id="fu"><option value="0">Markaz (ustoz belgilanmagan)</option>' + tl.map(function(t){ return '<option value="' + t.uid + '"' + (g && g.tid === t.uid ? " selected" : "") + '>' + esc(t.name) + '</option>'; }).join("") + '</select>' +
         '<button class="btn" id="fs">Saqlash</button>', function(o, c){
           Array.prototype.forEach.call(o.querySelectorAll("[data-d]"), function(b){ b.onclick = function(){ b.classList.toggle("on"); }; });
+          Array.prototype.forEach.call(o.querySelectorAll("[data-ff]"), function(b){ b.onclick = function(){ var own = !b.dataset.ff;
+            Array.prototype.forEach.call(o.querySelectorAll("[data-ff]"), function(x){ x.classList.toggle("on", x === b); });
+            o.querySelector("#ff").style.display = own ? "" : "none"; o.querySelector("#ff").value = own ? "" : b.dataset.ff; if (own) o.querySelector("#ff").focus(); }; });
+          var fut = o.querySelector("#fu"); fut.onchange = function(){ var t = tl.filter(function(x){ return x.uid === +fut.value; })[0], inp = o.querySelector("#ff");
+            if (t && t.fan && !inp.value){ var m = Array.prototype.filter.call(o.querySelectorAll("[data-ff]"), function(x){ return x.dataset.ff && x.dataset.ff.toLowerCase() === t.fan.toLowerCase(); })[0]; if (m) m.click(); } };
           o.querySelector("#fs").onclick = function(){ var ds = ""; Array.prototype.forEach.call(o.querySelectorAll("[data-d].on"), function(b){ ds += b.dataset.d; });
             act({a: "grp_save", gid: g ? g.id : 0, name: o.querySelector("#fn").value, days: ds, time: o.querySelector("#ft").value, room: o.querySelector("#fr").value,
                  price: o.querySelector("#fp").value, fan: o.querySelector("#ff").value, tid: +o.querySelector("#fu").value}, function(r){ c(); if (g) return vGroup(g.id); vGroups();
@@ -2252,8 +2286,9 @@
         '<div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;margin-bottom:8px"><button class="btn" id="gatt" style="' + bt + '">✅ Davomat</button><button class="btn gh" id="gmsg" style="' + bt + '">✉️ Xabar</button><button class="btn gh" id="ggr" style="' + bt + '">📝 Baho</button></div>') +
         (g.mon ? '<div class="card row" style="' + (g.mon.done ? '' : 'border-color:#FCD34D;background:var(--wrb);') + 'gap:8px;padding:8px 12px;margin-bottom:8px"><span style="font-size:18px">📊</span><div class="sp" style="min-width:0"><div class="nm" style="font-weight:800;font-size:13.5px">' + ymName(ME.ym).split(" ")[0] + ' oylik nazorati</div>' + (g.mon.done ? '<div style="font-size:12px;color:var(--mut)">' + g.mon.n + ' o‘quvchi · o‘rtacha o‘zlashtirish</div>' : '') + '</div>' + (g.mon.done ? '<b style="font-size:17px;color:' + (g.mon.avg >= 70 ? "var(--ok)" : g.mon.avg >= 50 ? "var(--wr)" : "var(--bad)") + '">' + g.mon.avg + '%</b>' : '<span class="bd wr">olinmagan</span>') + '</div>' : '');
       if (d.pending.length) h += '<h3>⏳ Qo‘shilish so‘rovlari</h3><div class="card">' + d.pending.map(function(p){ return '<div class="li"><div class="av">' + esc(ini(p.name)) + '</div><div class="sp"><div class="nm">' + esc(p.name) + '</div></div><button class="btn sm ok" data-ok="' + p.uid + '">✓</button><button class="btn sm red" data-no="' + p.uid + '" style="margin-left:6px">✕</button></div>'; }).join("") + '</div>';
-      h += '<div class="row" style="margin:10px 0 6px"><h3 style="margin:0;flex:1">🎓 O‘quvchilar (' + d.members.length + ')</h3>' + (own ? '<button class="btn sm" id="gadd2" style="margin:0">＋ Qo‘shish</button>' : '') + '</div><div class="card" style="padding:4px 10px">' + (d.members.length ? d.members.map(function(m){
-        return '<div class="li" data-s="' + m.uid + '" style="padding:7px 0"><div class="av" style="width:36px;height:36px;font-size:13px">' + esc(ini(m.name)) + '</div><div class="sp"><div class="nm" style="font-size:14.5px">' + esc(m.name) + (m.uid < 0 ? ' <span class="bd n">TG yo‘q</span>' : "") + '</div>' + ((m.other || []).length ? '<div class="ds"><span class="bd mg" title="' + esc("Boshqa guruh: " + m.other.join(", ")) + '">🔁 Yana: ' + esc(m.other.join(", ")) + '</span></div>' : '') + '<div class="ds" style="font-size:12px">✅ ' + (m.att == null ? "—" : m.att + "%") + ' · 📝 ' + (m.hw == null ? "—" : m.hw + "%") + (diTag(m.di, m.disc) ? " · " + diTag(m.di, m.disc) : "") + (m.par ? "" : " · 👨‍👩‍👦 ulanmagan") + (m.inc ? " · ⚠️ to‘liq emas" : "") + '</div></div>' + (g.price ? bd(m.debt) : "") + '</div>'; }).join("")
+      h += '<div class="row" style="margin:10px 0 6px"><h3 style="margin:0;flex:1">🎓 O‘quvchilar (' + d.members.length + ')</h3>' + (own ? '<button class="btn sm" id="gadd2" style="margin:0">＋ Qo‘shish</button>' : '') + '</div><p class="sub" style="margin:0 2px 6px;font-size:12px">🏆 Reyting: ⭐ ball = (davomat + uyga vazifa) ÷ 2, shu oy bo‘yicha. Eng yuqori ball — tepada.</p><div class="card" style="padding:4px 10px">' + (d.members.length ? d.members.slice().sort(function(x, y){ return (y.rb == null ? -1 : y.rb) - (x.rb == null ? -1 : x.rb); }).map(function(m, i){
+        var rk = 0; if (m.rb != null){ rk = 1; for (var j = 0; j < d.members.length; j++) if (d.members[j].rb != null && d.members[j].rb > m.rb) rk++; }
+        return '<div class="li" data-s="' + m.uid + '" style="padding:7px 0"><div class="av" style="width:36px;height:36px;font-size:' + (rk && rk < 4 ? 20 : 13) + 'px' + (rk && rk < 4 ? ';background:none' : '') + '">' + (rk ? (rk < 4 ? ["🥇", "🥈", "🥉"][rk - 1] : rk) : esc(ini(m.name))) + '</div><div class="sp"><div class="nm" style="font-size:14.5px">' + esc(m.name) + (m.uid < 0 ? ' <span class="bd n">TG yo‘q</span>' : "") + '</div>' + ((m.other || []).length ? '<div class="ds"><span class="bd mg" title="' + esc("Boshqa guruh: " + m.other.join(", ")) + '">🔁 Yana: ' + esc(m.other.join(", ")) + '</span></div>' : '') + '<div class="ds" style="font-size:12px">' + (m.rb != null ? '<b style="color:var(--p)">⭐ ' + m.rb + '</b> · ' : '') + '✅ ' + (m.att == null ? "—" : m.att + "%") + ' · 📝 ' + (m.hw == null ? "—" : m.hw + "%") + (diTag(m.di, m.disc) ? " · " + diTag(m.di, m.disc) : "") + (m.par ? "" : " · 👨‍👩‍👦 ulanmagan") + (m.inc ? " · ⚠️ to‘liq emas" : "") + '</div></div>' + (g.price ? bd(m.debt) : "") + '</div>'; }).join("")
         : '<div class="empty" style="padding:10px">Hali o‘quvchi yo‘q — taklif havolasini yuboring yoki qo‘lda qo‘shing.</div>') + '</div>';
       if (d.lessons.length) h += '<h3 style="margin:12px 0 6px">📋 Oxirgi darslar</h3><div class="card" style="padding:4px 10px">' + d.lessons.map(function(l){ return '<div class="li" data-day="' + l.day + '" style="padding:6px 0"><div class="av" style="width:36px;height:36px;font-size:12px">' + fday(l.day) + '</div><div class="sp"><div class="nm" style="font-size:14px">' + (l.done ? "Yakunlangan" : "Belgilanmoqda") + '</div><div class="ds" style="font-size:12px">' + l.n + ' belgilangan · ' + l.k + ' kelmadi</div></div>' + (l.done ? '<span class="bd ok">✓</span>' : '<span class="bd wr">…</span>') + '</div>'; }).join("") + '</div>';
       if (own){
@@ -2303,18 +2338,53 @@
   }
   function stuForm(gid){
     sheet('<h2>＋ O‘quvchi qo‘shish</h2><p class="sub">Telegramdan foydalanmaydigan o‘quvchini qo‘lda qo‘shish. Telegramdagi o‘quvchilar taklif havolasi orqali o‘zi qo‘shiladi.</p>' +
-      '<label>Familiya va ism</label><input id="sn" maxlength="60" placeholder="Karimov Aziz"><label>Telefon</label><input id="sp" inputmode="tel" placeholder="+998 90 123 45 67">' +
-      '<label>Ota-ona ismi</label><input id="sq" maxlength="60" placeholder="Karimov Bobur"><label>Ota-ona telefoni</label><input id="sr" inputmode="tel" placeholder="+998 ..."><button class="btn" id="ss">Qo‘shish</button>', function(o, c){
-        o.querySelector("#ss").onclick = function(){ act({a: "stu_add", gid: gid, name: o.querySelector("#sn").value, phone: o.querySelector("#sp").value, pname: o.querySelector("#sq").value, pphone: o.querySelector("#sr").value},
+      '<label>Familiya va ism</label><input id="sn" maxlength="60" placeholder="Karimov Aziz"><label>Telefon</label><input id="sp" inputmode="tel" placeholder="+998 90 123 45 67">' + nopS("sp") + '' +
+      '<label>Ota-ona ismi</label><input id="sq" maxlength="60" placeholder="Karimov Bobur"><label>Ota-ona telefoni</label><input id="sr" inputmode="tel" placeholder="+998 ...">' + nopP("sp", "sr") + '<button class="btn" id="ss">Qo‘shish</button>', function(o, c){
+        nopBind(o, "sp", "sr");
+        o.querySelector("#ss").onclick = function(){ var nf = nopGet(o, "sp", "sr"), bad = checkPerson(o.querySelector("#sn").value, o.querySelector("#sp").value, o.querySelector("#sq").value, o.querySelector("#sr").value, nf); if (bad) return toast("❗ " + bad);
+          act(Object.assign({a: "stu_add", gid: gid, name: o.querySelector("#sn").value, phone: o.querySelector("#sp").value, pname: o.querySelector("#sq").value, pphone: o.querySelector("#sr").value}, nf),
           function(){ c(); vGroup(gid); }); }; });
   }
   function vStudents(){ vStudentsList({}); }
+  /* ota-ona nazorati: ulanmagan / raqami mos emas / ikkinchi akkaunt shubhasi — admin va ustozga ixcham ro'yxat */
+  /* SMS matni: ustoz o'z telefonidagi SMS ilovasida ko'rib, o'zi «Yuborish»ni bosadi */
+  function parSms(x, toPar){
+    var nm = x.name, lk = x.plink || "";
+    if (toPar) return "Assalomu alaykum! " + (x.pname ? x.pname + ", " : "") + "farzandingiz " + nm + " ZAMIN education markazida o‘qiydi. Davomat, baho va to‘lov haqidagi xabarlarni Telegramda olish uchun shu havolani o‘z telefoningizdan oching: " + lk;
+    return nm + ", ota-onangiz ZAMIN botiga hali ulanmagan" + (x.st === "sus" ? " (ulangan akkaunt ota-onangiz emas, bu aldov hisoblanadi)" : x.st === "pend" || x.st === "bad" ? " (raqami mos kelmadi)" : "") + ". Ota-onangiz o‘z Telegramidan shu havolani ochsin: " + lk + " Aks holda davomat va natijalaringiz ota-onangizning telefoniga SMS bo‘lib boradi.";
+  }
+  function vPar(flt){
+    load("par", {}, function(d){
+      var L = d.list || [], cnt = {}; L.forEach(function(x){ cnt[x.st] = (cnt[x.st] || 0) + 1; });
+      var show = flt === "all" ? L : L.filter(function(x){ return x.st === flt; }), ago = function(t){ if (!t) return ""; var m = Math.round((Date.now() / 1000 - t) / 3600); return m < 24 ? "bugun" : Math.round(m / 24) + " kun oldin"; };
+      var h = '<h2>🚨 Ota-ona nazorati</h2><p class="sub">' + C(L.length) + ' ta o‘quvchi / ' + C(d.total || 0) + ' ta ichidan. Maqsad — ota-ona, ustoz va markaz aloqada bo‘lishi.</p>' +
+        '<div class="chips"><button class="chip' + (flt === "all" ? " on" : "") + '" data-pf="all">Hammasi · ' + L.length + '</button>' + Object.keys(d.labels || {}).filter(function(k){ return cnt[k]; }).map(function(k){ return '<button class="chip' + (flt === k ? " on" : "") + '" data-pf="' + k + '">' + esc(d.labels[k]) + ' · ' + cnt[k] + '</button>'; }).join("") + '</div>' +
+        (show.length ? '<button class="btn" id="paw" style="margin:6px 0 10px">⚠️ Shularga jiddiy ogohlantirish yuborish (' + show.length + ')</button>' : '') +
+        '<div class="card">' + (show.length ? show.map(function(x){ var g0 = x.g[0] + (x.g.length > 1 ? ' <b>+' + (x.g.length - 1) + '</b>' : '');
+          return '<div class="li" data-s="' + x.uid + '" style="align-items:flex-start"><div class="sp"><div class="nm">' + esc(x.name) + ' <span class="bd ' + (x.st === "sus" || x.st === "pend" ? "bad" : "wr") + '">' + esc(d.labels[x.st]) + '</span></div>' +
+            '<div class="ds">' + esc(g0).replace(/&lt;b&gt;/g, "<b>").replace(/&lt;\/b&gt;/g, "</b>") + '</div><div class="ds">👨‍👩‍👦 ' + esc(x.pname || "—") + (x.pph ? ' · ' + esc(x.pph) : ' · telefon yo‘q') + (x.ph ? ' · 🎓 ' + esc(x.ph) : '') + ' · ' + x.days + ' kun' + (x.wn ? ' · ⚠️ ' + x.wn + '× (' + ago(x.warn) + ')' : '') + '</div>' +
+            (x.pend.length ? '<div class="ds">📱 Ulanmoqchi bo‘lgan raqam: <b>' + esc(x.pend[0].phone || "?") + '</b></div>' : '') +
+            '<div class="two" style="margin-top:6px">' + (x.pph ? '<a class="btn sm gh" style="text-decoration:none" href="tel:' + esc(x.pph) + '" data-nos="1">📞 Qo‘ng‘iroq</a>' : '<span></span>') + '<button class="btn sm gh" data-pw="' + x.uid + '">⚠️ Botda ogohlantirish</button></div>' +
+            '<div class="two" style="margin-top:6px">' + (x.pph ? '<a class="btn sm gh" style="text-decoration:none" href="sms:' + esc(digits(x.pph) ? "+" + digits(x.pph) : "") + '?body=' + encodeURIComponent(parSms(x, 1)) + '" data-nos="1">💬 SMS · ota-onaga</a>' : '<span></span>') + (x.ph ? '<a class="btn sm gh" style="text-decoration:none" href="sms:+' + digits(x.ph) + '?body=' + encodeURIComponent(parSms(x, 0)) + '" data-nos="1">💬 SMS · o‘quvchiga</a>' : '<span></span>') + '</div>' +
+            '<button class="btn sm ok" data-pv="' + x.uid + '" style="margin-top:6px;width:100%">✅ Ota-onaga qo‘ng‘iroq qildim — tasdiqlandi</button></div></div>'; }).join("") : '<div class="empty">🎉 Hammasi joyida</div>') + '</div>' +
+        '<p class="sub" style="font-size:12px">«Tasdiqlandi» — ota-onaga qo‘ng‘iroq qilib, bu haqiqiy ota-ona ekaniga ishonch hosil qilsangiz bosing. Raqamni o‘quvchi o‘zgartirsa, qaytadan tekshiriladi.</p>';
+      render(h);
+      on("[data-s]", function(b){ go(function(){ vStudent(+b.dataset.s); }); });
+      on("[data-pf]", function(b){ STACK[STACK.length - 1] = function(){ vPar(b.dataset.pf); }; vPar(b.dataset.pf); });
+      on("[data-nos]", function(b, ev){ ev.stopPropagation(); });
+      on("[data-pw]", function(b, ev){ ev.stopPropagation(); act({a: "par_warn", uid: +b.dataset.pw}, function(){ vPar(flt); }); });
+      on("[data-pv]", function(b, ev){ ev.stopPropagation(); confirmBox("✅ Tasdiqlaysizmi?", "Ota-onaga qo‘ng‘iroq qilib, haqiqiy ota-ona ekanini aniqladingizmi? O‘quvchi nazorat ro‘yxatidan chiqadi.", "Ha, tasdiqlandi", function(){ act({a: "par_verify", uid: +b.dataset.pv}, function(){ vPar(flt); }); }); });
+      if ($("paw")) $("paw").onclick = function(){ confirmBox("⚠️ Ogohlantirish yuborilsinmi?", show.length + " ta o‘quvchiga jiddiy ogohlantirish va ota-ona havolasi yuboriladi (20 soat ichida ogohlantirilganlarga takror yuborilmaydi).", "Yuborish", function(){ act({a: "par_warn_all", codes: flt === "all" ? null : [flt]}, function(){ vPar(flt); }); }); };
+    });
+  }
+
   function vStudentsList(f){
     load("students", {q: f.q || "", debt: f.debt ? 1 : 0, inc: f.inc ? 1 : 0, multi: f.multi ? 1 : 0, "new": f["new"] ? 1 : 0}, function(d){
       SG = d.groups || SG;
       var h = '<div class="row"><div class="sp"><h2>' + (f.debt ? "⚠️ Qarzdorlar" : f["new"] ? "🆕 Shu oy yangi o‘quvchilar" : f.multi ? "🔁 2+ guruhda o‘qiydiganlar" : "🎓 O‘quvchilar") + '</h2><p class="sub">' + C(d.list.length) + ' ta' + (f.debt ? " · jami " + money(d.list.reduce(function(a, x){ return a + x.debt; }, 0)) + " so‘m" : "") + '</p></div>' +
         '<button class="btn sm gh" id="sxl" style="width:auto;margin-right:6px">⬇️ Excel</button>' + (ROLE === "admin" ? '<button class="btn sm" id="snew">＋ Qo‘shish</button>' : '') + '</div>' +
         (d.stat && !f.debt && !f.inc && !f.multi && !f["new"] && !f.q ? '<div class="sst"><div><b>' + C(d.stat.students) + '</b><small>o‘quvchi</small></div><div data-sn="1" style="cursor:pointer"><b class="ok">+' + C(d.stat.joined) + '</b><small>shu oy yangi ›</small></div><div data-sl="1" style="cursor:pointer"><b class="bad">−' + C(d.stat.left) + '</b><small>ketgan ›</small></div>' + (d.stat.multi ? '<div data-sm="1" style="cursor:pointer"><b class="mg">' + C(d.stat.multi) + '</b><small>2+ guruhda ›</small></div>' : '') + '</div>' : '') +
+        (d.npar && !f.q && !f.debt && !f.inc && !f.multi && !f["new"] ? '<button class="btn" id="spa" style="margin:0 0 10px;background:linear-gradient(135deg,#DC2626,#F59E0B)">🚨 Ota-ona nazorati · ' + C(d.npar) + ' ta o‘quvchida muammo ›</button>' : '') +
         '<input id="sq" placeholder="🔎 Ism yoki telefon bo‘yicha qidirish" value="' + esc(f.q || "") + '" style="margin:0 0 10px">' +
         (f["new"] ? '' : '<div class="chips"><button class="chip' + (!f.debt && !f.inc && !f.multi ? " on" : "") + '" data-f="">Hammasi</button><button class="chip' + (f.debt ? " on" : "") + '" data-f="debt">💸 Qarzdorlar</button><button class="chip' + (f.inc ? " on" : "") + '" data-f="inc">⚠️ To‘liq emas</button>' + (d.nmulti || f.multi ? '<button class="chip' + (f.multi ? " on" : "") + '" data-f="multi">🔁 Ko‘p guruhli ' + (d.nmulti || 0) + '</button>' : '') + (ROLE === "admin" ? '<button class="chip" data-f="left">📉 Ketganlar ' + (d.nleft || 0) + '</button>' : '') + '</div>');
       var li = function(s){ return '<div class="li" data-s="' + s.uid + '"><div class="av">' + esc(ini(s.name)) + '</div><div class="sp"><div class="nm">' + esc(s.name) + (s.inc ? ' <span class="bd wr">⚠️</span>' : '') + '</div><div class="ds">' + (s.multi ? mbd(s.multi) + ' ' : '') + esc(s.groups.join(", ")) + (s.ph ? " · " + esc(s.ph) : "") + (s.joined ? ' · <b style="color:var(--ok)">🆕 ' + new Date(s.joined * 1000).toLocaleDateString("ru-RU").slice(0, 5) + '</b>' : '') + '</div></div>' + bd(s.debt) + '</div>'; };
@@ -2330,6 +2400,7 @@
       render(h);
       var t; $("sq").oninput = function(){ clearTimeout(t); var v = this.value; t = setTimeout(function(){ STACK[STACK.length - 1] = function(){ vStudentsList({q: v, debt: f.debt}); }; vStudentsList({q: v, debt: f.debt}); }, 450); };
       if ($("snew")) $("snew").onclick = function(){ stuNew(); };
+      if ($("spa")) $("spa").onclick = function(){ go(function(){ vPar("all"); }); };
       on("[data-sl]", function(){ go(vLeft); }); on("[data-sm]", function(){ go(function(){ vStudentsList({multi: true}); }); }); on("[data-sn]", function(){ go(function(){ vStudentsList({"new": true}); }); });
       if ($("sxl")) $("sxl").onclick = function(){ xdl(f.debt ? "debt" : "students"); };
       on("[data-f]", function(b){ if (b.dataset.f === "left") return go(vLeft); var nf = {debt: b.dataset.f === "debt", inc: b.dataset.f === "inc", multi: b.dataset.f === "multi"}; STACK[STACK.length - 1] = function(){ vStudentsList(nf); }; vStudentsList(nf); });
@@ -2384,18 +2455,19 @@
     var draw = function(gl){
       sheet('<h2>＋ Yangi o‘quvchi</h2><p class="sub">* belgilangan maydonlar majburiy: to‘liq ism, o‘quvchi va ota-onaning ismi hamda telefon raqamlari.</p>' +
         '<label>Familiya va ism *</label><input id="nn" maxlength="60" placeholder="Karimov Aziz Botir o‘g‘li" autocomplete="off">' +
-        '<label>Guruh *</label><div class="chips" id="ng" style="flex-wrap:wrap">' + gl.map(function(g){ return '<button class="chip' + (g.id === gid0 ? " on" : "") + '" data-g="' + g.id + '" data-p="' + (g.price || 0) + '" data-d="' + esc(g.days || "") + '">' + esc(g.name) + '<small style="display:block;font-size:10.5px;opacity:.75;font-weight:600">👨‍🏫 ' + esc(g.teacher || "Ustoz yo‘q") + '</small></button>'; }).join("") + '</div>' +
+        '<label>Guruh *</label><div class="chips" id="ng" style="flex-wrap:wrap">' + gl.map(function(g){ return '<button class="chip' + (g.id === gid0 ? " on" : "") + '" data-g="' + g.id + '" data-p="' + (g.price || 0) + '" data-d="' + esc(g.days || "") + '">' + esc(g.name) + '<small style="display:block;font-size:10.5px;opacity:.75;font-weight:600">👨‍🏫 ' + esc(g.teacher || "Markaz") + '</small></button>'; }).join("") + '</div>' +
         '<p class="sub" style="margin:4px 0 0">Guruh tanlansa, o‘quvchi o‘sha guruh ustoziga avtomatik biriktiriladi.</p>' +
-        '<label>O‘quvchining telefoni *</label><input id="np" inputmode="tel" placeholder="90 123 45 67">' +
+        '<label>O‘quvchining telefoni *</label><input id="np" inputmode="tel" placeholder="90 123 45 67">' + nopS("np") + '' +
         '<label>Ota-onasining ismi *</label><input id="nq" maxlength="60" placeholder="Karimova Nodira">' +
-        '<label>Ota-onasining telefoni *</label><input id="nr" inputmode="tel" placeholder="91 765 43 21">' +
+        '<label>Ota-onasining telefoni *</label><input id="nr" inputmode="tel" placeholder="91 765 43 21">' + nopP("np", "nr") + '' +
         '<label>🎂 Tug‘ilgan sana <span class="sub" style="font-weight:600">(ixtiyoriy)</span></label><input type="date" id="nbd" max="' + ME.today + '" min="1950-01-01">' +
         '<label>📅 Qo‘shilgan sana (darsga kela boshlagan kun)</label><input type="date" id="nj" value="' + ME.today + '">' +
         '<label>🏷 Imtiyoz</label><div class="chips" style="flex-wrap:wrap">' + [["none", "Yo‘q"], ["pct", "% Chegirma"], ["fix", "💵 Maxsus summa"], ["free", "💚 Bepul"]].map(function(x, i){ return '<button class="chip' + (i ? "" : " on") + '" data-nk2="' + x[0] + '">' + x[1] + '</button>'; }).join("") + '</div>' +
         '<div class="two"><div id="ndw" style="display:none"><label id="ndl">Chegirma %</label><input id="nd" inputmode="numeric" placeholder="0"></div><div><label>Birinchi to‘lov</label><input id="na" inputmode="numeric" placeholder="0"></div></div>' +
         '<div class="card prc" id="nprc" style="display:none"></div>' +
         '<div class="chips" id="nm2" style="margin-top:8px">' + [["naqd", "💵 Naqd"], ["karta", "💳 Karta"], ["click", "Click"], ["payme", "Payme"]].map(function(x, i){ return '<button class="chip' + (i ? "" : " on") + '" data-m="' + x[0] + '">' + x[1] + '</button>'; }).join("") + '</div>' +
-        '<label>Izoh</label><input id="nz" maxlength="200" placeholder="Masalan: maktab, sinf, qayerdan eshitgan">' +
+        '<label>📣 Qayerdan eshitgan yoki ko‘rgan? <span class="sub" style="font-weight:600">(ixtiyoriy)</span></label><div class="chips" id="nsrc" style="flex-wrap:wrap">' + ["Instagramdan ko‘rib", "Telegramdan ko‘rib", "Do‘stining taklifi", "Ota-onasining taklifi", "O‘quv markaz atmosferasini ko‘rib", "Boshqa"].map(function(x){ return '<button type="button" class="chip" data-src="' + x + '">' + x + '</button>'; }).join("") + '</div>' +
+        '<label>Izoh</label><input id="nz" maxlength="200" placeholder="Masalan: Instagramdan ko‘rib · 8-sinf · 5-maktab">' +
         '<button class="btn ok" id="ns">✓ Qo‘shish</button>', function(o, c){
           var prc = function(){ var box = o.querySelector("#nprc"), gs = Array.prototype.filter.call(o.querySelectorAll("[data-g].on"), function(b){ return +b.dataset.p; });
             var jd = o.querySelector("#nj").value || ME.today, dv = +digits(o.querySelector("#nd").value) || 0;
@@ -2408,6 +2480,7 @@
             box.style.display = ""; box.innerHTML = '<div style="font-weight:800;margin-bottom:4px">🧮 Birinchi oy hisobi · ' + dd + '-' + mn.toLowerCase() + 'dan</div><div class="sub" style="margin:0 0 6px">Oylik summa ÷ oydagi darslar × qolgan darslar</div>' + rows +
               '<div class="kv" style="font-weight:900"><span>' + mn + ' uchun jami</span><b class="mn">' + money(tot) + ' so‘m</b></div><div class="sub" style="margin:6px 0 0">⚠️ ' + nx + 'dan boshlab har oy to‘liq summa. Saqlangach o‘quvchi, ota-ona va sizga xabar boradi.</div>'; };
           Array.prototype.forEach.call(o.querySelectorAll("[data-g]"), function(b){ b.onclick = function(){ b.classList.toggle("on"); prc(); }; });
+          nopBind(o, "np", "nr");
           var DK = "none";
           Array.prototype.forEach.call(o.querySelectorAll("[data-nk2]"), function(b){ b.onclick = function(){ DK = b.dataset.nk2; Array.prototype.forEach.call(o.querySelectorAll("[data-nk2]"), function(x){ x.classList.toggle("on", x === b); });
             o.querySelector("#ndw").style.display = DK === "pct" || DK === "fix" ? "" : "none"; o.querySelector("#ndl").textContent = DK === "fix" ? "Oyiga (so‘m)" : "Chegirma %"; o.querySelector("#nd").value = ""; o.querySelector("#nd").placeholder = DK === "fix" ? "350 000" : "10"; prc(); }; });
@@ -2415,15 +2488,21 @@
           Array.prototype.forEach.call(o.querySelectorAll("[data-m]"), function(b){ b.onclick = function(){ Array.prototype.forEach.call(o.querySelectorAll("[data-m]"), function(x){ x.classList.toggle("on", x === b); }); }; });
           o.querySelector("#ns").onclick = function(){
             var gids = Array.prototype.map.call(o.querySelectorAll("[data-g].on"), function(b){ return +b.dataset.g; }), m = o.querySelector("[data-m].on");
-            var bad = checkPerson(o.querySelector("#nn").value, o.querySelector("#np").value, o.querySelector("#nq").value, o.querySelector("#nr").value);
+            var nf = nopGet(o, "np", "nr"), bad = checkPerson(o.querySelector("#nn").value, o.querySelector("#np").value, o.querySelector("#nq").value, o.querySelector("#nr").value, nf);
             if (bad) return toast("❗ " + bad);
             if (!gids.length) return toast("❗ Guruhni tanlang");
-            act({a: "stu_new", name: o.querySelector("#nn").value, gids: gids, phone: o.querySelector("#np").value, pname: o.querySelector("#nq").value, pphone: o.querySelector("#nr").value,
+            act({a: "stu_new", nophone: nf.nophone, nopp: nf.nopp, alt: nf.alt, altn: nf.altn, name: o.querySelector("#nn").value, gids: gids, phone: o.querySelector("#np").value, pname: o.querySelector("#nq").value, pphone: o.querySelector("#nr").value,
                  disc: digits(o.querySelector("#nd").value), dkind: DK, pay: o.querySelector("#na").value, joined: o.querySelector("#nj").value, bday: o.querySelector("#nbd").value, method: m ? m.dataset.m : "naqd", note: o.querySelector("#nz").value}, function(r){ c();
               if (r.claim) sheet('<h2>✅ Qo‘shildi</h2><p class="sub">O‘quvchi Telegramdan foydalansa, shu havolani unga yuboring — bossa, jadval, davomat va to‘lovlarini botda ko‘radi.</p><div class="card" style="word-break:break-all;font-size:13px">' + esc(r.claim) + '</div><button class="btn" id="cc">📋 Havolani nusxalash</button><button class="btn gh" id="cx">Yopish</button>',
                 function(o2, c2){ o2.querySelector("#cc").onclick = function(){ copy(r.claim); }; o2.querySelector("#cx").onclick = c2; });
               if (TAB === "students") vStudents(); else if (gid0) vGroup(gid0); });
           };
+          Array.prototype.forEach.call(o.querySelectorAll("[data-src]"), function(b){ b.onclick = function(){
+            var inp = o.querySelector("#nz"), t = b.dataset.src;
+            if (t === "Boshqa"){ inp.focus(); return; }
+            var on = b.classList.toggle("on"), cur = inp.value.split(" · ").filter(function(x){ return x && x !== t; });
+            if (on) cur.unshift(t);
+            inp.value = cur.join(" · "); }; });
           setTimeout(function(){ o.querySelector("#nn").focus(); }, 300);
         });
     };
@@ -2484,7 +2563,7 @@
         var pick = function(gl, tl){ var other = gl.filter(function(g){ return s.groups.every(function(x){ return x.gid !== g.id; }); });
           sheet('<h2>➕ Guruh va ustoz</h2><p class="sub">' + esc(s.name) + '</p>' +
             (s.groups.length ? '<h3 style="margin-top:6px">👥 Hozirgi guruhlari</h3><div class="card">' + s.groups.map(function(g){ return '<div class="li"><div class="av">' + esc(ini(g.name)) + '</div><div class="sp"><div class="nm">' + esc(g.name) + '</div><div class="ds">👨‍🏫 ' + esc(g.teacher) + '</div></div><button class="btn sm" data-gt="' + g.gid + '">Ustozni tanlash</button></div>'; }).join("") + '</div>' : '') +
-            '<h3>➕ Boshqa guruhga qo‘shish</h3>' + (other.length ? '<div class="card">' + other.map(function(g){ return '<div class="li" data-ng="' + g.id + '"><div class="av">' + esc(ini(g.name)) + '</div><div class="sp"><div class="nm">' + esc(g.name) + '</div><div class="ds">👨‍🏫 ' + esc(g.teacher || "Ustoz yo‘q") + ' · ' + days(g.days) + (g.time ? " " + esc(g.time) : "") + ' · ' + g.n + ' o‘quvchi</div></div><span style="color:var(--p);font-weight:800">＋</span></div>'; }).join("") + '</div>'
+            '<h3>➕ Boshqa guruhga qo‘shish</h3>' + (other.length ? '<div class="card">' + other.map(function(g){ return '<div class="li" data-ng="' + g.id + '"><div class="av">' + esc(ini(g.name)) + '</div><div class="sp"><div class="nm">' + esc(g.name) + '</div><div class="ds">👨‍🏫 ' + esc(g.teacher || "Markaz") + ' · ' + days(g.days) + (g.time ? " " + esc(g.time) : "") + ' · ' + g.n + ' o‘quvchi</div></div><span style="color:var(--p);font-weight:800">＋</span></div>'; }).join("") + '</div>'
               : '<div class="card empty" style="padding:14px">Boshqa guruh yo‘q</div>') +
             '<button class="btn gh" id="ngnew">＋ Yangi guruh ochish</button><button class="btn gh" id="ngx">Yopish</button>', function(o, c){
               o.querySelector("#ngx").onclick = c; o.querySelector("#ngnew").onclick = function(){ c(); groupForm(null); };
@@ -2501,8 +2580,8 @@
         if (DEMO) return pick(demo("groups").groups, demo("teachers").list);
         sheet('<div style="text-align:center;padding:20px">⏳</div>', function(o, c){ Promise.all([call("groups", {}), call("teachers", {})]).then(function(r){ c(); pick(r[0].groups || [], r[1].list || []); }).catch(function(e){ c(); toast("❗ " + (typeof e === "string" ? e : "Aloqa xatosi")); }); }); };
       if ($("scl")) $("scl").onclick = function(){ copy(s.claim); };
-      var editForm = function(){ sheet('<h2>✏️ Ma’lumotlar</h2><p class="sub">Hammasi majburiy.</p><label>Familiya va ism *</label><input id="en" value="' + esc(s.name) + '"><label>O‘quvchining telefoni *</label><input id="ep" inputmode="tel" value="' + esc(s.ph) + '" placeholder="90 123 45 67"><label>Ota-onasining ismi *</label><input id="eq" value="' + esc(s.pname) + '" placeholder="Karimova Nodira"><label>Ota-onasining telefoni *</label><input id="er" inputmode="tel" value="' + esc(s.pph) + '" placeholder="91 765 43 21"><button class="btn" id="es">Saqlash</button>',
-        function(o, c){ o.querySelector("#es").onclick = function(){ var bad = checkPerson(o.querySelector("#en").value, o.querySelector("#ep").value, o.querySelector("#eq").value, o.querySelector("#er").value); if (bad) return toast("❗ " + bad); act({a: "stu_edit", uid: s.uid, name: o.querySelector("#en").value, phone: o.querySelector("#ep").value, pname: o.querySelector("#eq").value, pphone: o.querySelector("#er").value}, function(){ c(); vStudent(sid); }); }; }); };
+      var editForm = function(){ sheet('<h2>✏️ Ma’lumotlar</h2><p class="sub">Hammasi majburiy.</p><label>Familiya va ism *</label><input id="en" value="' + esc(s.name) + '"><label>O‘quvchining telefoni *</label><input id="ep" inputmode="tel" value="' + esc(s.ph) + '" placeholder="90 123 45 67">' + nopS("ep", (s.nop || "").indexOf("s") >= 0) + '<label>Ota-onasining ismi *</label><input id="eq" value="' + esc(s.pname) + '" placeholder="Karimova Nodira"><label>Ota-onasining telefoni *</label><input id="er" inputmode="tel" value="' + esc(s.pph) + '" placeholder="91 765 43 21">' + nopP("ep", "er", (s.nop || "").indexOf("p") >= 0, s.alt) + '<button class="btn" id="es">Saqlash</button>',
+        function(o, c){ nopBind(o, "ep", "er"); o.querySelector("#es").onclick = function(){ var nf = nopGet(o, "ep", "er"), bad = checkPerson(o.querySelector("#en").value, o.querySelector("#ep").value, o.querySelector("#eq").value, o.querySelector("#er").value, nf); if (bad) return toast("❗ " + bad); act(Object.assign({a: "stu_edit", uid: s.uid, name: o.querySelector("#en").value, phone: o.querySelector("#ep").value, pname: o.querySelector("#eq").value, pphone: o.querySelector("#er").value}, nf), function(){ c(); vStudent(sid); }); }; }); };
       if ($("sedit")) $("sedit").onclick = editForm;
       if ($("sinc")) $("sinc").onclick = editForm;
       if ($("spl")) $("spl").onclick = function(){ parConnect(s); };
@@ -2800,15 +2879,17 @@
     pre = pre || {};
     var adm = ROLE === "admin";
     var gl = [];
-    var draw = function(){
-      sheet('<h2>✉️ Xabar yuborish</h2><label>Kimga</label><select id="mt">' + (adm ? '<option value="all">Barcha o‘quvchilar</option><option value="debtors">Qarzdorlar</option><option value="teachers">Ustozlar</option>' : '') +
+    var inline = TAB === "msg" && STACK.length <= 1;
+    var FH = function(){ return '<label>Kimga</label><select id="mt">' + (adm ? '<option value="all">Barcha o‘quvchilar</option><option value="debtors">Qarzdorlar</option><option value="teachers">Ustozlar</option>' : '') +
         gl.map(function(g){ return '<option value="g' + g.id + '"' + (pre.gid === g.id ? " selected" : "") + '>Guruh: ' + esc(g.name) + '</option>'; }).join("") + '</select>' +
-        '<label><input type="checkbox" id="mp" checked style="width:auto;height:auto;margin:0 6px 0 0;vertical-align:middle">Ota-onalarga ham yuborilsin</label><label>Matn</label><textarea id="mx" maxlength="3000" placeholder="Masalan: Ertaga darslar 1 soat kechroq boshlanadi."></textarea><button class="btn" id="ms">📤 Yuborish</button>', function(o, c){
-          o.querySelector("#ms").onclick = function(){ var t = o.querySelector("#mt").value; act({a: "msg", to: t.charAt(0) === "g" ? "group" : t, gid: t.charAt(0) === "g" ? +t.slice(1) : 0, text: o.querySelector("#mx").value, par: o.querySelector("#mp").checked}, function(){ c(); }); }; });
-    };
-    if (DEMO){ gl = demo("groups").groups; return draw(); }
-    call("groups", {}).then(function(d){ gl = d.groups || []; draw(); }).catch(draw);
-    if (TAB === "msg" && STACK.length <= 1) render('<h2>✉️ Xabarlar</h2><p class="sub">O‘quvchilar va ota-onalarga bot orqali xabar yuboring.</p><div id="askbox"></div><button class="btn" id="mnew">✉️ Yangi xabar</button>' + (adm ? '' : '<h3>💬 Rahbariyatga</h3><div class="card"><p class="sub" style="margin:0 0 8px">Markazda nima yetishmayapti, qanday kamchilik yoki yutuq bor — yozing. Faqat rahbariyat ko‘radi.</p><button class="btn gh" id="mfb">📝 Fikr va taklif yozish</button></div>')), setTimeout(function(){ if ($("mnew")) $("mnew").onclick = function(){ vMsg(pre); }; if ($("mfb")) $("mfb").onclick = fbForm;
+        '<label><input type="checkbox" id="mp" checked style="width:auto;height:auto;margin:0 6px 0 0;vertical-align:middle">Ota-onalarga ham yuborilsin</label><label>Matn</label><textarea id="mx" maxlength="3000" placeholder="Masalan: Ertaga darslar 1 soat kechroq boshlanadi."></textarea><button class="btn" id="ms">📤 Yuborish</button>'; },
+    FB = function(o, c){ o.querySelector("#ms").onclick = function(){ var t = o.querySelector("#mt").value; act({a: "msg", to: t.charAt(0) === "g" ? "group" : t, gid: t.charAt(0) === "g" ? +t.slice(1) : 0, text: o.querySelector("#mx").value, par: o.querySelector("#mp").checked}, function(){ c(); }); }; };
+    var draw = function(){ sheet('<h2>✉️ Xabar yuborish</h2>' + FH(), FB); };
+    var drawIn = function(){ var b = $("mform"); if (!b) return; b.innerHTML = '<div class="card">' + FH() + '</div>'; FB(b, function(){ b.querySelector("#mx").value = ""; }); };
+    var go2 = function(){ if (inline) drawIn(); else draw(); };
+    if (DEMO){ gl = demo("groups").groups; if (!inline) return draw(); setTimeout(drawIn, 0); }
+    else call("groups", {}).then(function(d){ gl = d.groups || []; go2(); }).catch(go2);
+    if (TAB === "msg" && STACK.length <= 1) render('<h2>✉️ Xabarlar</h2><p class="sub">O‘quvchilar va ota-onalarga bot orqali xabar yuboring.</p><div id="askbox"></div><div id="mform"></div>' + (adm ? '' : '<h3>💬 Rahbariyatga</h3><div class="card"><p class="sub" style="margin:0 0 8px">Markazda nima yetishmayapti, qanday kamchilik yoki yutuq bor — yozing. Faqat rahbariyat ko‘radi.</p><button class="btn gh" id="mfb">📝 Fikr va taklif yozish</button></div>')), setTimeout(function(){ if ($("mnew")) $("mnew").onclick = function(){ vMsg(pre); }; if ($("mfb")) $("mfb").onclick = fbForm;
       call("asks").then(function(a){ var b = $("askbox"); if (!b || !a || a.err) return; b.innerHTML = '<div class="card" style="cursor:pointer' + (a.open ? ';border-color:#FCD34D;background:var(--wrb)' : '') + '" id="askgo"><div class="row"><div class="sp"><div class="nm" style="font-weight:800">❓ O‘quvchi va ota-onalar savollari</div><div style="font-size:12.5px;color:var(--mut)">' + (a.open ? a.open + ' ta savol javob kutmoqda' : 'Yangi savol yo‘q') + '</div></div>' + (a.open ? '<span class="bd wr">' + a.open + '</span>' : '<span class="bd n">' + a.list.length + '</span>') + '</div></div>';
         $("askgo").onclick = function(){ go(vAsks); }; }).catch(function(){}); }, 0);
   }
@@ -3148,7 +3229,7 @@
             '<div style="margin-top:8px"><span class="bd n">' + (d.cat[f.cat] || "") + '</span></div>' + (f.text ? '<div class="txt">' + esc(f.text) + '</div>' : '') +
             (rt.length ? '<div style="font-size:12.5px;color:var(--mut)">' + rt.map(function(k){ return d.rk[k] + ': ' + "⭐".repeat(f.rate[k]); }).join(" · ") + '</div>' : '') +
             (f.reply ? '<div class="sumr g"><b>💬 Javobingiz</b><span>' + esc(f.reply) + '</span></div>' : '') +
-            '<div class="abb"><button class="btn sm" data-fr="' + f.id + '">💬 Javob yozish</button>' + (f.ph ? '<a class="btn sm gh" href="tel:' + esc(f.ph) + '">📞 Qo‘ng‘iroq</a>' : '<button class="btn sm red" data-fd="' + f.id + '">🗑 O‘chirish</button>') + '</div></div>'; }).join("")
+            '<div class="abb"><button class="btn sm" data-fr="' + f.id + '">💬 Javob yozish</button>' + (f.ph ? '<a class="btn sm gh" style="text-decoration:none" href="tel:' + esc(f.ph) + '">📞 Qo‘ng‘iroq</a>' : '<button class="btn sm red" data-fd="' + f.id + '">🗑 O‘chirish</button>') + '</div></div>'; }).join("")
         : '<div class="card empty"><div>📭</div>Hozircha fikr yo‘q</div>';
       render(h);
       d.list.forEach(function(f){ if (!f.seen) act0({a: "fb_seen", id: f.id}); });
@@ -3673,7 +3754,7 @@
           return '<div class="card abr' + (r.call ? " done" : "") + '"><div class="row"><div class="av" style="' + (r.call ? "" : "background:rgba(239,68,68,.12);color:var(--bad)") + '">' + (r.call ? "✅" : esc(ini(r.name))) + '</div><div class="sp"><div class="nm" style="font-weight:800" data-s="' + r.uid + '">' + esc(r.name) + '</div><div class="ds" style="font-size:12.5px;color:var(--mut)">' + esc(r.g) + (r.teacher ? ' · ' + esc(r.teacher) : '') + '</div></div></div>' +
             '<div class="abg">' + (r.row > 1 ? '<span class="bd bad">🔁 ' + r.row + ' marta ketma-ket</span>' : '') + (r.pre ? '<span class="bd ok">📝 Oldindan aytgan' + (r.why ? ': ' + esc(r.why) : '') + '</span>' : '') + (r.soon ? '<span class="bd n">hali belgilanmagan</span>' : '') + (r.call ? '<span class="bd ok">📞 ' + esc(r.call) + '</span>' : '') + '</div>' +
             '<div class="kv" style="font-size:13px"><span>👨‍👩‍👦 ' + esc(r.pname || "Ota-ona") + '</span><b>' + (r.pph ? esc(r.pph) : "raqam yo‘q") + '</b></div>' +
-            '<div class="abb">' + (r.pph ? '<a class="btn sm" href="tel:' + esc(r.pph) + '">📞 Ota-ona</a>' : '<button class="btn sm" disabled>📞 —</button>') + (r.ph ? '<a class="btn sm gh" href="tel:' + esc(r.ph) + '">📱 O‘quvchi</a>' : '') +
+            '<div class="abb">' + (r.pph ? '<a class="btn sm" href="tel:' + esc(r.pph) + '">📞 Ota-ona</a>' : '<button class="btn sm" disabled>📞 —</button>') + (r.ph ? '<a class="btn sm gh" style="text-decoration:none" href="tel:' + esc(r.ph) + '">📱 O‘quvchi</a>' : '') +
             '<button class="btn sm gh" data-am="' + i + '">✉️ Yozish</button><button class="btn sm ' + (r.call ? "gh" : "ok") + '" data-ac="' + i + '">' + (r.call ? "✏️ Izohni o‘zgartirish" : "✅ Gaplashildi") + '</button></div></div>'; }).join("")
         : '<div class="card empty"><div>🎉</div>' + (isT ? "Bugun hali kelmagan o‘quvchi yo‘q" : "Bu kuni kelmagan o‘quvchi yo‘q") + '</div>';
       render(h);
@@ -4460,9 +4541,13 @@
       {id: 2, name: "Yo‘ldoshev Sherzod", phone: "+998 93 444 55 66", pos: "Mobilograf", age: "22", exp: "2 yil Reels va reklama videolari", links: "instagram.com/sherzod.film", st: "new", at: Date.now() / 1000 - 86400},
       {id: 3, name: "Karimova Lola", phone: "+998 97 777 88 99", pos: "SMM mutaxassis", age: "24", exp: "3 ta o‘quv markazi sahifasini yuritganman", st: "invite", reply: "Suhbatga payshanba 15:00 da kelishingizni so‘raymiz", at: Date.now() / 1000 - 86400 * 3}]};
     if (k === "groups"){ var wdx = String((new Date().getDay() + 6) % 7), ii = 0; return {groups: G.map(grow).map(function(g){ if ((g.days || "").indexOf(wdx) >= 0){ g.td = true; g.tt = g.time; g.tst = ["none", "saved", "done"][ii++ % 3]; } else g.td = false; return g; })}; }
-    if (k === "group"){ var g = G.filter(function(z){ return z.id === x.gid; })[0] || G[0]; return {g: grow(g), members: S.filter(function(s){ return s.gid === g.id; }).map(function(s){ return {uid: s.uid, name: s.name, other: s.uid === 101 || s.uid === 104 || s.uid === 107 ? [G[s.gid % G.length].name] : [], debt: s.debt, att: s.att, hw: s.att - 7, disc: s.uid === 104 ? 10 : 0, par: s.uid % 3 !== 0, ph: s.ph}; }),
+    if (k === "group"){ var g = G.filter(function(z){ return z.id === x.gid; })[0] || G[0]; return {g: grow(g), members: S.filter(function(s){ return s.gid === g.id; }).map(function(s){ return {rb: Math.round(((s.att || 0) + (s.att || 0) * .9) / 2), uid: s.uid, name: s.name, other: s.uid === 101 || s.uid === 104 || s.uid === 107 ? [G[s.gid % G.length].name] : [], debt: s.debt, att: s.att, hw: s.att - 7, disc: s.uid === 104 ? 10 : 0, par: s.uid % 3 !== 0, ph: s.ph}; }),
       pending: g.id === 1 ? [{uid: 999, name: "Yangi O‘quvchi"}] : [], lessons: [{id: 1, day: ym + "-04", done: 1, n: 5, k: 1}, {id: 2, day: ym + "-02", done: 1, n: 5, k: 0}], link: "https://t.me/zamin_bot?start=gab12", income: 1800000, srate: {31: {avg: 4.6, n: 14}}}; }
-    if (k === "students"){ var L = S.map(function(s){ return {today: s.debt && G[s.gid - 1].days.indexOf(String((new Date().getDay() + 6) % 7)) >= 0 ? [{g: G[s.gid - 1].name, t: G[s.gid - 1].time, debt: s.debt}] : [], pph: "+998 91 222 33 44", uid: s.uid, name: s.name, groups: [G[(s.gid - 1)].name].concat(s.uid === 101 || s.uid === 104 || s.uid === 107 ? [G[s.gid % G.length].name] : []), multi: s.uid === 101 || s.uid === 104 || s.uid === 107 ? 2 : 0, debt: s.debt, ph: s.ph, inc: s.uid === 103 || s.uid === 110}; }); var NM = L.filter(function(s){ return s.multi; }).length; if (x.multi) L = L.filter(function(s){ return s.multi; }); if (x["new"]) L = L.slice(0, 4).map(function(s, i){ s.joined = Date.now() / 1000 - 86400 * (2 + i * 3); return s; }); if (x.debt) L = L.filter(function(s){ return s.debt; }); if (x.q) L = L.filter(function(s){ return s.name.toLowerCase().indexOf(String(x.q).toLowerCase()) >= 0; }); return {list: L, stat: {students: 18, joined: 4, left: 1, multi: 3}, nmulti: NM, nleft: 3, groups: G.map(function(g){ return {id: g.id, name: g.name, price: g.price}; })}; }
+    if (k === "par") return {labels: {sus: "🚩 Ikkinchi akkaunt shubhasi", pend: "🔴 Ota-ona raqami mos emas", bad: "⚠️ Telegram raqami boshqa", notg: "📵 «Ota-onam Telegram ishlatmaydi» deydi", none: "❌ Ota-ona ulanmagan"}, total: 18,
+      list: [{uid: 102, name: "Tursunov Jasur", st: "sus", g: ["Ingliz tili A1 · Ingliz tili · Saidova Kamola", "Matematika 7-sinf · Matematika · Olimov Rustam"], ph: "+998 90 111 22 33", pph: "+998 91 222 33 44", pname: "Tursunov Bahrom", days: 12, warn: 0, wn: 0, pend: []},
+             {uid: 103, name: "Abdullayeva Nilufar", st: "pend", g: ["IELTS 6+ · Ingliz tili · Saidova Kamola"], ph: "+998 93 555 66 77", pph: "+998 94 333 44 55", pname: "Abdullayeva Dilfuza", days: 5, warn: Date.now() / 1000 - 90000, wn: 1, pend: [{phone: "+998 90 999 88 77"}]},
+             {uid: 105, name: "Yusupova Dilnoza", st: "none", g: ["Matematika 7-sinf · Matematika · Markaz"], ph: "", pph: "+998 97 123 45 67", pname: "Yusupov Karim", days: 3, warn: 0, wn: 0, pend: []}]};
+    if (k === "students"){ var L = S.map(function(s){ return {today: s.debt && G[s.gid - 1].days.indexOf(String((new Date().getDay() + 6) % 7)) >= 0 ? [{g: G[s.gid - 1].name, t: G[s.gid - 1].time, debt: s.debt}] : [], pph: "+998 91 222 33 44", uid: s.uid, name: s.name, groups: [G[(s.gid - 1)].name].concat(s.uid === 101 || s.uid === 104 || s.uid === 107 ? [G[s.gid % G.length].name] : []), multi: s.uid === 101 || s.uid === 104 || s.uid === 107 ? 2 : 0, debt: s.debt, ph: s.ph, inc: s.uid === 103 || s.uid === 110}; }); var NM = L.filter(function(s){ return s.multi; }).length; if (x.multi) L = L.filter(function(s){ return s.multi; }); if (x["new"]) L = L.slice(0, 4).map(function(s, i){ s.joined = Date.now() / 1000 - 86400 * (2 + i * 3); return s; }); if (x.debt) L = L.filter(function(s){ return s.debt; }); if (x.q) L = L.filter(function(s){ return s.name.toLowerCase().indexOf(String(x.q).toLowerCase()) >= 0; }); return {list: L, npar: 3, stat: {students: 18, joined: 4, left: 1, multi: 3}, nmulti: NM, nleft: 3, groups: G.map(function(g){ return {id: g.id, name: g.name, price: g.price}; })}; }
     if (k === "left"){ var rows = [{uid: 1, gid: 4, name: "Sodiqov Anvar", gname: "Rus tili", code: "vaqt", note: "Maktabdan keyin vaqti to‘g‘ri kelmayapti", ph: "+998 90 123 45 67", pars: [{name: "Sodiqova Gulnora", ph: "+998 91 765 43 21"}], byname: "Administrator Zamin", at: Date.now() / 1000 - 864000}, {uid: 2, gid: 1, name: "Jo‘rayeva Lola", gname: "Ingliz tili A1", code: "pul", note: "Oilaviy sharoit", at: Date.now() / 1000 - 3000000}, {uid: 3, gid: 2, name: "Bakirov Islom", gname: "Matematika 7-sinf", code: "vaqt", note: "", at: Date.now() / 1000 - 4000000}];
       return {all: {n: 3, reasons: [["Vaqt to‘g‘ri kelmadi", 2], ["To‘lov qimmat", 1]], rows: rows}, month: {n: 1, reasons: [["Vaqt to‘g‘ri kelmadi", 1]], rows: rows.slice(0, 1)}, groups: G.map(function(g){ return {id: g.id, name: g.name}; })}; }
     if (k === "student" || k === "me"){ var s = S.filter(function(z){ return z.uid === (x.uid || 100); })[0] || S[0], g2 = G[s.gid - 1];
