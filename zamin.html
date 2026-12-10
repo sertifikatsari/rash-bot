@@ -3244,7 +3244,8 @@
              ["why", "💎 Nega aynan biz? (har birini yangi qatordan)", "Tajribali ustozlar\nKichik guruhlar (8–12 kishi)\nHar oy nazorat va ota-onaga hisobot", 4],
              ["faq", "❓ Ko‘p so‘raladigan savollar (har qatorda: Savol | Javob)", "Necha yoshdan qabul qilasiz? | 7 yoshdan\nSinov darsi bepulmi? | Ha, birinchi dars bepul", 5],
              ["tg", "✈️ Telegram kanal", "@zamin_education"], ["insta", "📸 Instagram", "@zamin.education"], ["site", "🌐 Sayt", "zamin.uz"], ["phone", "📞 Telefon", "+998 ..."],
-             ["addr", "📍 Manzil", "Gurlan, ..."], ["hours", "🕘 Ish vaqti", "Du–Sha, 8:00–19:00"], ["map", "🗺 Xarita havolasi", "https://maps.google.com/..."]];
+             ["addr", "📍 Manzil", "Gurlan, ..."], ["hours", "🕘 Ish vaqti", "Du–Sha, 8:00–19:00"], ["map", "🗺 Xarita havolasi", "https://maps.google.com/..."],
+             ["appname", "🔗 Guruh havolasi uchun ilova nomi (BotFather → /newapp da bergan qisqa nom; bo‘sh qolsa havola botni ochadi)", "zamin"]];
     sheet('<h2>🏫 Markaz anketasi</h2><p class="sub">O‘quvchilar va ota-onalar «🏫 Markaz» bo‘limida ko‘radi. Bo‘sh maydonlar ko‘rinmaydi.</p>' +
       F.map(function(f){ return '<label>' + f[1] + '</label>' + (f[3] ? '<textarea id="cf_' + f[0] + '" rows="' + f[3] + '" maxlength="1500" placeholder="' + esc(f[2]) + '">' + esc(st[f[0]] || "") + '</textarea>' : '<input id="cf_' + f[0] + '" value="' + esc(st[f[0]] || "") + '" placeholder="' + esc(f[2]) + '">'); }).join("") +
       '<label>🏫 Markazning old tomoni rasmi</label><label class="btn gh" style="display:flex;align-items:center;justify-content:center;cursor:pointer;height:auto;padding:12px" id="cpl"><span id="cpv">' + (cph ? '<img src="' + esc(cph) + '" style="max-height:160px;max-width:100%;object-fit:contain;border-radius:12px">' : '📷 Rasm yuklash') + '</span><input type="file" id="cpf" accept="image/*" style="display:none"></label>' +
@@ -4517,6 +4518,37 @@
   }
 
   /* ================= ISHGA TUSHIRISH ================= */
+  var SP_DONE = false;
+  function gjoinSheet(code){
+    act({a: "gj_info", code: code}, function(d){
+      if (DEMO) d = {g: {name: "IELTS Intensive"}, me: {}};
+      if (!d || !d.g) return;
+      var me = d.me || {};
+      if (d.joined){
+        return sheet('<div style="text-align:center;padding:10px 0"><div style="font-size:54px">✅</div><h2>Siz allaqachon shu guruhdasiz</h2><p class="sub">«' + esc(d.g.name) + '»</p><button class="btn" id="gjok">Yaxshi</button></div>', function(o, cl){ o.querySelector("#gjok").onclick = cl; });
+      }
+      sheet('<h2>🏫 Guruhga qo‘shilish</h2><div class="card"><div class="nm" style="font-weight:900">👥 ' + esc(d.g.name) + '</div></div>' +
+        '<p class="sub">Ma’lumotlaringizni yozing — shu zahoti guruhga qo‘shilasiz. Davomat va uyga vazifa haqidagi xabarlar ota-onangizga ham boradi.</p>' +
+        '<label>Ism-familiya (o‘quvchi) *</label><input id="gn" maxlength="60" value="' + esc(me.name || "") + '" placeholder="Karimov Aziz">' +
+        '<label>O‘zingizning telefon raqamingiz *</label><input id="gp" inputmode="tel" value="' + esc(me.phone || "") + '" placeholder="90 123 45 67">' +
+        '<label>Ota-onangizning ismi *</label><input id="gq" maxlength="60" value="' + esc(me.pname || "") + '" placeholder="Karimova Nodira">' +
+        '<label>Ota-onangizning telefon raqami *</label><input id="gr" inputmode="tel" value="' + esc(me.pphone || "") + '" placeholder="91 765 43 21">' +
+        '<button class="btn ok" id="gjs">✅ Guruhga qo‘shilish</button>',
+        function(o, cl){ o.querySelector("#gjs").onclick = function(){
+          var v = {a: "gj_join", code: code, name: o.querySelector("#gn").value, phone: o.querySelector("#gp").value, pname: o.querySelector("#gq").value, pphone: o.querySelector("#gr").value};
+          if (v.name.trim().length < 3) return toast("❗ Ism-familiyangizni yozing");
+          if (!okPhone(v.phone)) return toast("❗ O‘zingizning telefon raqamingizni to‘g‘ri yozing");
+          if (v.pname.trim().length < 2) return toast("❗ Ota-onangizning ismini yozing");
+          if (!okPhone(v.pphone)) return toast("❗ Ota-onangizning telefonini to‘g‘ri yozing");
+          try{ if (tg && tg.requestWriteAccess) tg.requestWriteAccess(function(){}); }catch(e){}
+          act(v, function(r){ cl(); sheet('<div style="text-align:center;padding:10px 0"><div style="font-size:54px">🎉</div><h2>Guruhga qo‘shildingiz!</h2><p class="sub">' + esc((r && r.msg) || "") + '</p><button class="btn" id="gjk">Boshlash</button></div>', function(o2, cl2){ o2.querySelector("#gjk").onclick = function(){ cl2(); start(); }; }); });
+        }; });
+    });
+  }
+  function afterBoot(){
+    if (SP_DONE) return; var sp = ""; try{ sp = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || ""; }catch(e){}
+    if (/^g[A-Za-z0-9_-]{2,40}$/.test(sp)){ SP_DONE = true; setTimeout(function(){ gjoinSheet(sp.slice(1)); }, 350); }
+  }
   function start(){ call("boot", {}).then(function(d){
     if (d.err) throw d.err;
     if (d.pin){ tb.style.display = "none"; app.innerHTML = ""; LOCK.kind = d.kind || "pin"; return pinScreen(d.pin, function(){ tb.style.display = ""; start(); }, d.kind); }
@@ -4526,13 +4558,13 @@
     var r = d.roles || [];
     if (!r.length){                                  // botga tegishli bo'lmagan mehmon: markaz haqida to'liq ma'lumot
       setRole("guest"); tb.style.display = ""; if ($("hsub")) $("hsub").textContent = "O‘quv markazi";
-      tab("center"); setTimeout(moveInd, 60); return;
+      tab("center"); setTimeout(moveInd, 60); afterBoot(); return;
     }
     var saved = ""; try{ saved = localStorage.getItem("zm_role") || ""; }catch(e){}
     setRole(r.indexOf(saved) >= 0 ? saved : r[0]); applyLangData(); trNode(document.body);
     var orig = setRole; setRole = function(x){ try{ localStorage.setItem("zm_role", x); }catch(e){} orig(x); };
     if (ME.need_prof && (ROLE === "teacher" || ROLE === "support")) return profGate();
-    tab(TABS[ROLE][0][0]); setTimeout(moveInd, 60);
+    tab(TABS[ROLE][0][0]); setTimeout(moveInd, 60); afterBoot();
   }).catch(function(e){
     if (typeof e !== "string" || /aloqa yo‘q|Failed|fetch|Load failed|javob bermadi \(5\d\d\)/i.test(e)){       // tarmoq xatosi: ko'pincha eski (yopilgan) server manzili
       try{ localStorage.removeItem("zm_api"); }catch(x){}
