@@ -2339,7 +2339,7 @@
   $("mb").onclick = function(){
     var d = $("dr"), r = (ME && ME.roles) || [], h = '<div class="row" style="margin-bottom:14px"><img src="zamin_logo.png" style="width:52px;height:52px"><div><b>' + esc(ME && ME.name || "") + '</b><div class="sub drs">ZAMIN education</div></div></div>';
     if (r.length > 1) h += '<div class="sub" style="margin:6px 4px">Rolni almashtirish</div>' + r.map(function(x){ return '<button class="mi' + (x === ROLE ? " on" : "") + '" data-r="' + x + '"><span>' + {admin: "🛠", teacher: "👨‍🏫", support: "🧑‍🏫", guest: "👋", student: "🎓", parent: "👨‍👩‍👦"}[x] + '</span>' + {admin: "Administrator", teacher: "Ustoz", student: "O‘quvchi", parent: "Ota-ona", support: "Yordamchi ustoz", guest: "Mehmon"}[x] + '</button>'; }).join("");
-    h += '<div class="sub" style="margin:14px 4px 6px">Sozlamalar</div>' + (r.indexOf("admin") >= 0 ? '<button class="mi" id="mset"><span>⚙️</span>Markaz sozlamalari</button>' : '') + (!r.length || ROLE === "guest" || r.some(function(x){ return x !== "admin"; }) ? '<button class="mi notr nolang" id="mlg"><span>🌐</span>Til · Язык <small style="color:var(--mut)">' + (LNAMES[LANG || "uz"] || "").replace(/^\S+\s/, "") + '</small></button>' : '') + ((r.indexOf("teacher") >= 0 || r.indexOf("applicant") >= 0) ? '<button class="mi" id="mpf"><span>📋</span>Mening anketam</button>' : '') + (r.indexOf("student") >= 0 ? '<button class="mi" id="mme"><span>✏️</span>Ma’lumotlarimni tahrirlash</button>' : '') + ((r.indexOf("admin") >= 0 || r.indexOf("teacher") >= 0) ? '<button class="mi" id="mlk"><span>🔐</span>Ilova qulfi' + (ME.lock ? ' <small style="color:var(--ok)">· yoqilgan</small>' : '') + '</button>' : '') + '<button class="mi" id="mth"><span>' + (theme() === "dark" ? "☀️" : "🌙") + '</span>' + (theme() === "dark" ? "Kunduzgi rejim" : "Tungi rejim") + '</button>' +
+    h += '<div class="sub" style="margin:14px 4px 6px">Sozlamalar</div>' + (r.indexOf("admin") >= 0 ? '<button class="mi" id="mset"><span>⚙️</span>Markaz sozlamalari</button><button class="mi" id="mimp"><span>📈</span>Tizim natijasi</button>' : '') + (!r.length || ROLE === "guest" || r.some(function(x){ return x !== "admin"; }) ? '<button class="mi notr nolang" id="mlg"><span>🌐</span>Til · Язык <small style="color:var(--mut)">' + (LNAMES[LANG || "uz"] || "").replace(/^\S+\s/, "") + '</small></button>' : '') + ((r.indexOf("teacher") >= 0 || r.indexOf("applicant") >= 0) ? '<button class="mi" id="mpf"><span>📋</span>Mening anketam</button>' : '') + (r.indexOf("student") >= 0 ? '<button class="mi" id="mme"><span>✏️</span>Ma’lumotlarimni tahrirlash</button>' : '') + ((r.indexOf("admin") >= 0 || r.indexOf("teacher") >= 0) ? '<button class="mi" id="mlk"><span>🔐</span>Ilova qulfi' + (ME.lock ? ' <small style="color:var(--ok)">· yoqilgan</small>' : '') + '</button>' : '') + '<button class="mi" id="mth"><span>' + (theme() === "dark" ? "☀️" : "🌙") + '</span>' + (theme() === "dark" ? "Kunduzgi rejim" : "Tungi rejim") + '</button>' +
          '<button class="mi" id="mdz"><span>✨</span>Chang animatsiyasi <small style="color:var(--mut)">' + (dzOn() ? "yoqilgan" : "o‘chirilgan") + '</small></button>' +
       '<button class="mi" id="mwx"><span>🌦</span>Ob-havo effekti <small style="color:var(--mut)">' + (wxOn() ? "yoqilgan" : "o‘chirilgan") + '</small></button>' +
          (CA ? '<button class="mi" id="mca"><span>💬</span>Ma’muriyat bilan bog‘lanish</button>' : "") +
@@ -2348,6 +2348,7 @@
          '<button class="mi" id="mcl"><span>✕</span>Yopish</button>';
     $("drm").innerHTML = h; d.classList.add("on");
     if ($("mset")) $("mset").onclick = function(){ d.classList.remove("on"); setForm(); };
+    if ($("mimp")) $("mimp").onclick = function(){ d.classList.remove("on"); go(function(){ vImpact(); }); };
     if ($("mme")) $("mme").onclick = function(){ d.classList.remove("on"); meForm(); };
     if ($("mlk")) $("mlk").onclick = function(){ d.classList.remove("on"); lockSheet(); };
     if ($("mpf")) $("mpf").onclick = function(){ d.classList.remove("on"); myProf(); };
@@ -2868,6 +2869,37 @@
       });
   }
   var FYM = "", FT = "pays";
+  /* 📈 Tizim natijasi — tizim markazga oyma-oy nima bergani */
+  var IYM = "";
+  function vImpact(ym){
+    IYM = ym || IYM || ME.ym;
+    load("impact", {ym: IYM}, function(d){
+      var M = function(x){ return money(x || 0); }, row = function(ic, t, v, sub){ return '<div class="kv" style="align-items:flex-start;padding:7px 0"><span>' + ic + ' ' + t + (sub ? '<br><small style="color:var(--mut)">' + sub + '</small>' : '') + '</span><b>' + v + '</b></div>'; };
+      var S = d.stu, D = d.debt, P = d.par, F = d.fz, L = d.lead, smsN = Object.keys(P.sms || {}).reduce(function(a, k){ return a + P.sms[k]; }, 0);
+      var h = '<div class="row"><button class="btn sm gh" id="ip">‹</button><div class="sp" style="text-align:center"><h2 style="margin:0">📈 Tizim natijasi</h2><p class="sub" style="margin:2px 0 0">' + ymName(d.ym) + '</p></div><button class="btn sm gh" id="in"' + (d.ym >= d.cur ? " disabled" : "") + '>›</button></div>';
+      h += '<div class="kp" style="margin-top:12px"><div class="k hero"><small>💳 Eslatmalar bilan undirilgan qarz</small><b class="mn">' + M(D.late + D.old) + ' so‘m</b><i>' + (D.late_n + D.old_n) + ' ta o‘quvchi · muddatidan keyin yoki eski oylardan</i></div>' +
+        '<div class="k"><small>👨‍👩‍👦 Ota-ona ulangan</small><b class="mn" style="font-size:18px">' + (P.of ? Math.round(100 * P.with / P.of) : 0) + '%</b><i>' + P.with + ' / ' + P.of + ' o‘quvchi</i></div>' +
+        '<div class="k"><small>🔁 Saqlab qolindi</small><b class="mn" style="font-size:18px">' + (S.keep === null ? "—" : S.keep + "%") + '</b><i>ketgan: ' + S.gone + ' ta</i></div></div>';
+      h += '<h3 style="margin:14px 0 6px">💳 To‘lov</h3><div class="card">' +
+        row("⏰", "Muddatidan keyin to‘langan", M(D.late) + ' so‘m', D.rem ? D.late_n + ' ta o‘quvchi — 5-sanadagi eslatmadan keyin' : 'Bu oy uchun 5-sana eslatmasi hali yuborilmagan') +
+        row("📂", "Eski oylar qarzidan tushgan", M(D.old) + ' so‘m', D.old_n + ' ta o‘quvchi') +
+        row("🧾", "Shu oy uchun jami to‘langan", M(D.paid) + ' so‘m') + '</div>';
+      h += '<h3 style="margin:14px 0 6px">👨‍👩‍👦 Ota-ona bilan aloqa</h3><div class="card">' +
+        row("🔗", "Shu oy yangi ulangan ota-onalar", P["new"] + ' ta') +
+        row("📨", "Darsdan keyin ota-onaga ketgan xabarlar", P.msg + ' ta', 'davomat, kechikish, uyga vazifa') +
+        row("💬", "SMS yuborildi", smsN + ' ta', smsN ? Object.keys(P.sms).map(function(k){ return ({abs: "darsga kelmadi", pay: "to‘lov", news: "e’lon", msg: "xabar", test: "sinov"}[k] || k) + ": " + P.sms[k]; }).join(" · ") : "") + '</div>';
+      h += '<h3 style="margin:14px 0 6px">🎓 O‘quvchilar</h3><div class="card">' +
+        row("👥", "Hozir o‘qiyapti", S.now + ' ta') + row("🆕", "Shu oy qo‘shildi", S["new"] + ' ta') + row("🚪", "Shu oy ketdi", S.gone + ' ta', d.why.length ? d.why.map(function(w){ return esc(w[0]) + ": " + w[1]; }).join(" · ") : "") +
+        row("🧊", "Muzlatildi (chiqarilmadi)", F.n + ' ta', Object.keys(F.kinds || {}).map(function(k){ return esc((F.lab || {})[k] || k) + ": " + F.kinds[k]; }).join(" · ")) +
+        row("↩️", "Muzlatishdan qaytdi", F.back + ' ta') + '</div>';
+      h += '<h3 style="margin:14px 0 6px">🎯 Yangi o‘quvchi jalb qilish</h3><div class="card">' +
+        row("📥", "Yangi lidlar", L.n + ' ta') + row("🧪", "Sinov darsi", L.trial + ' ta') + row("✅", "Lid guruhga qo‘shildi", L.join + ' ta') + '</div>';
+      h += '<p class="sub" style="font-size:12px;margin-top:10px">Raqamlar tizimdagi yozuvlardan avtomatik hisoblanadi.</p>';
+      render(h);
+      $("ip").onclick = function(){ vImpact(ymShift(IYM, -1)); };
+      if (!$("in").disabled) $("in").onclick = function(){ vImpact(ymShift(IYM, 1)); };
+    });
+  }
   function vFin(){
     FYM = FYM || (ME && ME.ym);
     load("fin", {ym: FYM}, function(d){
@@ -2875,6 +2907,7 @@
         '<div class="kp" style="margin-top:12px"><div class="k hero"><small>Sof foyda</small><b class="mn">' + M(d.profit) + ' so‘m</b><i>Tushum ' + M(d.income) + ' − xarajat ' + M(d.exp) + ' − maosh ' + M(d.sal) + '</i></div>' +
         '<div class="k"><small>📥 Kassaga tushdi</small><b class="mn" style="font-size:18px">' + M(d.income) + '</b><i>Shu oy uchun: ' + M(d.for_month) + ' / ' + M(d.expected) + '</i></div>' +
         '<div class="k"><small>⚠️ Umumiy qarz</small><b class="mn" style="font-size:18px;color:var(--bad)">' + M(d.debt) + (PV && pvOn() ? '' : ' <span style="font-size:11px">so‘m</span>') + '</b><i>' + C(d.debtors.length) + ' ta qarzdor</i></div></div>' +
+        '<button class="btn gh" id="fimp" style="margin:0 0 12px">📈 Tizim natijasi — ' + ymName(d.ym) + '</button>' +
         '<div class="chips">' + [["pays", "🧾 To‘lovlar"], ["debt", "⚠️ Qarzdorlar"], ["exp", "📤 Xarajatlar"], ["sal", "👨‍🏫 Maoshlar"], ["sup", "🧑‍🏫 Yordamchilar"]].map(function(x){ return '<button class="chip' + (FT === x[0] ? " on" : "") + '" data-ft="' + x[0] + '">' + x[1] + '</button>'; }).join("") + '</div>';
       if (FT === "pays") h += '<button class="btn" id="fadd" style="margin:0 0 12px">＋ To‘lov qabul qilish</button><div class="card">' + (d.pays.length ? d.pays.map(function(p){ return '<div class="li" data-s="' + p.uid + '"><div class="av">💳</div><div class="sp"><div class="nm">' + esc(p.uname || p.uid) + '</div><div class="ds">' + esc(p.gname) + ' · ' + esc(p.method) + ' · ' + fdt(p.at) + '</div></div><b class="mn">' + money(p.amount) + '</b></div>'; }).join("") : '<div class="empty">Bu oy uchun to‘lov yo‘q</div>') + '</div>';
       if (FT === "debt") h += (d.debtors.length ? '<button class="btn" id="frem" style="margin:0 0 12px">🔔 Hammasiga eslatma yuborish</button>' : "") + '<div class="card">' + (d.debtors.length ? d.debtors.map(function(x){ return '<div class="li" data-s="' + x.uid + '"><div class="av">' + esc(ini(x.name)) + '</div><div class="sp"><div class="nm">' + esc(x.name) + '</div><div class="ds">' + esc(x.g) + (x.ph ? ' · <a class="tel" href="tel:' + esc(x.ph) + '">' + esc(x.ph) + '</a>' : "") + '</div></div>' + bd(x.debt) + '</div>'; }).join("") : '<div class="empty"><div>🎉</div>Qarzdor yo‘q</div>') + '</div>';
@@ -2883,6 +2916,7 @@
       render(h);
       $("fp").onclick = function(){ FYM = ymShift(FYM, -1); vFin(); };
       $("fn").onclick = function(){ if (FYM < ME.ym){ FYM = ymShift(FYM, 1); vFin(); } };
+      if ($("fimp")) $("fimp").onclick = function(){ go(function(){ vImpact(d.ym); }); };
       on("[data-ft]", function(b){ FT = b.dataset.ft; vFin(); });
       if (FT === "sup"){ var box = document.createElement("div"); box.id = "finsup"; box.innerHTML = '<p class="sub">Har bir yordamchi ustozning shu oydagi davomati, kechikishi va mas’uliyati — oylikni shunga qarab bering. Berilgan oylik «Xarajatlar»ga yoziladi.</p><div class="sk" style="height:80px"></div>'; app.appendChild(box);
         var drawF = function(r){ var L = r.list || [], tot = L.reduce(function(a, x){ return a + (x.salary || 0); }, 0), paid = L.reduce(function(a, x){ return a + (x.paid || 0); }, 0);
@@ -4807,6 +4841,9 @@
         marks: [{day: ym + "-05", gname: g2.name, st: "t", kech: 0}, {day: ym + "-03", gname: g2.name, st: "c", kech: 1}, {day: ym + "-01", gname: g2.name, st: "t", kech: 0}, {day: ymShift(ym, -1) + "-29", gname: g2.name, st: "k", kech: 0}],
         pays: [{id: 1, ym: ym, amount: g2.price - s.debt || g2.price, method: "karta", at: Date.now() / 1000 - 300000, gname: g2.name}]}; }
     if (k === "leads") return {njob: 2, st: {n: "Yangi", a: "Bog‘lanildi", s: "Sinov darsi", g: "Guruhga qo‘shildi", r: "Rad etdi"}, list: [{id: 1, name: "Olimova Sabina", phone: "+998 93 111 22 33", fan: "Ingliz tili", at: Date.now() / 1000 - 7200, status: "n", note: ""}, {id: 2, name: "Komilov Behruz", phone: "+998 90 444 55 66", fan: "Matematika", at: Date.now() / 1000 - 90000, status: "n", note: "Kechqurun qo‘ng‘iroq qilish"}, {id: 3, name: "Sattorova Ziyoda", phone: "+998 97 777 88 99", fan: "IELTS", at: Date.now() / 1000 - 200000, status: "s", note: "Shanba sinov darsi"}]};
+    if (k === "impact") return {ym: x.ym || ym, cur: ym, stu: {now: 48, start: 46, "new": 5, gone: 3, keep: 93}, debt: {late: 2400000, late_n: 6, old: 1200000, old_n: 3, paid: 17600000, rem: true},
+      par: {"with": 41, of: 48, "new": 4, msg: 312, sms: {abs: 18, pay: 9}}, fz: {n: 2, back: 1, kinds: {sick: 1, trip: 1}, lab: {sick: "🤒 Kasallik (kasal varaqasi)", trip: "🏖 Ta’til / safar"}},
+      lead: {n: 14, trial: 7, join: 4}, why: [["Ko‘chib ketdi", 1], ["Vaqt to‘g‘ri kelmadi", 1], ["Kursni tugatdi", 1]]};
     if (k === "fin") return {ym: x.ym || ym, income: 6150000, for_month: 5900000, expected: 8350000, exp: 1900000, sal: 2150000, profit: 2100000, debt: 1750000, cats: ["Ijara", "Kommunal", "Maosh (boshqa)", "Reklama", "Jihozlar", "Kanselyariya", "Boshqa"],
       pays: S.slice(0, 7).map(function(s, i){ return {uid: s.uid, uname: s.name, gname: G[s.gid - 1].name, method: ["naqd", "karta", "click"][i % 3], at: Date.now() / 1000 - i * 86400, amount: G[s.gid - 1].price}; }),
       debtors: S.filter(function(s){ return s.debt; }).map(function(s){ return {uid: s.uid, name: s.name, g: G[s.gid - 1].name, debt: s.debt, ph: s.ph}; }),
