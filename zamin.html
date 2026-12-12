@@ -2877,7 +2877,7 @@
       var M = function(x){ return money(x || 0); }, row = function(ic, t, v, sub){ return '<div class="kv" style="align-items:flex-start;padding:7px 0"><span>' + ic + ' ' + t + (sub ? '<br><small style="color:var(--mut)">' + sub + '</small>' : '') + '</span><b>' + v + '</b></div>'; };
       var S = d.stu, D = d.debt, P = d.par, F = d.fz, L = d.lead, smsN = Object.keys(P.sms || {}).reduce(function(a, k){ return a + P.sms[k]; }, 0);
       var h = '<div class="row"><button class="btn sm gh" id="ip">‹</button><div class="sp" style="text-align:center"><h2 style="margin:0">📈 Tizim natijasi</h2><p class="sub" style="margin:2px 0 0">' + ymName(d.ym) + '</p></div><button class="btn sm gh" id="in"' + (d.ym >= d.cur ? " disabled" : "") + '>›</button></div>';
-      h += '<div class="kp" style="margin-top:12px"><div class="k hero"><small>💳 Eslatmalar bilan undirilgan qarz</small><b class="mn">' + M(D.late + D.old) + ' so‘m</b><i>' + (D.late_n + D.old_n) + ' ta o‘quvchi · muddatidan keyin yoki eski oylardan</i></div>' +
+      h += '<div class="kp" style="margin-top:12px"><div class="k hero"><small>💳 Muddatidan keyin yig‘ilgan qarz</small><b class="mn">' + M(D.late + D.old) + ' so‘m</b><i>' + (D.late_n + D.old_n) + ' ta o‘quvchi · muddatidan keyin yoki eski oylardan</i></div>' +
         '<div class="k"><small>👨‍👩‍👦 Ota-ona ulangan</small><b class="mn" style="font-size:18px">' + (P.of ? Math.round(100 * P.with / P.of) : 0) + '%</b><i>' + P.with + ' / ' + P.of + ' o‘quvchi</i></div>' +
         '<div class="k"><small>🔁 Saqlab qolindi</small><b class="mn" style="font-size:18px">' + (S.keep === null ? "—" : S.keep + "%") + '</b><i>ketgan: ' + S.gone + ' ta</i></div></div>';
       h += '<h3 style="margin:14px 0 6px">💳 To‘lov</h3><div class="card">' +
