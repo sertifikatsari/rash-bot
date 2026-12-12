@@ -771,15 +771,33 @@
 
 /* ===== Kompyuter: asosiy bo‘limlar pastda doimiy (telefondagidek), 2 barmoq bilan surib almashtirish ===== */
 @media (min-width:1000px){
-  html.web nav#tb,html.web nav#tb.mini{top:auto!important;bottom:18px!important;left:calc((100vw - 256px) / 2)!important;right:auto!important;width:auto!important;max-width:calc(100vw - 300px);
+  html.web nav#tb,html.web nav#tb.mini{top:auto!important;bottom:18px!important;left:50%!important;right:auto!important;width:auto!important;max-width:calc(100vw - 40px);
     transform:translateX(-50%)!important;flex-direction:row!important;gap:2px!important;padding:7px!important;border-radius:34px!important}
   html.web nav#tb .ind{display:block!important}
+  html.web nav#tb{background:rgba(255,255,255,.82)!important;box-shadow:0 18px 44px -16px rgba(14,40,100,.45),0 0 0 1px rgba(14,40,100,.08)!important}
+  html[data-th=dark].web nav#tb{background:rgba(22,32,56,.86)!important}
   html.web nav#tb button,html.web nav#tb.mini button{flex-direction:column!important;justify-content:center!important;align-items:center;gap:3px!important;font-size:12.5px!important;padding:8px 18px!important;border-radius:26px!important;text-align:center!important;min-width:96px}
   html.web nav#tb button.on{background:transparent!important}
   html.web nav#tb button{color:rgba(15,27,51,.62)!important}html.web nav#tb button.on{color:var(--p)!important}
   html[data-th=dark].web nav#tb button{color:rgba(230,237,248,.62)!important}html[data-th=dark].web nav#tb button.on{color:#A9C8FF!important}
   html.web nav#tb button:hover{translate:0 -2px!important;scale:1.04}
-  html.web body{padding-bottom:110px!important}
+  html.web body{padding:0 0 110px!important}
+  html.web nav#tb button.on svg,html.web nav#tb button.on svg *{color:var(--p)!important;stroke:currentColor!important}
+  html.web nav#tb button.on{box-shadow:none!important}
+  html[data-th=dark].web nav#tb button.on svg,html[data-th=dark].web nav#tb button.on svg *{color:#A9C8FF!important}
+  /* yon panel o‘rniga tepada ixcham panel */
+  html.web header{position:sticky!important;top:0!important;left:auto!important;right:auto!important;bottom:auto!important;width:auto!important;height:auto!important;
+    flex-direction:row!important;align-items:center!important;gap:12px!important;padding:12px max(24px, calc((100vw - 1180px) / 2 + 34px))!important;border-radius:0 0 26px 26px!important;z-index:25}
+  html.web header img{width:44px!important;height:44px!important;border-radius:13px!important;order:1}
+  html.web header #back{position:static!important;order:0;width:40px;height:40px}
+  html.web header .tt{flex:1!important;order:2}html.web header .tt b{font-size:18px!important}
+  html.web header .wxc{position:static!important;order:3;padding:7px 14px!important;gap:10px!important;border-radius:16px!important}
+  html.web header .wxc .wi{font-size:24px!important}html.web header .wxc b{font-size:16px!important}
+  html.web header #rfb,html.web header #pvb{position:static!important;order:4;width:40px!important;height:40px!important}
+  html.web header #pvb{order:5}
+  html.web header #mb{position:static!important;order:6;width:auto!important;height:42px!important;padding:0 16px!important}
+  html.web header #mb::after{content:"Menyu"!important}
+  html.web .dr>div{right:max(14px, calc((100vw - 1180px) / 2 + 20px))!important;top:78px!important}
   html,body{overscroll-behavior-x:none}
 }
 #dust{position:fixed;inset:0;pointer-events:none;z-index:16}#dsnap{position:fixed;z-index:15;pointer-events:none;box-sizing:border-box;margin:0!important}
@@ -2090,87 +2108,126 @@
   var SWD = "";
 
   /* ===== Bo‘lim almashishi: «chang» animatsiyasi — eski sahifa zarrachalarga sochilib ketadi, yangisi zarrachalardan yig‘iladi ===== */
-  var DUST_OK = (function(){ try{ return !matchMedia("(prefers-reduced-motion: reduce)").matches && !!document.createElement("canvas").getContext; }catch(e){ return false; } })();
-  var DUST = {cv: null, cx: null, o: null, i: null, raf: 0, safe: 0};
-  function dustCanvas(){
-    if (!DUST.cv){ DUST.cv = document.createElement("canvas"); DUST.cv.id = "dust"; document.body.appendChild(DUST.cv); DUST.cx = DUST.cv.getContext("2d"); }
-    var dpr = Math.min(window.devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
-    if (DUST.cv.width !== Math.round(w * dpr)){ DUST.cv.width = Math.round(w * dpr); DUST.cv.height = Math.round(h * dpr); DUST.cv.style.width = w + "px"; DUST.cv.style.height = h + "px"; DUST.cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    return DUST.cx;
+  var DUST_OK = (function(){ try{ return !matchMedia("(prefers-reduced-motion: reduce)").matches && !!document.createElement("canvas").getContext && typeof Uint32Array !== "undefined"; }catch(e){ return false; } })();
+  /* «Chang» — sahifa haqiqiy ranglari va harflari bilan zarrachalarga aylanadi (karta foni, chegarasi, matn, emoji) */
+  var DUST = {cv: null, cx: null, W: 0, H: 0, R: 1, img: null, buf: null, o: null, i: null, raf: 0, safe: 0, outEnd: 0};
+  var DZ = {SW: 1000, SWI: 700};
+  function dzCanvas(){
+    var R = Math.min(window.devicePixelRatio || 1, 1.5), W = Math.ceil(innerWidth * R), H = Math.ceil(innerHeight * R);
+    if (!DUST.cv){ DUST.cv = document.createElement("canvas"); DUST.cv.id = "dust"; document.body.appendChild(DUST.cv); }
+    if (DUST.W !== W || DUST.H !== H){ DUST.cv.width = W; DUST.cv.height = H; DUST.cv.style.width = innerWidth + "px"; DUST.cv.style.height = innerHeight + "px";
+      DUST.cx = DUST.cv.getContext("2d"); DUST.img = DUST.cx.createImageData(W, H); DUST.buf = new Uint32Array(DUST.img.data.buffer); DUST.W = W; DUST.H = H; }
+    DUST.R = R; return DUST;
   }
-  function dustCol(el){ var c = getComputedStyle(el), bi = c.backgroundImage, m, out = [];
-    if (bi && bi !== "none" && (m = bi.match(/rgba?\([^)]+\)|#[0-9a-f]{3,8}/gi))) out = m;
-    else { var b = c.backgroundColor; out = [b && b !== "rgba(0, 0, 0, 0)" && b !== "transparent" ? b : "rgb(255,255,255)"]; }
-    // oq/juda och rang orqa fonda ko‘rinmaydi — kulrang-ko‘k chang qo‘shamiz
-    return out.map(function(x){ var n = (x.match(/\d+(\.\d+)?/g) || []).map(Number); return n.length >= 3 && n[0] + n[1] + n[2] > 690 ? (Math.random() < .5 ? "rgb(148,163,190)" : "rgb(203,213,230)") : x; }); }
-  function dustRects(root){
-    var vh = innerHeight, out = [];
-    Array.prototype.forEach.call((root || app).querySelectorAll(".card,.kp>*,.qa>*,.btn,h2,.chip,.sst>div,.demo,.li"), function(el){
-      if (el.closest(".li") && !el.classList.contains("li")) return;
-      if (el.classList.contains("li") && el.closest(".card")) return;
-      var r = el.getBoundingClientRect(); if (r.width < 8 || r.height < 6 || r.bottom < 0 || r.top > vh) return;
-      out.push({r: r, c: dustCol(el), t: getComputedStyle(el).color});
-    });
-    return out;
+  function dzRgba(x){ var m = String(x || "").match(/rgba?\(([^)]+)\)/); if (!m) return null; var n = m[1].split(/[ ,\/]+/).filter(Boolean).map(parseFloat); return [n[0], n[1], n[2], n.length > 3 ? n[3] : 1]; }
+  function dzRad(cs, w, h){ var r = cs.borderTopLeftRadius || "0"; return Math.min(w / 2, h / 2, r.indexOf("%") > 0 ? Math.min(w, h) * parseFloat(r) / 100 : parseFloat(r) || 0); }
+  function dzRR(c, x, y, w, h, r){ c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); }
+  /* sahifaning ko‘rinib turgan qismini 2 qatlamga chizadi: A — fon va chegaralar, B — matn */
+  function dzPaint(root){
+    var D = dzCanvas(), R = D.R, W = D.W, H = D.H, vh = innerHeight, vw = innerWidth;
+    var A = document.createElement("canvas"), B = document.createElement("canvas"); A.width = B.width = W; A.height = B.height = H;
+    var a = A.getContext("2d"), b = B.getContext("2d"); a.scale(R, R); b.scale(R, R);
+    var els = root.querySelectorAll("*"), n = 0;
+    for (var i = 0; i < els.length && n < 1600; i++){ var el = els[i]; if (el.closest("svg") && el.tagName.toLowerCase() !== "svg") continue;
+      var r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2 || r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) continue;
+      var cs = getComputedStyle(el); if (cs.visibility === "hidden" || cs.display === "none" || +cs.opacity < .05) continue; n++;
+      var rad = dzRad(cs, r.width, r.height), bi = cs.backgroundImage, bc = dzRgba(cs.backgroundColor);
+      if (bi && bi.indexOf("gradient") >= 0){ var st = bi.match(/rgba?\([^)]+\)/g) || [], ang = (bi.match(/(-?[\d.]+)deg/) || [0, 180])[1] * Math.PI / 180;
+        if (st.length){ var cx0 = r.left + r.width / 2, cy0 = r.top + r.height / 2, L = (Math.abs(r.width * Math.sin(ang)) + Math.abs(r.height * Math.cos(ang))) / 2;
+          var g = a.createLinearGradient(cx0 - Math.sin(ang) * L, cy0 + Math.cos(ang) * L, cx0 + Math.sin(ang) * L, cy0 - Math.cos(ang) * L);
+          st.forEach(function(c, k){ try{ g.addColorStop(st.length > 1 ? k / (st.length - 1) : 0, c); }catch(e){} });
+          a.fillStyle = g; dzRR(a, r.left, r.top, r.width, r.height, rad); a.fill(); } }
+      else if (bc && bc[3] > .04){ a.fillStyle = cs.backgroundColor; dzRR(a, r.left, r.top, r.width, r.height, rad); a.fill(); }
+      var bw = parseFloat(cs.borderTopWidth) || 0, bcl = dzRgba(cs.borderTopColor);
+      if (bw >= 1 && bcl && bcl[3] > .08){ a.strokeStyle = cs.borderTopColor; a.lineWidth = bw; dzRR(a, r.left + bw / 2, r.top + bw / 2, r.width - bw, r.height - bw, rad); a.stroke(); }
+      if (el.tagName === "IMG" && el.complete && el.naturalWidth && (/^data:/.test(el.src) || el.src.indexOf(location.origin) === 0)){ try{ a.save(); dzRR(a, r.left, r.top, r.width, r.height, rad); a.clip(); a.drawImage(el, r.left, r.top, r.width, r.height); a.restore(); }catch(e){} }
+      if (el.tagName.toLowerCase() === "svg"){ b.fillStyle = cs.color; b.globalAlpha = .55; dzRR(b, r.left + r.width * .22, r.top + r.height * .22, r.width * .56, r.height * .56, r.width * .2); b.fill(); b.globalAlpha = 1; }
+    }
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), t, rg = document.createRange(), k2 = 0;
+    b.textBaseline = "middle";
+    while ((t = tw.nextNode()) && k2 < 900){ var tx = t.nodeValue; if (!tx || !/\S/.test(tx)) continue; var pe = t.parentElement; if (!pe || pe.closest("svg,script,style")) continue;
+      rg.selectNodeContents(t); var rs = Array.prototype.filter.call(rg.getClientRects(), function(q){ return q.width > 1 && q.bottom > 0 && q.top < vh; }); if (!rs.length) continue; k2++;
+      var ps = getComputedStyle(pe), col = dzRgba(ps.color); b.font = ps.fontStyle + " " + ps.fontWeight + " " + ps.fontSize + " " + ps.fontFamily;
+      b.fillStyle = col && col[3] > .1 ? ps.color : "#0B47A8"; if (ps.textTransform === "uppercase") tx = tx.toUpperCase();
+      tx = tx.replace(/\s+/g, " ").trim();
+      if (rs.length === 1){ b.fillText(tx, rs[0].left, rs[0].top + rs[0].height / 2, rs[0].width + 2); continue; }
+      var words = tx.split(" "), wi = 0;
+      for (var j = 0; j < rs.length && wi < words.length; j++){ var line = words[wi++];
+        while (wi < words.length && b.measureText(line + " " + words[wi]).width <= rs[j].width + 2) line += " " + words[wi++];
+        b.fillText(line, rs[j].left, rs[j].top + rs[j].height / 2, rs[j].width + 2); }
+    }
+    return {A: a.getImageData(0, 0, W, H).data, B: b.getImageData(0, 0, W, H).data, W: W, H: H, R: R};
   }
-  function dustSpawn(rects, dir, mode){
-    var tot = 0; rects.forEach(function(o){ tot += o.r.width * Math.max(0, Math.min(o.r.bottom, innerHeight) - Math.max(o.r.top, 0)); });
-    var dens = Math.min(1 / 45, 4200 / Math.max(tot, 1)), sg = dir === "l" ? -1 : 1, W = innerWidth, ps = [];
-    rects.forEach(function(o){ var r = o.r, top = Math.max(r.top, 0), hh = Math.min(r.bottom, innerHeight) - top, n = Math.max(6, Math.round(r.width * hh * dens));
-      for (var i = 0; i < n; i++){
-        var x = r.left + Math.random() * r.width, y = top + Math.random() * hh;
-        var p = {x: x, y: y, tx: x, ty: y, s: 1.3 + Math.random() * 2.4, c: Math.random() < .35 ? o.t : o.c[(Math.random() * o.c.length) | 0],
-                 vx: sg * (2 + Math.random() * 5), vy: (Math.random() - .65) * 2, ph: Math.random() * 6.28, a: 1};
-        // supurish chizig‘i: «l» — chapdan o‘ngga, «r» — o‘ngdan chapga
-        p.u = sg < 0 ? x / W : 1 - x / W;
-        if (mode === "in"){ p.x = x - sg * (80 + Math.random() * 220); p.y = y + (Math.random() - .5) * 140; }
-        ps.push(p); } });
-    return ps;
+  /* rasmdan zarrachalar: fon — siyrakroq, matn — zichroq (harflar o‘qilib turadi) */
+  function dzParts(P, dir){
+    var W = P.W, H = P.H, R = P.R, big = innerWidth >= 1000, MA = big ? 26000 : 15000, MB = big ? 22000 : 13000, sg = dir === "l" ? -1 : 1;
+    var sA = Math.max(2, Math.ceil(Math.sqrt(W * H * .55 / MA))), sB = Math.max(1, Math.round(R * 1.15)), cnt = 0, y, x, p, o;
+    for (y = 0; y < H; y += sB) for (x = 0; x < W; x += sB) if (P.B[(y * W + x) * 4 + 3] > 90) cnt++;
+    while (cnt > MB){ sB++; cnt = 0; for (y = 0; y < H; y += sB) for (x = 0; x < W; x += sB) if (P.B[(y * W + x) * 4 + 3] > 90) cnt++; }
+    var N = Math.ceil(W / sA) * Math.ceil(H / sA) + cnt + 16;
+    var X = new Float32Array(N), Y = new Float32Array(N), C = new Uint32Array(N), U = new Float32Array(N), S = new Float32Array(N), M = new Uint8Array(N), k = 0;
+    var DK = document.documentElement.dataset.th === "dark";
+    function add(x, y, d, sz, txt){ var r = d[o], g = d[o + 1], bl = d[o + 2];
+      if (!txt && !DK && r + g + bl > 700){ var z = Math.random(); r = z < .5 ? 168 : 205; g = z < .5 ? 184 : 216; bl = z < .5 ? 214 : 236; }      // oq karta — ko‘kimtir chang (oq fonda ko‘rinsin)
+      if (Math.random() < .035){ r = 255; g = 255; bl = 255; sz = 2; if (!DK){ r = 59; g = 130; bl = 246; } }                                         // yaltiroq uchqunlar
+      X[k] = x; Y[k] = y; C[k] = (r | (g << 8) | (bl << 16)) >>> 0; M[k] = Math.min(255, Math.max(170, d[o + 3]) + (txt ? 40 : 0)); U[k] = sg < 0 ? x / W : 1 - x / W; S[k] = sz; k++; }
+    for (y = 0; y < H; y += sA) for (x = 0; x < W; x += sA){ var jx = Math.min(W - 1, x + (Math.random() * sA) | 0), jy = Math.min(H - 1, y + (Math.random() * sA) | 0); o = (jy * W + jx) * 4; if (P.A[o + 3] > 24) add(jx, jy, P.A, Math.random() < .55 ? 2 : 1); }
+    for (y = 0; y < H; y += sB) for (x = 0; x < W; x += sB){ o = (y * W + x) * 4; if (P.B[o + 3] > 90) add(x, y, P.B, R > 1.2 ? 2 : 1, 1); }
+    var F = new Float32Array(k * 6);
+    for (p = 0; p < k; p++){ var q = p * 6; F[q] = 4 + Math.random() * 46; F[q + 1] = 90 + Math.random() * 330; F[q + 2] = 4 + Math.random() * 40; F[q + 3] = .5 + Math.random() * 1.6; F[q + 4] = 1.15 + Math.random() * .9; F[q + 5] = Math.random() * 6.283; }
+    return {n: k, X: X, Y: Y, C: C, U: U, S: S, M: M, F: F, sg: sg};
   }
-  var DUR_OUT = 520, DUR_IN = 620;
-  /* bitta sikl: «ketayotgan» (out) va «kelayotgan» (in) changni birga chizadi */
-  function dustLoop(){
+  function dzPut(buf, W, H, x, y, c, a, s){ x = x | 0; y = y | 0; if (x < 0 || y < 0 || x >= W - 1 || y >= H - 1 || a < 6) return; var v = (c | ((a & 255) << 24)) >>> 0, i = y * W + x; buf[i] = v; if (s > 1){ buf[i + 1] = v; buf[i + W] = v; buf[i + W + 1] = v; } }
+  function dzMask(el, side, pc){ if (!el) return; var g = pc === null ? "" : "linear-gradient(to " + side + ",transparent " + pc.toFixed(1) + "%,#000 " + (pc + 9).toFixed(1) + "%)"; el.style.webkitMaskImage = g; el.style.maskImage = g; }
+  function dzLoop(){
     if (DUST.raf) return;
-    var cx = dustCanvas();
     (function f(now){
-      cx.clearRect(0, 0, innerWidth, innerHeight); var live = 0, O = DUST.o, I = DUST.i;
-      if (O){ var t = now - O.t0, sg = O.dir === "l" ? -1 : 1, sw = Math.min(1, t / (DUR_OUT * .62));
-        if (O.snap){ var pc = sw * 112 - 6, g = "linear-gradient(to " + (sg < 0 ? "right" : "left") + ",transparent " + pc.toFixed(1) + "%,#000 " + (pc + 8).toFixed(1) + "%)";
-          O.snap.style.webkitMaskImage = g; O.snap.style.maskImage = g; if (sw >= 1){ O.snap.remove(); O.snap = null; } }
-        for (var i = 0; i < O.ps.length; i++){ var p = O.ps[i]; if (p.u > sw * 1.04){ live++; continue; }
-          if (p.t0 === undefined) p.t0 = t; var k = (t - p.t0) / 430; if (k >= 1) continue; live++;
-          var e = k * (2 - k), sz = p.s * (1 - k * .6); cx.globalAlpha = (1 - k) * .95; cx.fillStyle = p.c;
-          cx.fillRect(p.x + p.vx * 34 * e + Math.sin(p.ph + t * .012) * 5 * k, p.y + p.vy * 26 * e - 22 * k * k, sz, sz); }
-        if (!live || t > DUR_OUT + 700){ if (O.snap) O.snap.remove(); DUST.o = null; } }
-      if (I){ var t2 = now - I.t0, n2 = 0;
-        for (var j = 0; j < I.ps.length; j++){ var q = I.ps[j], kk = Math.max(0, Math.min(1, (t2 - (1 - q.u) * 220) / (DUR_IN - 220))), e2 = 1 - Math.pow(1 - kk, 3);
-          if (kk >= 1) continue; n2++;
-          cx.globalAlpha = Math.min(1, kk * 4) * (kk > .8 ? (1 - kk) * 4.5 : .9); cx.fillStyle = q.c;
-          cx.fillRect(q.x + (q.tx - q.x) * e2, q.y + (q.ty - q.y) * e2, q.s, q.s); }
-        live += n2; if (!n2 && t2 > 200) DUST.i = null; }
-      cx.globalAlpha = 1;
-      if (DUST.o || DUST.i) DUST.raf = requestAnimationFrame(f); else { cx.clearRect(0, 0, innerWidth, innerHeight); DUST.raf = 0; }
+      var D = dzCanvas(), W = D.W, H = D.H, R = D.R, buf = D.buf, O = DUST.o, I = DUST.i, live = 0, p, q;
+      buf.fill(0);
+      if (O){ var t = now - O.t0, P = O.p, sg = P.sg, sw = Math.min(1.08, t / DZ.SW), ts = t / 1000;
+        if (O.snap){ dzMask(O.snap, sg < 0 ? "right" : "left", sw * 112 - 9); if (sw >= 1.07){ O.snap.remove(); O.snap = null; } }
+        for (p = 0; p < P.n; p++){ var a = (t - P.U[p] * DZ.SW) / 1000; if (a < 0){ live++; continue; } q = p * 6; var L = P.F[q + 4]; if (a > L) continue; live++;
+          var x0 = P.X[p], y0 = P.Y[p], tb = P.F[q + 3] * a * R;
+          var x = x0 + sg * (P.F[q] * a + .5 * P.F[q + 1] * a * a) * R + Math.sin(P.F[q + 5] + ts * 3.1 + y0 * .021) * 26 * tb;
+          var y = y0 - (P.F[q + 2] * a + 20 * a * a) * R + Math.cos(P.F[q + 5] * 1.7 + ts * 2.3 + x0 * .017) * 18 * tb;
+          var lf = a / L; dzPut(buf, W, H, x, y, P.C[p], P.M[p] * (1 - Math.pow(lf, 2.5)), P.S[p]); }
+        if (!live || t > DZ.SW + 2300){ if (O.snap) O.snap.remove(); DUST.o = null; } }
+      if (I){ var t2 = now - I.t0, P2 = I.p, s2 = P2.sg, l2 = 0, T0 = 640, rv = (t2 - T0 - 120) / DZ.SWI;
+        dzMask(app, s2 < 0 ? "right" : "left", rv >= 1.1 ? null : Math.max(-9, (1 - rv) * 112 - 9) * 1, true);
+        if (rv >= 1.1) app.style.webkitMaskImage = app.style.maskImage = "";
+        for (p = 0; p < P2.n; p++){ q = p * 6; var d0 = (1 - P2.U[p]) * DZ.SWI, tr = T0 * P2.F[q + 4] / 1.25, kk = (t2 - d0) / tr; if (kk < 0){ l2++; continue; }
+          if (kk > 1.35) continue; l2++;
+          var e = kk >= 1 ? 1 : 1 - Math.pow(1 - kk, 3), D0 = (160 + P2.F[q + 1]) * R, sx = P2.X[p] - s2 * D0, sy = P2.Y[p] + Math.sin(P2.F[q + 5]) * (40 + P2.F[q] * 1.2) * R;
+          var w2 = (1 - e) * Math.sin(P2.F[q + 5] + kk * 5) * 30 * R;
+          var al = kk < .2 ? kk / .2 : kk > 1 ? Math.max(0, 1 - (kk - 1) / .35) : 1;
+          dzPut(buf, W, H, sx + (P2.X[p] - sx) * e, sy + (P2.Y[p] - sy) * e + w2, P2.C[p], P2.M[p] * al, P2.S[p]); }
+        live += l2; if (!l2 && rv > 1.1){ DUST.i = null; app.style.webkitMaskImage = app.style.maskImage = ""; } }
+      D.cx.putImageData(D.img, 0, 0);
+      if (DUST.o || DUST.i) DUST.raf = requestAnimationFrame(f); else { D.cx.clearRect(0, 0, W, H); DUST.raf = 0; }
     })(performance.now());
   }
   function dustOut(dir){
     if (DUST.o && DUST.o.snap) DUST.o.snap.remove();
+    if (DUST.i){ DUST.i = null; } app.style.webkitMaskImage = app.style.maskImage = "";
+    var P; try{ P = dzParts(dzPaint(app), dir); }catch(e){ DUST.o = null; app.classList.add("swo", dir); return; }
     var r = app.getBoundingClientRect(), cs = getComputedStyle(app), sn = document.createElement("div");
     sn.id = "dsnap"; sn.className = "notr"; sn.innerHTML = app.innerHTML;
     sn.style.cssText = "left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;padding:" + cs.padding + ";";
     document.body.appendChild(sn);
-    var ps = []; try{ ps = dustSpawn(dustRects(app), dir, "out"); }catch(e){}
-    DUST.o = {t0: performance.now(), dir: dir, snap: sn, ps: ps}; DUST.i = null;
-    app.classList.add("dz"); clearTimeout(DUST.safe); DUST.safe = setTimeout(function(){ app.classList.remove("dz"); }, 3000);
-    DUST.outEnd = performance.now() + DUR_OUT * .55;
-    dustLoop();
+    DUST.o = {t0: performance.now(), p: P, snap: sn};
+    app.classList.add("dz"); clearTimeout(DUST.safe); DUST.safe = setTimeout(function(){ app.classList.remove("dz"); app.style.webkitMaskImage = app.style.maskImage = ""; }, 4000);
+    DUST.outEnd = performance.now() + DZ.SW * .45;
+    dzLoop();
   }
   function dustIn(dir){
     var w = (DUST.outEnd || 0) - performance.now(); if (w > 20) return setTimeout(function(){ dustIn(dir); }, w);
-    var rs = []; try{ rs = dustRects(app); }catch(e){}
-    DUST.i = {t0: performance.now(), ps: dustSpawn(rs, dir, "in")}; clearTimeout(DUST.safe);
-    dustLoop();
-    setTimeout(function(){ app.classList.remove("dz", "dzi"); void app.offsetWidth; app.classList.add("dzi"); setTimeout(function(){ app.classList.remove("dzi"); }, 520); }, 360);
+    if (!DUST.o && app.classList.contains("swo")){ app.classList.remove("swo", "l", "r"); return; }
+    var P; try{ P = dzParts(dzPaint(app), dir); }catch(e){ app.classList.remove("dz"); return; }
+    clearTimeout(DUST.safe); dzMask(app, dir === "l" ? "right" : "left", 105); app.classList.remove("dz", "dzi");
+    DUST.i = {t0: performance.now(), p: P};
+    dzLoop();
   }
+
 
   function render(h){ app.classList.remove("anim", "swo", "swi", "l", "r"); var DIN = SWD; if (SWD && !DUST_OK){ void app.offsetWidth; app.classList.add("swi", SWD); var d0 = SWD; setTimeout(function(){ app.classList.remove("swi", d0); }, 460); } SWD = ""; if (DIN && DUST_OK) setTimeout(function(){ dustIn(DIN); }, 0); app.innerHTML = (DEMO ? '<div class="demo">👀 Namuna rejimi — haqiqiy ma’lumotlar server ulanganda ko‘rinadi.</div>' : "") + h; window.scrollTo(0, 0);
     void app.offsetWidth; app.classList.add("anim"); countUp(); autoWrap(app); }
