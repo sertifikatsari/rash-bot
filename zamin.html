@@ -2238,7 +2238,7 @@
   }
 
 
-  function render(h){ app.classList.remove("anim", "swo", "swi", "l", "r"); var DIN = SWD; if (!DIN && DUST_OK) app.classList.remove("dz"); if (SWD && !DUST_OK){ void app.offsetWidth; app.classList.add("swi", SWD); var d0 = SWD; setTimeout(function(){ app.classList.remove("swi", d0); }, 460); } SWD = ""; if (DIN && DUST_OK) setTimeout(function(){ dustIn(DIN); }, 0); app.innerHTML = (DEMO ? '<div class="demo">👀 Namuna rejimi — haqiqiy ma’lumotlar server ulanganda ko‘rinadi.</div>' : "") + h; window.scrollTo(0, 0);
+  function render(h){ app.classList.remove("anim", "swo", "swi", "l", "r"); var DIN = SWD; if (!DIN && DUST_OK) app.classList.remove("dz"); if (SWD){ void app.offsetWidth; app.classList.add("swi", SWD); var d0 = SWD; setTimeout(function(){ app.classList.remove("swi", d0); }, 460); } SWD = ""; app.innerHTML = (DEMO ? '<div class="demo">👀 Namuna rejimi — haqiqiy ma’lumotlar server ulanganda ko‘rinadi.</div>' : "") + h; window.scrollTo(0, 0);
     void app.offsetWidth; app.classList.add("anim"); countUp(); autoWrap(app); }
   function countUp(){ Array.prototype.forEach.call(app.querySelectorAll(".k b"), function(el){ var t = el.textContent, m = t.match(/^(\d[\d ]*\d|\d)(.*)$/); if (!m) return; var v = +m[1].replace(/\s/g, ""); if (!v || v < 4) return;
       var st = performance.now(), d = 900; (function f(){ var p = Math.min(1, (performance.now() - st) / d), e = 1 - Math.pow(1 - p, 3); el.textContent = money(Math.round(v * e)) + m[2]; if (p < 1) requestAnimationFrame(f); })(); }); }
@@ -2314,7 +2314,7 @@
   (function(){ var ly = 0, tk = 0; window.addEventListener("scroll", function(){ if (tk) return; tk = requestAnimationFrame(function(){ tk = 0; var y = window.scrollY || 0, dy = y - ly;
     if (y < 40 || dy < -6) tb.classList.remove("mini"); else if (dy > 8) tb.classList.add("mini"); if (Math.abs(dy) > 6) ly = y; setTimeout(moveInd, 460); }); }, {passive: true}); })();
   function tab(t){ var bs0 = Array.prototype.slice.call(tb.querySelectorAll("button")), oi = -1, ni = -1; bs0.forEach(function(b, j){ if (b.classList.contains("on")) oi = j; if (b.dataset.t === t) ni = j; });
-    if (oi >= 0 && ni >= 0 && oi !== ni){ SWD = ni > oi ? "l" : "r"; app.classList.remove("swi", "l", "r", "dzi"); if (DUST_OK) dustOut(SWD); else app.classList.add("swo", SWD); }
+    if (oi >= 0 && ni >= 0 && oi !== ni){ SWD = ni > oi ? "l" : "r"; app.classList.remove("swi", "l", "r", "dzi"); app.classList.add("swo", SWD); }
     TAB = t; STACK = []; Array.prototype.forEach.call(tb.querySelectorAll("button"), function(b){ b.classList.toggle("on", b.dataset.t === t); }); moveInd();
     var f = {dash: vDash, groups: vGroups, students: vStudents, fin: vFin, more: vMore, teachers: vTeachers, today: vToday, msg: function(){ vMsg(); }, home: vHome, att: vAtt, pay: vPay, prof: vProf, center: function(){ vCenter(); }, courses: vCourses, gjob: vGJob, anketa: vAnketa, mysup: vMySup}[t];
     if (f) go(f); }
