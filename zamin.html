@@ -1032,7 +1032,7 @@
     "Bugun": ["Сегодня", "Today"], "Ertaga": ["Завтра", "Tomorrow"], "Guruhlar": ["Группы", "Groups"], "O‘quvchilar": ["Ученики", "Students"], "Xabar": ["Сообщение", "Message"],
     "Anketa": ["Анкета", "Profile form"], "Ustoz": ["Преподаватель", "Teacher"], "O‘quvchi": ["Ученик", "Student"], "Ota-ona": ["Родитель", "Parent"],
     "Ustozlik arizasi": ["Заявка преподавателя", "Teacher application"], "O‘quv markazi": ["Учебный центр", "Learning center"],
-    "Rolni almashtirish": ["Сменить роль", "Switch role"], "Sozlamalar": ["Настройки", "Settings"], "Tungi rejim": ["Тёмная тема", "Dark mode"], "Kunduzgi rejim": ["Светлая тема", "Light mode"],
+    "Rolni almashtirish": ["Сменить роль", "Switch role"], "Sozlamalar": ["Настройки", "Settings"], "Tungi rejim": ["Тёмная тема", "Dark mode"], "Chang animatsiyasi": ["Анимация пыли", "Dust animation"], "Kunduzgi rejim": ["Светлая тема", "Light mode"],
     "Yopish": ["Закрыть", "Close"], "Mening anketam": ["Моя анкета", "My profile"], "Ilova qulfi": ["Блокировка приложения", "App lock"], "yoqilgan": ["включена", "on"],
     "Ma’muriyat bilan bog‘lanish": ["Связаться с администрацией", "Contact the office"], "Ma’muriyat bilan yozishish": ["Написать администрации", "Chat with the office"],
     "Til": ["Язык", "Language"],
@@ -2112,6 +2112,7 @@
   /* «Chang» — sahifa haqiqiy ranglari va harflari bilan zarrachalarga aylanadi (karta foni, chegarasi, matn, emoji) */
   var DUST = {cv: null, cx: null, W: 0, H: 0, R: 1, img: null, buf: null, o: null, i: null, raf: 0, safe: 0, outEnd: 0};
   var DZ = {SW: 680, SWI: 480};
+  function dzOn(){ try{ if (localStorage.getItem("zm_dz") === "0") return false; }catch(e){} return DUST_OK; }      // sozlamalarda o‘chirib qo‘yish mumkin, odatda yoqilgan
   function dzCanvas(){
     var R = Math.min(window.devicePixelRatio || 1, 1.5), W = Math.ceil(innerWidth * R), H = Math.ceil(innerHeight * R);
     if (!DUST.cv){ DUST.cv = document.createElement("canvas"); DUST.cv.id = "dust"; document.body.appendChild(DUST.cv); }
@@ -2238,7 +2239,7 @@
   }
 
 
-  function render(h){ app.classList.remove("anim", "swo", "swi", "l", "r"); var DIN = SWD; if (!DIN && DUST_OK) app.classList.remove("dz"); if (SWD){ void app.offsetWidth; app.classList.add("swi", SWD); var d0 = SWD; setTimeout(function(){ app.classList.remove("swi", d0); }, 460); } SWD = ""; app.innerHTML = (DEMO ? '<div class="demo">👀 Namuna rejimi — haqiqiy ma’lumotlar server ulanganda ko‘rinadi.</div>' : "") + h; window.scrollTo(0, 0);
+  function render(h){ app.classList.remove("anim", "swo", "swi", "l", "r"); var DIN = SWD; if (!DIN && DUST_OK) app.classList.remove("dz"); if (DIN && dzOn()) setTimeout(function(){ dustIn(DIN); }, 0); if (SWD && !dzOn()){ void app.offsetWidth; app.classList.add("swi", SWD); var d0 = SWD; setTimeout(function(){ app.classList.remove("swi", d0); }, 460); } SWD = ""; app.innerHTML = (DEMO ? '<div class="demo">👀 Namuna rejimi — haqiqiy ma’lumotlar server ulanganda ko‘rinadi.</div>' : "") + h; window.scrollTo(0, 0);
     void app.offsetWidth; app.classList.add("anim"); countUp(); autoWrap(app); }
   function countUp(){ Array.prototype.forEach.call(app.querySelectorAll(".k b"), function(el){ var t = el.textContent, m = t.match(/^(\d[\d ]*\d|\d)(.*)$/); if (!m) return; var v = +m[1].replace(/\s/g, ""); if (!v || v < 4) return;
       var st = performance.now(), d = 900; (function f(){ var p = Math.min(1, (performance.now() - st) / d), e = 1 - Math.pow(1 - p, 3); el.textContent = money(Math.round(v * e)) + m[2]; if (p < 1) requestAnimationFrame(f); })(); }); }
@@ -2314,7 +2315,7 @@
   (function(){ var ly = 0, tk = 0; window.addEventListener("scroll", function(){ if (tk) return; tk = requestAnimationFrame(function(){ tk = 0; var y = window.scrollY || 0, dy = y - ly;
     if (y < 40 || dy < -6) tb.classList.remove("mini"); else if (dy > 8) tb.classList.add("mini"); if (Math.abs(dy) > 6) ly = y; setTimeout(moveInd, 460); }); }, {passive: true}); })();
   function tab(t){ var bs0 = Array.prototype.slice.call(tb.querySelectorAll("button")), oi = -1, ni = -1; bs0.forEach(function(b, j){ if (b.classList.contains("on")) oi = j; if (b.dataset.t === t) ni = j; });
-    if (oi >= 0 && ni >= 0 && oi !== ni){ SWD = ni > oi ? "l" : "r"; app.classList.remove("swi", "l", "r", "dzi"); app.classList.add("swo", SWD); }
+    if (oi >= 0 && ni >= 0 && oi !== ni){ SWD = ni > oi ? "l" : "r"; app.classList.remove("swi", "l", "r", "dzi"); if (dzOn()) dustOut(SWD); else app.classList.add("swo", SWD); }
     TAB = t; STACK = []; Array.prototype.forEach.call(tb.querySelectorAll("button"), function(b){ b.classList.toggle("on", b.dataset.t === t); }); moveInd();
     var f = {dash: vDash, groups: vGroups, students: vStudents, fin: vFin, more: vMore, teachers: vTeachers, today: vToday, msg: function(){ vMsg(); }, home: vHome, att: vAtt, pay: vPay, prof: vProf, center: function(){ vCenter(); }, courses: vCourses, gjob: vGJob, anketa: vAnketa, mysup: vMySup}[t];
     if (f) go(f); }
@@ -2339,7 +2340,8 @@
     var d = $("dr"), r = (ME && ME.roles) || [], h = '<div class="row" style="margin-bottom:14px"><img src="zamin_logo.png" style="width:52px;height:52px"><div><b>' + esc(ME && ME.name || "") + '</b><div class="sub drs">ZAMIN education</div></div></div>';
     if (r.length > 1) h += '<div class="sub" style="margin:6px 4px">Rolni almashtirish</div>' + r.map(function(x){ return '<button class="mi' + (x === ROLE ? " on" : "") + '" data-r="' + x + '"><span>' + {admin: "🛠", teacher: "👨‍🏫", support: "🧑‍🏫", guest: "👋", student: "🎓", parent: "👨‍👩‍👦"}[x] + '</span>' + {admin: "Administrator", teacher: "Ustoz", student: "O‘quvchi", parent: "Ota-ona", support: "Yordamchi ustoz", guest: "Mehmon"}[x] + '</button>'; }).join("");
     h += '<div class="sub" style="margin:14px 4px 6px">Sozlamalar</div>' + (r.indexOf("admin") >= 0 ? '<button class="mi" id="mset"><span>⚙️</span>Markaz sozlamalari</button>' : '') + (!r.length || ROLE === "guest" || r.some(function(x){ return x !== "admin"; }) ? '<button class="mi notr nolang" id="mlg"><span>🌐</span>Til · Язык <small style="color:var(--mut)">' + (LNAMES[LANG || "uz"] || "").replace(/^\S+\s/, "") + '</small></button>' : '') + ((r.indexOf("teacher") >= 0 || r.indexOf("applicant") >= 0) ? '<button class="mi" id="mpf"><span>📋</span>Mening anketam</button>' : '') + (r.indexOf("student") >= 0 ? '<button class="mi" id="mme"><span>✏️</span>Ma’lumotlarimni tahrirlash</button>' : '') + ((r.indexOf("admin") >= 0 || r.indexOf("teacher") >= 0) ? '<button class="mi" id="mlk"><span>🔐</span>Ilova qulfi' + (ME.lock ? ' <small style="color:var(--ok)">· yoqilgan</small>' : '') + '</button>' : '') + '<button class="mi" id="mth"><span>' + (theme() === "dark" ? "☀️" : "🌙") + '</span>' + (theme() === "dark" ? "Kunduzgi rejim" : "Tungi rejim") + '</button>' +
-         '<button class="mi" id="mwx"><span>🌦</span>Ob-havo effekti <small style="color:var(--mut)">' + (wxOn() ? "yoqilgan" : "o‘chirilgan") + '</small></button>' +
+         '<button class="mi" id="mdz"><span>✨</span>Chang animatsiyasi <small style="color:var(--mut)">' + (dzOn() ? "yoqilgan" : "o‘chirilgan") + '</small></button>' +
+      '<button class="mi" id="mwx"><span>🌦</span>Ob-havo effekti <small style="color:var(--mut)">' + (wxOn() ? "yoqilgan" : "o‘chirilgan") + '</small></button>' +
          (CA ? '<button class="mi" id="mca"><span>💬</span>Ma’muriyat bilan bog‘lanish</button>' : "") +
          (WEB ? '<div class="sub" style="margin:14px 4px 6px">Kompyuter</div>' + (PWA_ON ? '' : '<button class="mi" id="mpw"><span>📲</span>Ilova qilib o‘rnatish</button>') + '<button class="mi" id="mwo"><span>🚪</span>Chiqish (shu kompyuterdan)</button><button class="mi" id="mwa"><span>🧹</span>Barcha kompyuterlardan chiqish</button>'
               : (r.indexOf("admin") >= 0 || r.indexOf("teacher") >= 0) ? '<button class="mi" id="mweb"><span>🖥</span>Kompyuterda ochish</button>' : '') +
@@ -2357,6 +2359,7 @@
     if ($("mae")) $("mae").onclick = function(){ try{ localStorage.setItem("zm_ae", AE_ON ? "0" : "1"); }catch(e){} location.reload(); };
     if ($("mweb")) $("mweb").onclick = function(){ d.classList.remove("on"); webLinkSheet(); };
     if ($("mpw")) $("mpw").onclick = function(){ d.classList.remove("on"); pwaInstall(); };
+    if ($("mdz")) $("mdz").onclick = function(){ d.classList.remove("on"); var on = dzOn(); try{ localStorage.setItem("zm_dz", on ? "0" : "1"); }catch(e){} toast(on ? "✨ Chang animatsiyasi o‘chirildi" : "✨ Chang animatsiyasi yoqildi — bo‘limlar changga aylanib almashadi"); };
     if ($("mwx")) $("mwx").onclick = function(){ d.classList.remove("on"); var on = wxOn(); try{ localStorage.setItem("zm_wx_on", on ? "0" : "1"); }catch(e){} wxApply(); toast(on ? "🌦 Ob-havo effekti o‘chirildi" : "🌦 Ob-havo effekti yoqildi"); };
     if ($("mwo")) $("mwo").onclick = function(){ d.classList.remove("on"); confirmBox("Shu kompyuterdan chiqasizmi?", "Qayta kirish uchun botdan yangi havola olasiz.", "Chiqish", function(){ webOut(false); }); };
     if ($("mwa")) $("mwa").onclick = function(){ d.classList.remove("on"); confirmBox("Barcha kompyuterlardan chiqilsinmi?", "Siz kirgan barcha brauzerlar yopiladi (shu kompyuter ham).", "Chiqish", function(){ webOut(true); }); };
