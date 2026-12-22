@@ -2106,8 +2106,10 @@
       if (j && j.err === "PIN" && k !== "boot"){ PT = ""; try{ sessionStorage.removeItem("zm_pt"); }catch(e){} if (!document.getElementById("pinx")) pinScreen("need", function(){ location.reload(); }, j.kind); throw "🔐 Qulfni oching"; }
       return j; });
   }
-  var KEEPY = null, KEEPT = 0, ACTK = "", LASTK = "";
-  function load(k, x, cb){ var kk = k + "|" + JSON.stringify(x || {}); LASTK = kk; var keep = KEEPY !== null && Date.now() - KEEPT < 8000 && kk === ACTK;
+  var KEEPY = null, KEEPT = 0, ACTK = "", LASTK = "", RK = "", LOADY = null, NAVF = false;
+  function load(k, x, cb){ var kk = k + "|" + JSON.stringify(x || {}); LASTK = kk;
+    var sy0 = window.pageYOffset || document.documentElement.scrollTop || 0, samev = !NAVF && kk === RK && sy0 > 0; LOADY = samev ? sy0 : null;
+    var keep = samev || (KEEPY !== null && Date.now() - KEEPT < 8000 && kk === ACTK);
     var skt = setTimeout(function(){ if (keep) return; app.classList.remove("anim"); app.innerHTML = '<div class="sk" style="height:120px"></div><div class="sk"></div><div class="sk"></div><div class="sk" style="height:60px"></div>'; }, 140);
     var cb0 = cb; cb = function(d){ clearTimeout(skt); cb0(d); };
     spin(0); call(k, x).then(function(d){ spin(0); if (d && d.err) { clearTimeout(skt); toast("❗ " + d.err); return; } cb(d); }).catch(function(e){ clearTimeout(skt); spin(0); render('<div class="empty"><div>📡</div>' + esc(typeof e === "string" ? e : "Internet yoki server bilan aloqa yo‘q") + '<button class="btn gh" id="rt">🔄 Qayta urinish</button></div>'); var r = document.getElementById("rt"); if (r) r.onclick = function(){ load(k, x, cb); }; }); }
@@ -2251,14 +2253,14 @@
   }
 
 
-  function render(h){ app.classList.remove("anim", "swo", "swi", "l", "r"); var DIN = SWD; if (!DIN && DUST_OK) app.classList.remove("dz"); if (DIN && dzOn()) setTimeout(function(){ dustIn(DIN); }, 0); if (SWD && !dzOn()){ void app.offsetWidth; app.classList.add("swi", SWD); var d0 = SWD; setTimeout(function(){ app.classList.remove("swi", d0); }, 460); } SWD = ""; app.innerHTML = (DEMO ? '<div class="demo">👀 Namuna rejimi — haqiqiy ma’lumotlar server ulanganda ko‘rinadi.</div>' : "") + h; if (KEEPY !== null && Date.now() - KEEPT < 8000 && LASTK === ACTK){ var ky = KEEPY; KEEPY = null; window.scrollTo(0, ky); } else { KEEPY = null; window.scrollTo(0, 0); }
+  function render(h){ app.classList.remove("anim", "swo", "swi", "l", "r"); var DIN = SWD; if (!DIN && DUST_OK) app.classList.remove("dz"); if (DIN && dzOn()) setTimeout(function(){ dustIn(DIN); }, 0); if (SWD && !dzOn()){ void app.offsetWidth; app.classList.add("swi", SWD); var d0 = SWD; setTimeout(function(){ app.classList.remove("swi", d0); }, 460); } SWD = ""; app.innerHTML = (DEMO ? '<div class="demo">👀 Namuna rejimi — haqiqiy ma’lumotlar server ulanganda ko‘rinadi.</div>' : "") + h; var ky = (KEEPY !== null && Date.now() - KEEPT < 8000 && LASTK === ACTK) ? KEEPY : LOADY; KEEPY = null; LOADY = null; RK = LASTK; NAVF = false; window.scrollTo(0, ky || 0);
     void app.offsetWidth; app.classList.add("anim"); countUp(); autoWrap(app); }
   function countUp(){ Array.prototype.forEach.call(app.querySelectorAll(".k b"), function(el){ var t = el.textContent, m = t.match(/^(\d[\d ]*\d|\d)(.*)$/); if (!m) return; var v = +m[1].replace(/\s/g, ""); if (!v || v < 4) return;
       var st = performance.now(), d = 900; (function f(){ var p = Math.min(1, (performance.now() - st) / d), e = 1 - Math.pow(1 - p, 3); el.textContent = money(Math.round(v * e)) + m[2]; if (p < 1) requestAnimationFrame(f); })(); }); }
   function $(id){ return document.getElementById(id); }
   function on(sel, fn){ Array.prototype.forEach.call(app.querySelectorAll(sel), function(b){ b.onclick = function(ev){ fn(b, ev); }; }); }
-  function go(fn){ STACK.push(fn); fn(); backBtn(); }
-  function back(){ STACK.pop(); var f = STACK[STACK.length - 1]; if (f) f(); else tab(TAB); backBtn(); }
+  function go(fn){ NAVF = true; LOADY = null; STACK.push(fn); fn(); backBtn(); }
+  function back(){ NAVF = true; LOADY = null; STACK.pop(); var f = STACK[STACK.length - 1]; if (f) f(); else tab(TAB); backBtn(); }
   setTimeout(function(){ var b = $("pvb"); if (b) b.onclick = function(){ pvSet(!PV); }; }, 0);
   setTimeout(function(){ var b = $("rfb"); if (!b) return; b.onclick = function(){ hap("light"); b.classList.remove("rot"); void b.offsetWidth; b.classList.add("rot"); setTimeout(function(){ b.classList.remove("rot"); }, 750); if (DEMO) return toast("👀 Namuna rejimi"); toast("🔄 Yangilanmoqda…"); reload(); }; }, 0);
   function backBtn(){ var b = STACK.length > 1; $("back").classList.toggle("on", b); sheetSync(); }
