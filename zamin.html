@@ -116,7 +116,7 @@
   html[data-th=dark] .seg button.on.st{background:rgba(34,197,94,.2);color:#86EFAC}html[data-th=dark] .seg button.on.sc{background:rgba(245,158,11,.2);color:#FCD34D}html[data-th=dark] .seg button.on.sy{background:rgba(239,68,68,.2);color:#FCA5A5}
   .sumr{padding:9px 12px;border-radius:13px;margin-top:7px;font-size:13px}.sumr b{display:block;margin-bottom:2px}.sumr span{color:var(--mut)}.sumr.g{background:rgba(34,197,94,.12)}.sumr.r{background:rgba(239,68,68,.12)}.sumr.w{background:rgba(245,158,11,.13)}
   .btn.big{height:56px;font-size:16.5px}.seg.sm3 button{font-size:12px;padding:10px 2px}
-  .abr.done{opacity:.72}.abg{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 4px}.abb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}.abb .btn{flex:1;min-width:0;text-decoration:none;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+  .abc.done{opacity:.72}.abg{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 4px}.abb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}.abb .btn{margin:0!important;flex:1;min-width:0;text-decoration:none;display:flex;align-items:center;justify-content:center;white-space:nowrap}
   .prs{padding:10px 12px}.prr{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--gb)}.prr>b{width:30px;height:30px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px}
   .prr.g>b{background:rgba(34,197,94,.14)}.prr.w>b{background:rgba(245,158,11,.16)}.prr.r>b{background:rgba(239,68,68,.14)}.prr .nm{font-weight:800;font-size:13.5px}.prr .ds{font-size:12px;color:var(--mut)}
   #pinx{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#0A1E46,#02398A 55%,#0B47A8);color:#fff;animation:fin .35s ease}
@@ -2096,12 +2096,14 @@
       if (j && j.err === "PIN" && k !== "boot"){ PT = ""; try{ sessionStorage.removeItem("zm_pt"); }catch(e){} if (!document.getElementById("pinx")) pinScreen("need", function(){ location.reload(); }, j.kind); throw "🔐 Qulfni oching"; }
       return j; });
   }
-  function load(k, x, cb){ var skt = setTimeout(function(){ app.classList.remove("anim"); app.innerHTML = '<div class="sk" style="height:120px"></div><div class="sk"></div><div class="sk"></div><div class="sk" style="height:60px"></div>'; }, 140);
+  var KEEPY = null, KEEPT = 0, ACTK = "", LASTK = "";
+  function load(k, x, cb){ var kk = k + "|" + JSON.stringify(x || {}); LASTK = kk; var keep = KEEPY !== null && Date.now() - KEEPT < 8000 && kk === ACTK;
+    var skt = setTimeout(function(){ if (keep) return; app.classList.remove("anim"); app.innerHTML = '<div class="sk" style="height:120px"></div><div class="sk"></div><div class="sk"></div><div class="sk" style="height:60px"></div>'; }, 140);
     var cb0 = cb; cb = function(d){ clearTimeout(skt); cb0(d); };
     spin(0); call(k, x).then(function(d){ spin(0); if (d && d.err) { clearTimeout(skt); toast("❗ " + d.err); return; } cb(d); }).catch(function(e){ clearTimeout(skt); spin(0); render('<div class="empty"><div>📡</div>' + esc(typeof e === "string" ? e : "Internet yoki server bilan aloqa yo‘q") + '<button class="btn gh" id="rt">🔄 Qayta urinish</button></div>'); var r = document.getElementById("rt"); if (r) r.onclick = function(){ load(k, x, cb); }; }); }
   function act(d, done, fail){
-    if (DEMO){ toast("👀 Namuna rejimi: o‘zgarish saqlanmaydi"); if (done) done({ok: 1}); return; }
-    spin(1); call("do", {d: d}).then(function(r){ spin(0); if (r.err){ toast("❗ " + r.err); if (fail) fail(r); return; } toast("✅ " + (r.msg || "Saqlandi")); hap("medium"); if (done) done(r); })
+    if (DEMO){ toast("👀 Namuna rejimi: o‘zgarish saqlanmaydi"); ACTK = LASTK; KEEPY = window.pageYOffset || document.documentElement.scrollTop || 0; KEEPT = Date.now(); if (done) done({ok: 1}); return; }
+    spin(1); call("do", {d: d}).then(function(r){ spin(0); if (r.err){ toast("❗ " + r.err); if (fail) fail(r); return; } toast("✅ " + (r.msg || "Saqlandi")); hap("medium"); ACTK = LASTK; KEEPY = window.pageYOffset || document.documentElement.scrollTop || 0; KEEPT = Date.now(); if (done) done(r); })
       .catch(function(e){ spin(0); toast("❗ " + (typeof e === "string" ? e : "Aloqa xatosi")); if (fail) fail(e); });
   }
   /* --- ekran va navigatsiya --- */
@@ -2239,7 +2241,7 @@
   }
 
 
-  function render(h){ app.classList.remove("anim", "swo", "swi", "l", "r"); var DIN = SWD; if (!DIN && DUST_OK) app.classList.remove("dz"); if (DIN && dzOn()) setTimeout(function(){ dustIn(DIN); }, 0); if (SWD && !dzOn()){ void app.offsetWidth; app.classList.add("swi", SWD); var d0 = SWD; setTimeout(function(){ app.classList.remove("swi", d0); }, 460); } SWD = ""; app.innerHTML = (DEMO ? '<div class="demo">👀 Namuna rejimi — haqiqiy ma’lumotlar server ulanganda ko‘rinadi.</div>' : "") + h; window.scrollTo(0, 0);
+  function render(h){ app.classList.remove("anim", "swo", "swi", "l", "r"); var DIN = SWD; if (!DIN && DUST_OK) app.classList.remove("dz"); if (DIN && dzOn()) setTimeout(function(){ dustIn(DIN); }, 0); if (SWD && !dzOn()){ void app.offsetWidth; app.classList.add("swi", SWD); var d0 = SWD; setTimeout(function(){ app.classList.remove("swi", d0); }, 460); } SWD = ""; app.innerHTML = (DEMO ? '<div class="demo">👀 Namuna rejimi — haqiqiy ma’lumotlar server ulanganda ko‘rinadi.</div>' : "") + h; if (KEEPY !== null && Date.now() - KEEPT < 8000 && LASTK === ACTK){ var ky = KEEPY; KEEPY = null; window.scrollTo(0, ky); } else { KEEPY = null; window.scrollTo(0, 0); }
     void app.offsetWidth; app.classList.add("anim"); countUp(); autoWrap(app); }
   function countUp(){ Array.prototype.forEach.call(app.querySelectorAll(".k b"), function(el){ var t = el.textContent, m = t.match(/^(\d[\d ]*\d|\d)(.*)$/); if (!m) return; var v = +m[1].replace(/\s/g, ""); if (!v || v < 4) return;
       var st = performance.now(), d = 900; (function f(){ var p = Math.min(1, (performance.now() - st) / d), e = 1 - Math.pow(1 - p, 3); el.textContent = money(Math.round(v * e)) + m[2]; if (p < 1) requestAnimationFrame(f); })(); }); }
@@ -4018,13 +4020,13 @@
         o.querySelector("#mgo").onclick = function(){ var t = o.querySelector("#mtx").value.trim(); if (t.length < 3) return toast("❗ Xabar matnini yozing"); act({a: "msg_one", uid: sid, to: to, text: t}, function(){ c(); }); }; }); }
   function vAbsent(){
     load("absent", {day: ADAY}, function(d){
-      ADAY = d.day;
+      ADAY = d.day; LASTK = "absent|" + JSON.stringify({day: ADAY});
       var isT = d.day === ME.today, left = d.n - d.called;
       var h = '<div class="row"><div class="sp"><h2 style="margin:0">🚫 Kelmaganlar</h2><p class="sub" style="margin:2px 0 0">' + (isT ? "Bugun" : d.day.split("-").reverse().join(".")) + '</p></div><input type="date" id="ad" value="' + d.day + '" style="width:140px;margin:0"></div>' +
         '<div class="kp" style="margin-top:12px"><div class="k"><small>🚫 Kelmagan</small><b>' + d.n + '</b><i>' + (d.n ? "o‘quvchi" : "hamma keldi 🎉") + '</i></div><div class="k"><small>📞 Gaplashish kerak</small><b style="color:' + (left ? "var(--bad)" : "var(--ok)") + '">' + left + '</b><i>' + d.called + ' tasi bilan gaplashildi</i></div></div>';
       if (d.pend.length) h += '<h3>⏳ Davomat hali olinmagan</h3><div class="card">' + d.pend.map(function(x){ return '<div class="li"><div class="av">📅</div><div class="sp"><div class="nm">' + esc(x.g) + ' · ' + esc(x.t || "") + '</div><div class="ds">👨‍🏫 ' + esc(x.teacher || "Ustoz yo‘q") + ' · ' + x.marked + '/' + x.n + ' belgilangan</div></div><button class="btn sm" data-poke="' + x.gid + '">🔔 Eslatish</button></div>'; }).join("") + '</div><p class="sub">Ustozlarga dars boshlangach 10 va 40 daqiqada avtomatik eslatma boradi; 40 daqiqada sizga ham xabar keladi.</p>';
       h += d.rows.length ? '<h3>👥 Ro‘yxat</h3>' + d.rows.map(function(r, i){
-          return '<div class="card abr' + (r.call ? " done" : "") + '"><div class="row"><div class="av" style="' + (r.call ? "" : "background:rgba(239,68,68,.12);color:var(--bad)") + '">' + (r.call ? "✅" : esc(ini(r.name))) + '</div><div class="sp"><div class="nm" style="font-weight:800" data-s="' + r.uid + '">' + esc(r.name) + '</div><div class="ds" style="font-size:12.5px;color:var(--mut)">' + esc(r.g) + (r.teacher ? ' · ' + esc(r.teacher) : '') + '</div></div></div>' +
+          return '<div class="card abc' + (r.call ? " done" : "") + '"><div class="row"><div class="av" style="' + (r.call ? "" : "background:rgba(239,68,68,.12);color:var(--bad)") + '">' + (r.call ? "✅" : esc(ini(r.name))) + '</div><div class="sp"><div class="nm" style="font-weight:800" data-s="' + r.uid + '">' + esc(r.name) + '</div><div class="ds" style="font-size:12.5px;color:var(--mut)">' + esc(r.g) + (r.teacher ? ' · ' + esc(r.teacher) : '') + '</div></div></div>' +
             '<div class="abg">' + (r.row > 1 ? '<span class="bd bad">🔁 ' + r.row + ' marta ketma-ket</span>' : '') + (r.pre ? '<span class="bd ok">📝 Oldindan aytgan' + (r.why ? ': ' + esc(r.why) : '') + '</span>' : '') + (r.soon ? '<span class="bd n">hali belgilanmagan</span>' : '') + (r.call ? '<span class="bd ok">📞 ' + esc(r.call) + '</span>' : '') + '</div>' +
             '<div class="kv" style="font-size:13px"><span>👨‍👩‍👦 ' + esc(r.pname || "Ota-ona") + '</span><b>' + (r.pph ? esc(r.pph) : "raqam yo‘q") + '</b></div>' +
             '<div class="abb">' + (r.pph ? '<a class="btn sm" href="tel:' + esc(r.pph) + '">📞 Ota-ona</a>' : '<button class="btn sm" disabled>📞 —</button>') + (r.ph ? '<a class="btn sm gh" style="text-decoration:none" href="tel:' + esc(r.ph) + '">📱 O‘quvchi</a>' : '') +
