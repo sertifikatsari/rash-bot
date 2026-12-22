@@ -830,8 +830,10 @@
   var tg = window.Telegram && Telegram.WebApp; try{ tg.ready(); tg.expand(); }catch(e){}
   var P = new URLSearchParams(location.search), API = (P.get("api") || "").replace(/\/$/, ""), INIT = (tg && tg.initData) || "";
   // BotFather «Open» tugmasi (doimiy manzil) orqali ochilganda ham server manzili ma'lum bo'lsin: oxirgi ma'lum manzil eslab qolinadi
-  try{ if (API) localStorage.setItem("zm_api", API); else API = localStorage.getItem("zm_api") || ""; }catch(e){}
-  var WL = P.get("wl") || "", WS = ""; try{ WS = localStorage.getItem("zm_ws") || ""; }catch(e){}
+  function ck(n){ try{ var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : ""; }catch(e){ return ""; } }
+  function cks(n, v){ try{ document.cookie = n + "=" + encodeURIComponent(v || "") + "; max-age=" + (v ? 31536000 : 0) + "; path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : ""); }catch(e){} }
+  try{ if (API) localStorage.setItem("zm_api", API); else API = localStorage.getItem("zm_api") || ck("zm_api") || ""; if (API) cks("zm_api", API); }catch(e){}
+  var WL = P.get("wl") || "", WS = ""; try{ WS = localStorage.getItem("zm_ws") || ck("zm_ws") || ""; if (WS) cks("zm_ws", WS); }catch(e){}
   var WEB = !INIT && !!API && !!(WL || WS);                 // kompyuter brauzerida (Telegramsiz) ochilgan: bir martalik havola orqali kirish
   if (!INIT && !(tg && tg.platform && tg.platform !== "unknown")) document.documentElement.classList.add("web");
   var DEMO = !(API && (INIT || WEB)), CA = P.get("ca") || "", PT = ""; try{ PT = sessionStorage.getItem("zm_pt") || ""; }catch(e){}
@@ -2337,6 +2339,20 @@
   function pwaInstall(){
     if (PWA_EV){ PWA_EV.prompt(); PWA_EV.userChoice.then(function(){ PWA_EV = null; }); return; }
     var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent), dsk = !ios && !/Android/i.test(navigator.userAgent);
+    if (INIT){                                                   // Telegram ichida: ilova brauzer orqali o'rnatiladi (Telegramga bog'liq bo'lmasligi uchun)
+      sheet('<h2>📲 Ilovani o‘rnatish</h2><p class="sub" style="line-height:1.6">Ilova <b>Telegramsiz, alohida ilova</b> bo‘lib o‘rnatiladi — bosh ekranda o‘z belgisi bilan, to‘liq ekranda ochiladi.</p>' +
+        '<div class="wst"><div><b>1</b><span>Pastdagi tugma <b>brauzerni</b> ochadi</span></div><div><b>2</b><span>' + (ios ? 'Safari’da <b>Ulashish ⬆️ → «Bosh ekranga qo‘shish»</b>' : 'Chiqqan <b>«O‘rnatish»</b> tugmasini bosing') + '</span></div><div><b>3</b><span>Bosh ekrandagi <b>ZAMIN</b> belgisini bosing — tayyor</span></div></div>' +
+        '<button class="btn" id="pwb">🌐 Brauzerda ochish</button><p class="sub" style="font-size:12.5px;margin-top:8px">Havola 5 daqiqa amal qiladi va faqat sizga tegishli.</p>', function(o, c){
+          o.querySelector("#pwb").onclick = function(){
+            act({a: "web_url"}, function(r){
+              if (!r || !r.url) return toast("Namuna rejimida ishlamaydi");
+              c(); var u = r.url + "&inst=1";
+              try{ tg.openLink(u, {try_browser: true}); }catch(e){ try{ window.open(u, "_blank"); }catch(e2){ location.href = u; } }
+            });
+          };
+        });
+      return;
+    }
     sheet('<h2>📲 Ilova qilib o‘rnatish</h2><p class="sub" style="line-height:1.6">' + (ios
       ? 'Safari’da pastdagi <b>Ulashish</b> (⬆️) tugmasini bosing → <b>«Bosh ekranga qo‘shish»</b>.'
       : dsk
@@ -2348,32 +2364,22 @@
 
   /* --- pastdan «Ilovani o‘rnatish» tugmasi (hamma rollar) --- */
   (function(){
-    var inTg = !!(tg && tg.initData), ib = null, tgOK = false;
+    var ib = null, INST_ = function(){ return P.get("inst") === "1"; };
     function seen(){ try{ var t = +localStorage.getItem("zm_ib") || 0; return t && Date.now() - t < 7 * 864e5; }catch(e){ return false; } }
     function hide(rem){ if (!ib) return; ib.classList.remove("on"); setTimeout(function(){ if (ib && ib.parentNode) ib.style.display = "none"; }, 350); if (rem){ try{ localStorage.setItem("zm_ib", String(Date.now())); }catch(e){} } }
     function place(){ var n = $("tb"), r = n && n.getBoundingClientRect(), b = 16; if (r && r.height && r.top > innerHeight * .5 && r.width > r.height && getComputedStyle(n).display !== "none") b = Math.max(16, innerHeight - r.top + 10); ib.style.bottom = b + "px"; }
     function show(){
-      if (ib || PWA_ON || seen()) return;
+      if (ib || PWA_ON || (seen() && !INST_())) return;
       ib = document.createElement("div"); ib.id = "ib";
       ib.innerHTML = '<div class="ii"></div><div class="it"><b>Ilovani o‘rnating</b><small>Bosh ekranda belgi bo‘ladi, bir bosishda ochiladi</small></div><button class="ig">📲 O‘rnatish</button><button class="ix" aria-label="Yopish">✕</button>';
       document.body.appendChild(ib); ib.style.display = "flex"; place(); void ib.offsetWidth; ib.classList.add("on");
       ib.querySelector(".ix").onclick = function(){ hide(true); };
-      ib.querySelector(".ig").onclick = function(){
-        hap("light");
-        if (inTg && tgOK){ try{ tg.addToHomeScreen(); return; }catch(e){} }
-        pwaInstall();
-        if (PWA_EV) hide(false);
-      };
+      ib.querySelector(".ig").onclick = function(){ hap("light"); pwaInstall(); if (PWA_EV) hide(false); };
       window.addEventListener("resize", place); setTimeout(place, 700); setTimeout(place, 1600);
     }
-    try{ tg && tg.onEvent && tg.onEvent("homeScreenAdded", function(){ toast("✅ Ilova bosh ekranga qo‘shildi"); hide(true); }); }catch(e){}
-    function go2(){ setTimeout(show, 3200); }
+    var INST = P.get("inst") === "1";
     if (PWA_ON) return;
-    if (inTg){
-      try{ tgOK = !!(tg.isVersionAtLeast && tg.isVersionAtLeast("8.0") && tg.addToHomeScreen); }catch(e){}
-      if (tgOK && tg.checkHomeScreenStatus){ try{ tg.checkHomeScreenStatus(function(st){ if (st === "added") return; if (st === "unsupported") tgOK = false; go2(); }); }catch(e){ go2(); } }
-      else go2();
-    } else go2();
+    setTimeout(show, INST ? 700 : 3200);
   })();
   /* --- menyu (☰) --- */
   $("mb").onclick = function(){
@@ -2383,7 +2389,8 @@
          '<button class="mi" id="mdz"><span>✨</span>Chang animatsiyasi <small style="color:var(--mut)">' + (dzOn() ? "yoqilgan" : "o‘chirilgan") + '</small></button>' +
       '<button class="mi" id="mwx"><span>🌦</span>Ob-havo effekti <small style="color:var(--mut)">' + (wxOn() ? "yoqilgan" : "o‘chirilgan") + '</small></button>' +
          (CA ? '<button class="mi" id="mca"><span>💬</span>Ma’muriyat bilan bog‘lanish</button>' : "") +
-         (WEB ? '<div class="sub" style="margin:14px 4px 6px">Kompyuter</div>' + (PWA_ON ? '' : '<button class="mi" id="mpw"><span>📲</span>Ilova qilib o‘rnatish</button>') + '<button class="mi" id="mwo"><span>🚪</span>Chiqish (shu kompyuterdan)</button><button class="mi" id="mwa"><span>🧹</span>Barcha kompyuterlardan chiqish</button>'
+         (PWA_ON ? '' : '<button class="mi" id="mpw"><span>📲</span>Ilovani o‘rnatish</button>') +
+         (WEB ? '<div class="sub" style="margin:14px 4px 6px">Kompyuter</div>' + '<button class="mi" id="mwo"><span>🚪</span>Chiqish (shu kompyuterdan)</button><button class="mi" id="mwa"><span>🧹</span>Barcha kompyuterlardan chiqish</button>'
               : (r.indexOf("admin") >= 0 || r.indexOf("teacher") >= 0) ? '<button class="mi" id="mweb"><span>🖥</span>Kompyuterda ochish</button>' : '') +
          '<button class="mi" id="mcl"><span>✕</span>Yopish</button>';
     $("drm").innerHTML = h; d.classList.add("on");
@@ -2424,7 +2431,11 @@
         [d.ndebt_today, "🔔", "Bugun darsga keladigan qarzdorlar", "Darsda to‘lov haqida gaplashing", "debt_today"],
         [d.ndebt, "💸", "Qarzdorlar", M(d.debt) + " so‘m", "debt"],
         [d.inc, "⚠️", "Ma’lumoti to‘liq emas", "Telefon yoki ota-ona ma’lumoti yo‘q", "inc"]
-      ].filter(function(x){ return x[0] > 0; });
+      ].filter(function(x){ return x[0] > 0 && x[4] !== "leads" && x[4] !== "rcpts"; });
+      var main3 = [[d.nabs || 0, "🚫", "Bugun darsga kelmaganlar", d.nabs ? "Ota-onasi bilan gaplashing" : "Hamma keldi yoki gaplashilgan", "absent"],
+        [d.leads || 0, "📥", "Yangi lidlar", d.leads ? "Kursga yozilganlar — qo‘ng‘iroq qiling" : "Yangi lid yo‘q", "leads"],
+        [d.nrc || 0, "💳", "To‘lov cheklari", d.nrc ? "Tekshirib, tasdiqlang" : "Tasdiqlanmagan chek yo‘q", "rcpts"]];
+      var tdRow = function(x){ return '<div class="li" data-todo="' + x[4] + '"><div class="av">' + x[1] + '</div><div class="sp"><div class="nm">' + x[2] + '</div><div class="ds">' + x[3] + '</div></div><span class="bd ' + (!x[0] ? "ok" : (x[4] === "debt" || x[4] === "inc") ? "bad" : "wr") + '">' + x[0] + '</span></div>'; };
       var pc = d.expected ? Math.round(100 * d.income / d.expected) : 0;
       var h = '<div class="dhd"><div><h2>Assalomu alaykum</h2><p class="sub">' + esc(ME.today.split("-").reverse().join(".")) + ' · ' + esc(ME.name || "") + '</p></div></div>' + holB() +
         '<div class="bigact"><button class="ba ba-pay" id="dpay"><span class="bai">' + svg("coin") + '</span><span class="bat"><b>To‘lov qabul qilish</b><small>' + (d.nrc ? d.nrc + ' ta chek tasdiq kutmoqda' : 'Naqd, karta yoki o‘tkazma') + '</small></span><span class="bar2">›</span></button>' +
@@ -2433,12 +2444,11 @@
         '<div class="k hero dprog" data-go="fin"><div class="row"><div class="sp"><small>💰 ' + ymName(d.ym) + ' to‘lovlari</small><b>' + (PV ? pc + '% yig‘ildi' : money(d.income) + ' so‘m') + '</b></div>' +
         '<span class="dpc">' + (PV ? (d.ndebt ? d.ndebt + ' ta to‘lamagan' : 'Hamma to‘lagan') : pc + '%') + '</span></div>' +
         '<div class="bar" style="background:rgba(255,255,255,.2)"><i style="width:' + Math.min(100, pc) + '%;background:#fff"></i></div></div>';
-      h += '<h3>📌 Bugungi ishlar</h3><div class="card">' + (todo.length ? todo.map(function(x){ return '<div class="li" data-todo="' + x[4] + '"><div class="av">' + x[1] + '</div><div class="sp"><div class="nm">' + x[2] + '</div><div class="ds">' + x[3] + '</div></div><span class="bd ' + (x[4] === "debt" || x[4] === "inc" ? "bad" : "wr") + '">' + x[0] + '</span></div>'; }).join("")
-        : '<div class="empty" style="padding:12px"><div>✅</div>Hammasi joyida — bugun shoshilinch ish yo‘q</div>') + '</div>';
+      h += '<h3>📌 Bugungi ishlar</h3><div class="card">' + main3.map(tdRow).join("") + '</div>';
       var Q = [["snew", "stu", "O‘quvchi qo‘shish"], ["tnew", "tch", "Ustoz qo‘shish"], ["gnew", "grp", "Guruh ochish"], ["pay", "coin", "To‘lov qabul qilish"],
-               ["msg", "mail", "Xabar yuborish"], ["leads", "inbox", "Lidlar"], ["left", "down", "Ketganlar"], ["report", "chart", "Oylik hisobot"], ["today", "cal", "Davomat"], ["absent", "user", "Kelmaganlar"], ["rcpts", "pay", "To‘lov cheklari"], ["fb", "inbox", "Fikrlar"], ["center", "book", "Kurslar va markaz"]];
+               ["msg", "mail", "Xabar yuborish"], ["left", "down", "Ketganlar"], ["report", "chart", "Oylik hisobot"], ["today", "cal", "Davomat"], ["fb", "inbox", "Fikrlar"], ["center", "book", "Kurslar va markaz"]];
       h += NB;
-      h += '<details class="more"' + (DMORE ? ' open' : '') + '><summary><span>Boshqa amallar</span><small>' + Q.length + ' ta</small></summary><div class="qa">' + Q.map(function(x){ return '<button data-q="' + x[0] + '"><span class="ic">' + svg(x[1]) + '</span>' + x[2] + '</button>'; }).join("") + '</div></details>';
+      h += '<details class="more"' + (DMORE ? ' open' : '') + '><summary><span>Boshqa amallar</span><small>' + Q.length + ' ta' + (todo.length ? ' · ' + todo.length + ' ish' : '') + '</small></summary>' + (todo.length ? '<div class="sub" style="margin:10px 4px 6px">📋 Boshqa ishlar</div><div class="card">' + todo.map(tdRow).join("") + '</div>' : '') + '<div class="qa">' + Q.map(function(x){ return '<button data-q="' + x[0] + '"><span class="ic">' + svg(x[1]) + '</span>' + x[2] + '</button>'; }).join("") + '</div></details>';
       render(h); newsFill(); holBind();
       if ($("dpay")) $("dpay").onclick = pickStudentForPay;
       if ($("datt")) $("datt").onclick = function(){ go(vToday); };
@@ -4851,7 +4861,7 @@
         {id: 1, uid: 6002, name: "Rahimova Malika", who: "O‘quvchi", gs: ["Matematika 7-sinf"], cat: "taklif", text: "Shanba kuni qo‘shimcha masala yechish darsi bo‘lsa.", rate: {}, at: Date.now() / 1000 - 86400 * 2, seen: 1, reply: "Yaxshi taklif, ustoz bilan gaplashamiz."}]};
     if (k === "boot") return {myprof: {prof: DPROF[12], bio: "", fan: "Matematika", score: 45, st: "ok"}, uid: 1, name: "Administrator Zamin", roles: ["admin", "teacher", "student", "parent", "support", "guest"], center: "ZAMIN education", days: ["Du", "Se", "Chor", "Pay", "Ju", "Sha", "Yak"], ym: ym, hols: (function(){ var o = {}, b = new Date(), f = function(k, t){ var x = new Date(b.getTime() + k * 86400000).toISOString().slice(0, 10); o[x] = t; }; f(4, "Konstitutsiya kuni"); f(23, "Yangi yil ta’tili"); f(24, "Yangi yil ta’tili"); f(25, "Yangi yil ta’tili"); return o; })(), today: new Date().toISOString().slice(0, 10),
       leave: {pul: "To‘lov qimmat", vaqt: "Vaqt to‘g‘ri kelmadi", sifat: "Sifatdan norozi", ustoz: "Ustozdan norozi", kochdi: "Ko‘chib ketdi", boshqa_markaz: "Boshqa markazga o‘tdi", tugatdi: "Kursni tugatdi", oqish: "Maktab/o‘qish bilan band", sogliq: "Sog‘lig‘i sababli", qiziqish: "Qiziqishi yo‘qoldi", natija: "Natija ko‘rmadi", intizom: "Intizom (markaz chiqardi)", boshqa: "Boshqa sabab"}, lead_st: {n: "Yangi", a: "Bog‘lanildi", s: "Sinov darsi", g: "Guruhga qo‘shildi", r: "Rad etdi"}, sets: {card: "8600 1234 5678 9012", owner: "Zamin Education MChJ", payinfo: "", phone: "+998 70 061 60 00", addr: ""}};
-    if (k === "dash") return {njob: 2, multi: 3, seats: S.length + 3, ndebt_today: 3, ym: ym, students: S.length, groups: G.length, pending: 1, leads: 4, today: [{gid: 2, g: "Matematika 7-sinf", t: "15:30", room: "105", n: 5, marked: 3, done: false, teacher: "Olimov Rustam"}, {gid: 3, g: "IELTS 6+", t: "17:00", room: "202", n: 4, marked: 0, done: false, teacher: "Saidova Kamola"}],
+    if (k === "dash") return {njob: 2, nabs: 3, multi: 3, seats: S.length + 3, ndebt_today: 3, ym: ym, students: S.length, groups: G.length, pending: 1, leads: 4, today: [{gid: 2, g: "Matematika 7-sinf", t: "15:30", room: "105", n: 5, marked: 3, done: false, teacher: "Olimov Rustam"}, {gid: 3, g: "IELTS 6+", t: "17:00", room: "202", n: 4, marked: 0, done: false, teacher: "Saidova Kamola"}],
       att: {pct: 87, hw: 79}, income: 6150000, expected: 8350000, debt: 1750000, ndebt: 5, joined: 4, left: 1, teachers: 2, tpend: 1, inc: 2, abs: 1, nabs: 4, nfb: 2, nrc: 2, hist: [[ymShift(ym, -5), 5200000, 2100000], [ymShift(ym, -4), 5900000, 2200000], [ymShift(ym, -3), 6400000, 2300000], [ymShift(ym, -2), 7100000, 2600000], [ymShift(ym, -1), 7800000, 2500000], [ym, 6150000, 1900000]]};
     if (k === "jobs") return {st: {new: "🆕 Yangi", seen: "👀 Ko‘rildi", invite: "📅 Suhbatga chaqirildi", ok: "✅ Qabul qilindi", no: "❌ Rad etildi"}, cnt: {new: 2, invite: 1}, list: [
       {id: 1, nf: 2, works: "45-maktab (2021–2023), «Bright» o‘quv markazi (2023–hozir)", name: "Rasulova Dilfuza", phone: "+998 90 111 22 33", pos: "Ustoz", fan: "Ingliz tili", age: "26", edu: "UzSWLU, ingliz filologiyasi", exp: "Maktabda 3 yil, IELTS 7.5", about: "Bolalar bilan ishlashni yaxshi ko‘raman, CEFR C1 sertifikatim bor.", st: "new", at: Date.now() / 1000 - 7200},
@@ -4991,21 +5001,45 @@
     if ($("dshow")) $("dshow").onclick = function(){ tb.style.display = ""; document.body.style.paddingBottom = ""; start(); };
   }
   var DEMO_FORCE = false; try{ DEMO_FORCE = localStorage.getItem("zm_demo") === "1"; }catch(e){}
+  var PAIRT = 0;
   function webScreen(why){
-    WS = ""; try{ localStorage.removeItem("zm_ws"); }catch(e){}
+    WS = ""; try{ localStorage.removeItem("zm_ws"); }catch(e){} cks("zm_ws", "");
     tb.style.display = "none"; document.body.style.paddingBottom = "20px"; document.documentElement.classList.add("weblogin");
-    app.innerHTML = '<div class="card wlg"><img src="zamin_logo.png"><h2>🖥 ZAMIN — kompyuterda kirish</h2>' + (why ? '<div class="card" style="background:var(--wrb);border-color:#FCD34D;font-size:13.5px">' + esc(why) + '</div>' : '') +
-      '<div class="wst"><div><b>1</b><span>Telegram’da <b>ZAMIN</b> botini oching</span></div><div><b>2</b><span>«<b>🖥 Kompyuterda ochish</b>» tugmasini bosing<br><small>yoki /kompyuter deb yozing</small></span></div>' +
-      '<div><b>3</b><span>Bot yuborgan «🖥 Brauzerda ochish» tugmasini <b>shu kompyuterdagi</b> Telegram’da bosing</span></div></div>' +
-      '<div class="card" style="margin:12px 0 10px"><b>🔗 Havolani shu yerga qo‘yish</b><p class="sub" style="font-size:12.5px;line-height:1.5;margin:4px 0 8px">Bot yuborgan «🖥 Brauzerda ochish» tugmasini <b>uzoq bosing → Copy / Nusxa olish</b>, so‘ng shu yerga qo‘yib «Kirish» ni bosing. (O‘rnatilgan ilovada va iPhone da shu usul qulay.)</p><input id="wlk" placeholder="https://…" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" id="wlg" style="margin-top:8px">Kirish</button></div>' +
-      '<p class="sub" style="font-size:12.5px;line-height:1.5">🔒 Havola 5 daqiqa amal qiladi va bir marta ishlaydi. Kirgandan keyin shu kompyuterda 30 kun qayta kirish shart emas. Bu imkoniyat faqat administrator va ustozlar uchun.</p></div>';
+    clearTimeout(PAIRT); var gone = false;
+    app.innerHTML = '<div class="card wlg"><img src="zamin_logo.png"><h2>ZAMIN — kirish</h2>' + (why ? '<div class="card" style="background:var(--wrb);border-color:#FCD34D;font-size:13.5px">' + esc(why) + '</div>' : '') +
+      '<div id="pbox"><div class="empty"><div>⏳</div>Kod tayyorlanmoqda…</div></div>' +
+      '<details style="margin-top:12px"><summary class="sub" style="cursor:pointer">Boshqa usul: havola bilan kirish</summary>' +
+      '<div class="card" style="margin:8px 0 6px"><p class="sub" style="font-size:12.5px;line-height:1.5;margin:0 0 8px">Botda <b>/kompyuter</b> deb yozing, bot yuborgan havolani nusxalab shu yerga qo‘ying.</p><input id="wlk" placeholder="https://…" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" id="wlg" style="margin-top:8px">Kirish</button></div></details>' +
+      '<p class="sub" style="font-size:12.5px;line-height:1.5;margin-top:10px">🔒 Telegram orqali bir marta kirasiz. Keyin shu qurilmada ilova 30 kun o‘zi ochiladi.</p></div>';
     if ($("wlg")) $("wlg").onclick = function(){ var v = (($("wlk") || {}).value || "").trim(), q = "";
       try{ q = new URL(v).search; }catch(e){ var i = v.indexOf("?"); if (i >= 0) q = v.slice(i); }
       if (!/[?&](wl|api)=/.test(q)) return toast("Havola noto‘g‘ri — bot yuborgan to‘liq havolani qo‘ying");
       location.href = location.pathname + q; };
+    var box = $("pbox");
+    if (!API){ box.innerHTML = '<div class="card" style="background:var(--wrb);border-color:#FCD34D;font-size:13.5px;line-height:1.55">Server manzili topilmadi. Telegramdagi <b>ZAMIN</b> botiga kiring → ilovada <b>☰ → «Ilovani o‘rnatish»</b> ni bosing va o‘rnatishni qaytadan bajaring.</div>'; return; }
+    var post = function(o){ return fetch(API + "/api/crm", {method: "POST", headers: {"Content-Type": "text/plain"}, body: JSON.stringify(o)}).then(function(r){ return r.json(); }); };
+    var fail = function(m){ box.innerHTML = '<div class="empty"><div>📡</div>' + esc(m) + '<button class="btn gh" id="prt">🔄 Qayta urinish</button></div>'; if ($("prt")) $("prt").onclick = function(){ webScreen(why); }; };
+    post({k: "pairnew"}).then(function(j){
+      if (!j || !j.code) return fail("Kod olib bo‘lmadi");
+      var poll = j.poll, t0 = Date.now();
+      box.innerHTML = '<div class="wst"><div><b>1</b><span>Pastdagi tugmani bosing — Telegram ochiladi</span></div><div><b>2</b><span>Botda <b>«✅ Ha, kirish»</b> ni bosing</span></div><div><b>3</b><span>Shu ilovaga qayting — u o‘zi ochiladi</span></div></div>' +
+        (j.url ? '<a class="btn" id="ptg" href="' + esc(j.url) + '" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center">✈️ Telegramda tasdiqlash</a>' : '') +
+        '<p class="sub" style="text-align:center;margin:12px 0 2px;font-size:12.5px">Kod: <b style="letter-spacing:3px;font-size:16px">' + esc(j.code) + '</b></p><p class="sub" id="pst" style="text-align:center;font-size:12.5px;margin:0">⏳ Tasdiqlash kutilmoqda…</p>';
+      var tick = function(){
+        if (gone || !$("pst")) return;
+        if (Date.now() - t0 > 590000) return fail("Kod eskirdi");
+        post({k: "pairpoll", poll: poll}).then(function(r){
+          if (r && r.ws){ WS = r.ws; WEB = true; try{ localStorage.setItem("zm_ws", WS); }catch(e){} cks("zm_ws", WS); gone = true; location.reload(); return; }
+          if (r && r.err) return fail(r.err);
+          PAIRT = setTimeout(tick, 2500);
+        }).catch(function(){ PAIRT = setTimeout(tick, 4000); });
+      };
+      PAIRT = setTimeout(tick, 2500);
+      document.addEventListener("visibilitychange", function(){ if (!document.hidden && !gone && $("pst")){ clearTimeout(PAIRT); tick(); } });
+    }).catch(function(){ fail("Server bilan aloqa yo‘q"); });
   }
   function webOut(all){
-    var fin = function(){ WS = ""; try{ localStorage.removeItem("zm_ws"); sessionStorage.removeItem("zm_pt"); }catch(e){} webScreen("✅ Siz tizimdan chiqdingiz."); };
+    var fin = function(){ WS = ""; try{ localStorage.removeItem("zm_ws"); sessionStorage.removeItem("zm_pt"); }catch(e){} cks("zm_ws", ""); webScreen("✅ Siz tizimdan chiqdingiz."); };
     if (all) act({a: "web_out_all"}, fin); else fetch(API + "/api/crm", {method: "POST", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({ws: WS, k: "webout"})}).then(fin, fin);
   }
   if (WL){
@@ -5014,7 +5048,7 @@
     else { app.innerHTML = '<div class="empty"><div>🔐</div>Kirilmoqda…</div>';
       fetch(API + "/api/crm", {method: "POST", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({k: "weblogin", wl: WL})}).then(function(r){ return r.json(); }).then(function(j){
         if (!j.ws) return webScreen(j.err || "Havola ishlamadi");
-        WS = j.ws; WEB = true; try{ localStorage.setItem("zm_ws", WS); }catch(e){} start();
+        WS = j.ws; WEB = true; try{ localStorage.setItem("zm_ws", WS); }catch(e){} cks("zm_ws", WS); start();
       }).catch(function(){ webScreen("Server bilan aloqa yo‘q. Birozdan keyin qayta urinib ko‘ring."); }); }
   }
   else if (!INIT && API && !WS && !DEMO_FORCE && !(tg && tg.platform && tg.platform !== "unknown")) webScreen("");
