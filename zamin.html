@@ -815,6 +815,7 @@
 #app.swi.l{animation:swil .42s var(--spr,cubic-bezier(.2,.9,.25,1.1)) both}#app.swi.r{animation:swir .42s var(--spr,cubic-bezier(.2,.9,.25,1.1)) both}
 @keyframes swil{from{transform:translateX(70px);opacity:0}}@keyframes swir{from{transform:translateX(-70px);opacity:0}}
 @media (prefers-reduced-motion:reduce){#app.swo,#app.swi.l,#app.swi.r{animation:none;transition:none;transform:none;opacity:1}}
+.hxr{margin:6px 0 2px}.chip.hxc{padding:5px 10px;font-size:12px}.chip.hxc.bad{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
 </style>
 </head>
 <body>
@@ -4103,8 +4104,10 @@
   function vLesson(gid, day){
     load("lesson", {gid: gid, day: day || ""}, function(d){
       var FZR = d.rows.filter(function(r){ return r.fz; }); d.rows = d.rows.filter(function(r){ return !r.fz; });
-      var P = {}, W = {}, K = {}, PH = {}, HW = d.hw || "", HW0 = d.done ? HW : "", MODE = "all", HWQ = true, STEP = d.done ? 3 : 1, fresh = d.rows.every(function(r){ return !r.st; });
-      d.rows.forEach(function(r){ P[r.uid] = r.st ? r.st !== "k" : !r.abs; W[r.uid] = r.st && r.st !== "k" ? r.st : "t"; K[r.uid] = r.kech ? 1 : 0; PH[r.uid] = r.ph ? 1 : 0; });
+      var P = {}, W = {}, K = {}, PH = {}, HX = {}, ITM = d.items || [], HI = (d.act || []).slice(), HW = d.hw || "", HW0 = d.done ? HW : "", MODE = "all", HWQ = true, STEP = d.done ? 3 : 1, fresh = d.rows.every(function(r){ return !r.st; });
+      d.rows.forEach(function(r){ P[r.uid] = r.st ? r.st !== "k" : !r.abs; W[r.uid] = r.st && r.st !== "k" ? r.st : "t"; K[r.uid] = r.kech ? 1 : 0; PH[r.uid] = r.ph ? 1 : 0; HX[r.uid] = {}; (r.hx || []).forEach(function(k){ HX[r.uid][k] = 1; }); });
+      var hxOut = function(){ var o = {}; d.rows.forEach(function(r){ var l = Object.keys(HX[r.uid] || {}); if (l.length) o[r.uid] = l; }); return o; };
+      var itl = function(k){ var t = ITM.filter(function(x){ return x.k === k; })[0]; return t ? t.t : k; };
       var came = function(){ return d.rows.filter(function(r){ return P[r.uid]; }); };
       var marks = function(){ var M = {}; d.rows.forEach(function(r){ M[r.uid] = {st: P[r.uid] ? W[r.uid] : "k", kech: P[r.uid] ? K[r.uid] : 0}; }); return M; };
       var first = function(n){ var w = String(n).trim().split(/\s+/); return w.length > 1 ? w[1] : w[0]; };
@@ -4125,14 +4128,16 @@
         } else if (STEP === 2) {
           var cl = came(), nb = cl.filter(function(r){ return W[r.uid] !== "t"; }).length;
           h += '<div class="card atop"><div class="sp"><div style="font-weight:800;font-size:16px">📝 Uyga vazifani kim qildi?</div><div class="ds" style="color:var(--mut);font-size:12.5px;margin-top:2px">Hammasi «bajardi» turibdi — faqat <b>bajarmaganlarni</b> o‘zgartiring.</div><div class="ds" style="color:var(--mut);font-size:12px;margin-top:4px">📱 — darsda telefondan ko‘p foydalangan bo‘lsa belgilang: ota-onasiga yumshoq ohangda xabar boradi.</div></div></div>' +
-            (cl.length ? '<div class="card">' + cl.map(function(r){ var w = W[r.uid]; return '<div class="hwr"><div class="av">' + esc(ini(r.name)) + '</div><div class="sp nm">' + esc(r.name) + '</div><button type="button" class="phb' + (PH[r.uid] ? " on" : "") + '" data-ph="' + r.uid + '" title="Darsda telefondan ko‘p foydalandi">📱' + (PH[r.uid] ? ' Telefon' : '') + '</button></div><div class="seg">' + [["t", "✅", "Bajardi"], ["c", "🟡", "Chala"], ["y", "❌", "Qilmadi"]].map(function(x){ return '<button data-w="' + r.uid + '" data-v="' + x[0] + '" class="s' + x[0] + (w === x[0] ? " on" : "") + '">' + x[1] + ' ' + x[2] + '</button>'; }).join("") + '</div>'; }).join('<div class="hsep"></div>') + '</div>' : '<div class="card empty">Hech kim kelmadi</div>') +
+            (ITM.length ? '<div class="card"><div class="nm" style="font-weight:800;font-size:14px">📚 Bugun nima so‘raldi?</div><div class="ds" style="color:var(--mut);font-size:12px;margin:2px 0 6px">Shu darsga berilgan vazifa turlarini tanlang:</div><div class="chips">' + ITM.map(function(x){ return '<button type="button" class="chip' + (HI.indexOf(x.k) >= 0 ? " on" : "") + '" data-hi="' + x.k + '">' + esc(x.t) + '</button>'; }).join("") + '</div></div>' : '') +
+            (cl.length ? '<div class="card">' + cl.map(function(r){ var w = W[r.uid]; return '<div class="hwr"><div class="av">' + esc(ini(r.name)) + '</div><div class="sp nm">' + esc(r.name) + '</div><button type="button" class="phb' + (PH[r.uid] ? " on" : "") + '" data-ph="' + r.uid + '" title="Darsda telefondan ko‘p foydalandi">📱' + (PH[r.uid] ? ' Telefon' : '') + '</button></div><div class="seg">' + [["t", "✅", "Bajardi"], ["c", "🟡", "Chala"], ["y", "❌", "Qilmadi"]].map(function(x){ return '<button data-w="' + r.uid + '" data-v="' + x[0] + '" class="s' + x[0] + (w === x[0] ? " on" : "") + '">' + x[1] + ' ' + x[2] + '</button>'; }).join("") + '</div>' +
+              (HI.length ? '<div class="chips hxr">' + HI.map(function(k){ var bad = HX[r.uid][k]; return '<button type="button" class="chip hxc' + (bad ? " bad" : "") + '" data-hx="' + r.uid + ':' + k + '">' + (bad ? "❌ " : "✅ ") + esc(itl(k)) + '</button>'; }).join("") + '</div>' : ''); }).join('<div class="hsep"></div>') + '</div>' : '<div class="card empty">Hech kim kelmadi</div>') +
             '<div class="two"><button class="btn gh" id="pv">← Orqaga</button><button class="btn" id="nx">Davom etish →</button></div>' + (nb ? '<p class="sub" style="text-align:center">' + nb + ' kishi vazifani to‘liq qilmagan</p>' : '');
         } else {
           var cl3 = came(), no = d.rows.filter(function(r){ return !P[r.uid]; }), late = cl3.filter(function(r){ return K[r.uid]; }), bad = cl3.filter(function(r){ return W[r.uid] !== "t"; }),
               good = cl3.filter(function(r){ return W[r.uid] === "t" && !K[r.uid]; });
           var grp = function(ic, t, l, cls){ return l.length ? '<div class="sumr ' + cls + '"><b>' + ic + ' ' + t + ' · ' + l.length + '</b><span>' + l.map(function(r){ return esc(first(r.name)); }).join(", ") + '</span></div>' : ''; };
           h += '<div class="card">' + '<div style="font-weight:800;font-size:16px;margin-bottom:8px">📋 Bugungi dars xulosasi</div>' +
-            grp("✅", "A’lo — keldi, vazifa to‘liq", good, "g") + grp("🚫", "Kelmadi", no, "r") + grp("⏰", "Kechikdi", late, "w") + grp("📝", "Vazifa to‘liq emas", bad, "w") + grp("📱", "Darsda telefon (ota-onaga xabar)", cl3.filter(function(r){ return PH[r.uid]; }), "w") + '</div>' +
+            grp("✅", "A’lo — keldi, vazifa to‘liq", good, "g") + grp("🚫", "Kelmadi", no, "r") + grp("⏰", "Kechikdi", late, "w") + grp("📝", "Vazifa to‘liq emas", bad, "w") + (function(){ var L = cl3.map(function(r){ var m = Object.keys(HX[r.uid] || {}).filter(function(k){ return HI.indexOf(k) >= 0; }); return m.length ? esc(first(r.name)) + " — " + m.map(function(k){ return esc(itl(k)); }).join(", ") : ""; }).filter(Boolean); return L.length ? '<div class="sumr w"><b>📚 Vazifa qismi bajarilmagan · ' + L.length + '</b><span>' + L.join("; ") + '</span></div>' : ''; })() + grp("📱", "Darsda telefon (ota-onaga xabar)", cl3.filter(function(r){ return PH[r.uid]; }), "w") + '</div>' +
             '<label>📚 Keyingi darsga uyga vazifa</label><textarea id="lhw" maxlength="1000" rows="3" placeholder="Masalan: 45-bet, 3–7-mashqlar">' + esc(HW) + '</textarea>' +
             '<label>📨 Ota-onalarga dars natijasi yuborilsinmi?</label><div class="seg sm3">' + [["all", "Hammaga"], ["bad", "Faqat muammolilarga"], ["none", "Yubormaslik"]].map(function(x){ return '<button data-md="' + x[0] + '" class="' + (MODE === x[0] ? "on " : "") + (x[0] === "none" ? "sy" : x[0] === "bad" ? "sc" : "st") + '">' + x[1] + '</button>'; }).join("") + '</div>' +
             '<div class="card" style="font-size:13px;color:var(--mut);margin-top:8px">' + (MODE === "all" ? '📨 <b style="color:var(--tx)">' + tot + ' ta o‘quvchining ota-onasiga</b> xabar boradi' + (good.length ? ' — a’lochilarga «Barakalla 👏»' : '') + '.' : MODE === "bad" ? '📨 Faqat <b style="color:var(--tx)">' + (no.length + d.rows.filter(function(r){ return P[r.uid] && (K[r.uid] || W[r.uid] !== "t"); }).length) + ' ta</b> muammo bo‘lgan o‘quvchining ota-onasiga xabar boradi.' : '🔕 Ota-onalarga xabar <b style="color:var(--tx)">yuborilmaydi</b> — davomat faqat saqlanadi.') + '</div>' +
@@ -4147,13 +4152,15 @@
           if (P[u] && !K[u]) K[u] = 1; else if (P[u]) { P[u] = false; K[u] = 0; } else { P[u] = true; K[u] = 0; }
           hap("light"); draw(); });
         on("[data-w]", function(b){ W[b.dataset.w] = b.dataset.v; hap("light"); draw(); });
+        on("[data-hi]", function(b){ var k = b.dataset.hi, i = HI.indexOf(k); if (i >= 0) HI.splice(i, 1); else HI.push(k); hap("light"); draw(); });
+        on("[data-hx]", function(b){ var p = b.dataset.hx.split(":"), u = p[0], k = p[1]; if (HX[u][k]) delete HX[u][k]; else { HX[u][k] = 1; if (W[u] === "t") W[u] = "c"; } hap("light"); draw(); });
         on("[data-ph]", function(b){ var u = b.dataset.ph; PH[u] = PH[u] ? 0 : 1; hap("light"); draw(); });
         on("[data-md]", function(b){ MODE = b.dataset.md; hap("light"); draw(); });
         if ($("lhwq")) $("lhwq").onchange = function(){ HWQ = this.checked; };
         if ($("nx")) $("nx").onclick = function(){ STEP++; NAVF = true; draw(); };
         if ($("pv")) $("pv").onclick = function(){ STEP--; NAVF = true; draw(); };
         $("ld").onchange = function(){ var v = this.value; STACK[STACK.length - 1] = function(){ vLesson(gid, v); }; vLesson(gid, v); };
-        var save = function(cb){ act({a: "att_set", gid: gid, day: d.day, marks: marks(), hw: HW, ph: d.rows.filter(function(r){ return P[r.uid] && PH[r.uid]; }).map(function(r){ return r.uid; })}, cb); };
+        var save = function(cb){ act({a: "att_set", gid: gid, day: d.day, marks: marks(), hw: HW, ph: d.rows.filter(function(r){ return P[r.uid] && PH[r.uid]; }).map(function(r){ return r.uid; }), hi: HI, hx: hxOut()}, cb); };
         if ($("lsave")) $("lsave").onclick = function(){ save(); };
         if ($("lfin")) $("lfin").onclick = function(){ save(function(){ act({a: "att_finish", gid: gid, day: d.day, mode: MODE}, function(){
           if (HWQ && HW.trim().length > 1 && HW !== HW0) act({a: "hw_send", gid: gid, day: d.day, hw: HW});
@@ -4929,7 +4936,7 @@
       tips: ["Darsga 10 daqiqa oldin yetib boradigan qilib chiqish odatini birga shakllantiring.", "Uyda ham dars qilish vaqtida telefonni boshqa xonada qoldirish odatini birga sinab ko‘ring.", "Farzandingizni kichik yutuqlari uchun ham maqtang — bu o‘qishga bo‘lgan ishtiyoqini oshiradi."], center: "ZAMIN education"};
     if (k === "beh"){ var gb = G.filter(function(z){ return z.id === x.gid; })[0] || G[0]; return {gid: gb.id, g: gb.name, ym: x.ym || "2026-12", keys: [["o", "Odob-axloq"], ["i", "Intizom"], ["f", "Darsdagi faollik"], ["t", "Telefon madaniyati"]], vals: {"3": "A’lo", "2": "Yaxshi", "1": "E’tibor kerak"},
       rows: S.filter(function(s){ return s.gid === gb.id; }).map(function(s, i){ return {uid: s.uid, name: s.name, o: i === 0 ? 3 : 0, i: 0, f: i === 0 ? 3 : 0, t: 0, note: "", phone: i === 2 ? 3 : i === 1 ? 1 : 0, set: i === 0}; })}; }
-    if (k === "lesson"){ var gg = G.filter(function(z){ return z.id === x.gid; })[0] || G[0]; return {gid: gg.id, g: gg.name, day: x.day || new Date().toISOString().slice(0, 10), lid: 1, done: false, hw: "", rows: S.filter(function(s){ return s.gid === gg.id; }).map(function(s, i){ return {uid: s.uid, name: s.name, st: i < 2 ? "t" : null, kech: 0, multi: s.uid === 101 || s.uid === 104 || s.uid === 107 ? 2 : 0, abs: i === 3 ? "🤒 Kasal, isitmasi bor. Ertaga kelamiz" : "", ph: i === 2, absi: i === 3 ? {note: "🤒 Kasal, isitmasi bor. Ertaga kelamiz", who: "Ota-onasi", wname: "Tursunova Gulnora", at: Date.now() / 1000 - 3600 * 3} : null}; })}; }
+    if (k === "lesson"){ var gg = G.filter(function(z){ return z.id === x.gid; })[0] || G[0]; return {gid: gg.id, g: gg.name, day: x.day || new Date().toISOString().slice(0, 10), lid: 1, done: false, hw: "", items: [{k: "lu", t: "🔤 Lug‘at"}, {k: "ya", t: "✍️ Yozma"}, {k: "oq", t: "📖 O‘qish"}], act: ["lu"], rows: S.filter(function(s){ return s.gid === gg.id; }).map(function(s, i){ return {uid: s.uid, name: s.name, st: i < 2 ? "t" : null, kech: 0, multi: s.uid === 101 || s.uid === 104 || s.uid === 107 ? 2 : 0, abs: i === 3 ? "🤒 Kasal, isitmasi bor. Ertaga kelamiz" : "", ph: i === 2, absi: i === 3 ? {note: "🤒 Kasal, isitmasi bor. Ertaga kelamiz", who: "Ota-onasi", wname: "Tursunova Gulnora", at: Date.now() / 1000 - 3600 * 3} : null}; })}; }
     if (k === "today") return {list: [{gid: 2, g: "Matematika 7-sinf", t: "15:30", room: "105", n: 5, marked: 3, done: false, abs: 1}, {gid: 3, g: "IELTS 6+", t: "17:00", room: "202", n: 4, marked: 0, done: false}]};
     return {};
   }
